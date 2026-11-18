@@ -45,7 +45,7 @@
       font-size: 0.72rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: rgba(251, 254, 249, 0.7);
+      color: rgba(244, 246, 243, 0.7);
       background: rgba(0, 0, 0, 0.35);
       border: 1px solid var(--hairline-on-dark);
       border-radius: 999px;
@@ -72,7 +72,7 @@
       cursor: pointer;
       transition: background 0.15s ease;
     }
-    .cafe-modal-close:hover { background: rgba(251, 254, 249, 0.12); }
+    .cafe-modal-close:hover { background: rgba(244, 246, 243, 0.12); }
     .cafe-modal-body {
       position: relative; flex: 1; background: #0d2535;
       border-radius: 10px; overflow: hidden;
@@ -91,7 +91,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: rgba(251, 254, 249, 0.5);
+      color: rgba(244, 246, 243, 0.5);
       font-family: 'IBM Plex Mono', monospace;
       font-size: 0.75rem;
       letter-spacing: 0.1em;
@@ -160,8 +160,27 @@
   </div>
 
   <!-- FOOTER -->
-  <footer class="site-footer-flat">
-    <p>&copy; 2026 Solbee Lee. All rights reserved.</p>
+  <footer class="site-footer-flat site-foot" id="site-foot">
+    <!-- Contact on the left; on the right, room for a signature with a wax
+         seal pressed over its corner (site-footer.js presses the seal each
+         time the footer scrolls into view). To add the signature, put an
+         <img> inside .foot-sign. -->
+    <div class="foot-card" id="foot-stamp-pad">
+      <div class="foot-contact">
+        <p class="foot-eyebrow">Get in touch</p>
+        <ul class="foot-links">
+          <li><span>Email</span><a href="mailto:sol16.rena@gmail.com">sol16.rena@gmail.com</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/solbee-lee-053358386/" target="_blank" rel="noopener">/in/solbee-lee</a></li>
+          <li><span>Instagram</span><a href="https://www.instagram.com/bee._.nus/" target="_blank" rel="noopener">@bee._.nus</a></li>
+          <li><span>Resume</span><a href="IMG_/Solbee-Lee-Resume.pdf" target="_blank" rel="noopener">PDF</a></li>
+        </ul>
+      </div>
+      <div class="foot-signed">
+        <div class="foot-sign" id="foot-sign"><!-- signature image goes here --></div>
+        <div class="foot-stamp-slot" id="foot-stamp-slot" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="foot-copy">&copy; 2026 Solbee Lee. All rights reserved.</p>
   </footer>
 
   <!-- ── RAINY CAFE POPUP ──
@@ -273,6 +292,8 @@
     })();
   </script>
 
+
+  <script src="site-footer.js"></script>
 
 </body>
 </html>

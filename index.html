@@ -5,6 +5,12 @@
     <meta charset="UTF-8">
     <title>Solbee Lee — Projects</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,900;1,900&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap">
     <link rel="stylesheet" href="main.css">
 </head>
 
@@ -29,6 +35,12 @@
       </filter>
     </svg>
     <div class="hero-blob-field" aria-hidden="true">
+      <!-- PAINT — white paint on the evergreen ground, drawn by the shader
+           in the script at the end of this page. The same drifting bubbles
+           as before, now with organic edges and a wet surface; dragging
+           drops more paint that spreads and runs into the rest. -->
+      <canvas class="hero-paint" id="hero-paint"></canvas>
+      <!-- Fallback when WebGL is unavailable: the earlier CSS blobs -->
       <div class="hero-blob-layer" id="hero-blob-layer">
         <span class="hero-blob hero-blob-a"></span>
         <span class="hero-blob hero-blob-b"></span>
@@ -42,7 +54,12 @@
       <div class="hero-blob-linework"></div>
     </div>
     <div class="hero-full-inner">
-      <h1 class="site-hero-name">Solbee&nbsp;Lee</h1>
+      <p class="hero-deep">diving deep into the waters</p>
+      <!-- Name set in four faces, mixed letter by letter:
+           nm-a Abril Fatface · nm-b Instrument Serif italic ·
+           nm-c Bodoni Moda black · nm-d Bodoni Moda black italic ·
+           nm-e Pinyon Script (the capital L). -->
+      <h1 class="site-hero-name site-hero-name--mixed" aria-label="Solbee Lee"><span class="nm-a">S</span><span class="nm-b">o</span><span class="nm-c">l</span><span class="nm-d">b</span><span class="nm-a">e</span><span class="nm-b">e</span>&nbsp;<span class="nm-e">L</span><span class="nm-a">e</span><span class="nm-d">e</span></h1>
       <hr class="hero-rule">
       <p class="hero-intro">is a UX · Product Designer <br> UX Design BSI · Art&Design BA · entrepreneurship minor <br> @ University of Michigan <br> based in Bay Area</p>
       <div class="hero-links">
@@ -51,20 +68,92 @@
         <a href="IMG_/Solbee-Lee-Resume.pdf" target="_blank" rel="noopener">Resume</a>
       </div>
     </div>
-    <button class="hero-scroll-cue" id="scroll-cue" aria-label="Scroll to projects">
-      <span class="hero-scroll-arrow">↓</span>
-      <span>Projects</span>
-    </button>
+    <p class="hero-paint-hint" id="hero-paint-hint" aria-hidden="true">Drag to drop paint</p>
   </header>
+
+  <script>
+    // Hero text types itself once per browser session. Characters are
+    // wrapped and revealed in place, so nothing shifts while it types.
+    // Any click, key press or scroll finishes it immediately.
+    (function () {
+      var hero = document.getElementById('hero-panel');
+      var name = document.querySelector('.site-hero-name');
+      var intro = document.querySelector('.hero-intro');
+      if (!hero || !name || !intro) return;
+      var seen = false;
+      try { seen = sessionStorage.getItem('heroTyped') === '1'; } catch (e) {}
+      if (seen || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+
+      var chars = [];
+      function split(el, delay) {
+        var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+        var nodes = [], n;
+        while ((n = walker.nextNode())) nodes.push(n);
+        nodes.forEach(function (node) {
+          var frag = document.createDocumentFragment();
+          node.textContent.replace(/\s+/g, function (m) { return m.indexOf('\u00a0') > -1 ? '\u00a0' : ' '; }).split('').forEach(function (ch) {
+            var span = document.createElement('span');
+            span.className = 'type-ch';
+            span.textContent = ch;
+            frag.appendChild(span);
+            chars.push({ el: span, delay: ch === ' ' ? delay * 0.5 : delay });
+          });
+          node.parentNode.replaceChild(frag, node);
+        });
+      }
+      var deep = document.querySelector('.hero-deep');
+      if (deep) { split(deep, 34); chars[chars.length - 1].delay = 320; }
+      split(name, 85);
+      if (chars.length) chars[chars.length - 1].delay = 380;
+      split(intro, 18);
+
+      // (name-type chooser lives in its own script below)
+
+      var i = 0, timer = null, done = false;
+      var events = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+      function finish() {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        chars.forEach(function (c) { c.el.classList.add('is-on'); c.el.classList.remove('type-caret'); });
+        hero.classList.remove('is-typing');
+        events.forEach(function (ev) { window.removeEventListener(ev, finish); });
+        try { sessionStorage.setItem('heroTyped', '1'); } catch (e) {}
+      }
+      function step() {
+        if (done) return;
+        if (i > 0) chars[i - 1].el.classList.remove('type-caret');
+        if (i >= chars.length) { finish(); return; }
+        var c = chars[i++];
+        c.el.classList.add('is-on', 'type-caret');
+        timer = setTimeout(step, c.delay);
+      }
+      hero.classList.add('is-typing');
+      events.forEach(function (ev) { window.addEventListener(ev, finish, { passive: true }); });
+      step();
+    })();
+  </script>
 
   <div class="hero-spacer" aria-hidden="true"></div>
 
   <main class="projects-section" id="projects-section">
 
+    <!-- PUDDLE EDGE — the projects sheet's leading edge. It peeks above the
+         bottom of the hero as a curved waterline and flattens as the
+         sheet rises (driven by --p, 0 → 1). -->
+    <div class="puddle" id="puddle">
+      <div class="puddle-dome" aria-hidden="true"></div>
+      <button class="puddle-cue" id="scroll-cue" aria-label="Scroll to projects">
+        <span class="puddle-arrow">↓</span>
+        <span>Projects</span>
+      </button>
+    </div>
+
     <div class="projects-list-col">
       <div class="project-list-v2">
 
-        <a href="case_nd.html" class="project-row"
+        <a href="case_nd.html" class="project-row" data-kit="nd"
+           data-pile="IMG_/ND/nd-page3-full.jpg|3/2;IMG_/ND/nd-homework-breakdown.jpg|7/6"
            data-title="ND" data-tag="Web App · Personal Project"
            data-desc="An interactive practice site that guides students through homework questions one at a time, pairing plain-language restatement and tiered hints with qualitative feedback on their reasoning, to support independent understanding over answer retrieval."
            data-img="IMG_/UIUX/nd.jpg" data-anim="nd-chat">
@@ -75,7 +164,8 @@
           </span>
         </a>
 
-        <a href="case_eunara.html" class="project-row"
+        <a href="case_eunara.html" class="project-row" data-kit="agent"
+           data-pile="IMG_/eunara/chilling.png|1/1|pixel;IMG_/UIUX/eunara.jpg|2/3"
            data-title="Desktop Agent" data-tag="macOS App · Character Design"
            data-desc="Two desktop companions: 비나리, an AI thinking partner for spontaneous ideas, and a jellyfish desktop pet built from hand-drawn animated states."
            data-img="IMG_/UIUX/card-eunara.jpg" data-anim="desktop-agent">
@@ -86,7 +176,8 @@
           </span>
         </a>
 
-        <a href="case_muztime.html" class="project-row"
+        <a href="case_muztime.html" class="project-row" data-kit="muz"
+           data-pile="IMG_/muztime/muztime-04-active-rest.png|9/19|phone;IMG_/notes/muztime-decisions.jpg|3/4"
            data-title="MuzTime" data-tag="Mobile App · Product Design"
            data-desc="A workout interval timer that syncs with Spotify — pausing when the music pauses, queuing tracks by energy arc."
            data-img="IMG_/UIUX/card-muztime.jpg" data-anim="muztime">
@@ -97,7 +188,8 @@
           </span>
         </a>
 
-        <a href="case_vinted.html" class="project-row"
+        <a href="case_vinted.html" class="project-row" data-kit="vinted"
+           data-pile="IMG_/UIUX/vinted-wf-compare.png|4/3;IMG_/UIUX/vinted-mood1.jpg|2/3"
            data-title="Vinted Redesign" data-tag="Mobile App · Heuristic Evaluation"
            data-desc="A heuristic evaluation of Vinted's buying flow, with redesign wireframes for finding an item, comparing options and trusting the seller."
            data-img="IMG_/UIUX/vinted-mood1.jpg" data-anim="vinted-compare">
@@ -108,7 +200,8 @@
           </span>
         </a>
 
-        <a href="study.html" class="project-row"
+        <a href="study.html" class="project-row" data-kit="study"
+           data-pile="IMG_/still-water-thumb.jpg|4/3"
            data-title="Study with Me" data-tag="Interactive Experiment · UX/UI Design"
            data-desc="Small interactive experiments and mood pieces built on the side — starting with Rainy Cafe, a rainy study-café scene."
            data-img="IMG_/rainy-cafe-thumb.jpg">
@@ -119,7 +212,8 @@
           </span>
         </a>
 
-        <a href="case_archive.html" class="project-row"
+        <a href="case_archive.html" class="project-row" data-kit="atlas"
+           data-pile="IMG_/archive-history/s3-woobee-concept.jpg|4/3;IMG_/notes/portfolio-about.jpg|3/4"
            data-title="The Living Atlas" data-tag="Portfolio Website · UX/UI"
            data-desc="A digital Atelier of all of my projects built from scratch with HTML, CSS, and JavaScript."
            data-img="IMG_/UIUX/card-woobee-archive.jpg" data-anim="atlas">
@@ -133,11 +227,23 @@
       </div>
     </div>
 
-    <aside class="project-preview" id="project-preview" aria-hidden="true">
-      <div class="project-preview-content">
-        <div class="project-preview-visual" id="preview-visual">
-          <img class="preview-visual-img" id="preview-visual-img" alt="" hidden>
-          <div class="mz-thumb" id="preview-mz" hidden role="img" aria-label="MuzTime loading: red ripples spread behind the logo while a bar fills, then the work timer starts counting down">
+    <!-- FILE PILE — every project's file sits in one loose pile on the
+         right. The project list is the index: hovering a name pulls that
+         file up and fans out its pages; the other files stay in the pile
+         as small covers you can click. Any sheet can be dragged. Papers
+         are built by the script below from each row's data-pile list. -->
+    <aside class="file-stack" id="file-stack" aria-label="Project files">
+      <div class="pile-tabs" role="tablist" aria-label="Project files">
+        <button class="pile-tab" type="button" role="tab" data-file="0">01</button>
+        <button class="pile-tab" type="button" role="tab" data-file="1">02</button>
+        <button class="pile-tab" type="button" role="tab" data-file="2">03</button>
+        <button class="pile-tab" type="button" role="tab" data-file="3">04</button>
+        <button class="pile-tab" type="button" role="tab" data-file="4">05</button>
+        <button class="pile-tab" type="button" role="tab" data-file="5">06</button>
+      </div>
+      <div class="pile-stage" id="pile-stage">
+        <div id="pile-thumbs" hidden>
+          <div class="mz-thumb" id="preview-mz" role="img" aria-label="MuzTime loading: red ripples spread behind the logo while a bar fills, then the work timer starts counting down">
               <div class="mz-splash">
                 <span class="mz-rip"></span><span class="mz-rip"></span><span class="mz-rip"></span>
                 <div class="mz-logo"><span>MUZ</span><span class="mz-logo-red">TIME</span></div>
@@ -151,7 +257,7 @@
                 <p class="mz-timer-round">Round 1 of 5</p>
               </div>
             </div>
-          <div class="vt-thumb" id="preview-vt" hidden role="img" aria-label="Vinted Redesign Compare flow: two listings are checked in a search grid, then a side-by-side comparison highlights the stronger price, reviews and shipping time">
+          <div class="vt-thumb" id="preview-vt" role="img" aria-label="Vinted Redesign Compare flow: two listings are checked in a search grid, then a side-by-side comparison highlights the stronger price, reviews and shipping time">
               <div class="vt-list">
                 <div class="vt-search"><span class="vt-mag"></span>black zip up hoodie</div>
                 <div class="vt-tile vt-t1"><div class="vt-img" style="background:#e8e3d9"></div><span class="vt-chk">&#10003;</span><span class="vt-heart">&#9825;</span><p class="vt-price">$4</p><p class="vt-sub">Very good · S</p></div>
@@ -173,11 +279,11 @@
                 <p class="vt-cmp-note">Teal = stronger value · Example data</p>
               </div>
             </div>
-          <div class="la-thumb" id="preview-la" hidden role="img" aria-label="The Living Atlas: layers of words about Solbee's work, interests and style move to the right like conveyor belts">
+          <div class="la-thumb" id="preview-la" role="img" aria-label="The Living Atlas: layers of words about Solbee's work, interests and style move to the right like conveyor belts">
               <div class="la-layer la-layer-back"><div class="la-row la-back" style="top:-2cqw;font-size:10cqw;--t:70s"><div class="la-track"><div class="la-seg"><span class="la-w">Quiet Color</span><span class="la-sep"></span><span class="la-w">Hand-Painted</span><span class="la-sep"></span><span class="la-w">Emotion</span><span class="la-sep"></span><span class="la-w">Detail-Oriented</span><span class="la-sep"></span><span class="la-w">Spec Sheet</span><span class="la-sep"></span><span class="la-w">Watercolor</span><span class="la-sep"></span><span class="la-w">Simplistic</span><span class="la-sep"></span><span class="la-w">Contextual</span><span class="la-sep"></span></div><div class="la-seg" aria-hidden="true"><span class="la-w">Quiet Color</span><span class="la-sep"></span><span class="la-w">Hand-Painted</span><span class="la-sep"></span><span class="la-w">Emotion</span><span class="la-sep"></span><span class="la-w">Detail-Oriented</span><span class="la-sep"></span><span class="la-w">Spec Sheet</span><span class="la-sep"></span><span class="la-w">Watercolor</span><span class="la-sep"></span><span class="la-w">Simplistic</span><span class="la-sep"></span><span class="la-w">Contextual</span><span class="la-sep"></span></div></div></div><div class="la-row la-back" style="top:13cqw;font-size:10cqw;--t:84s"><div class="la-track"><div class="la-seg"><span class="la-w">Emotion</span><span class="la-sep"></span><span class="la-w">Spec Sheet</span><span class="la-sep"></span><span class="la-w">Bold Composition</span><span class="la-sep"></span><span class="la-w">Mixed Media</span><span class="la-sep"></span><span class="la-w">Acrylic</span><span class="la-sep"></span><span class="la-w">Contextual</span><span class="la-sep"></span><span class="la-w">Neurodivergence</span><span class="la-sep"></span><span class="la-w">Quiet Color</span><span class="la-sep"></span></div><div class="la-seg" aria-hidden="true"><span class="la-w">Emotion</span><span class="la-sep"></span><span class="la-w">Spec Sheet</span><span class="la-sep"></span><span class="la-w">Bold Composition</span><span class="la-sep"></span><span class="la-w">Mixed Media</span><span class="la-sep"></span><span class="la-w">Acrylic</span><span class="la-sep"></span><span class="la-w">Contextual</span><span class="la-sep"></span><span class="la-w">Neurodivergence</span><span class="la-sep"></span><span class="la-w">Quiet Color</span><span class="la-sep"></span></div></div></div><div class="la-row la-back" style="top:28cqw;font-size:10cqw;--t:64s"><div class="la-track"><div class="la-seg"><span class="la-w">Water</span><span class="la-sep"></span><span class="la-w">Psychological Development</span><span class="la-sep"></span><span class="la-w">Botanical</span><span class="la-sep"></span><span class="la-w">Hand-Painted</span><span class="la-sep"></span><span class="la-w">Mixed Media</span><span class="la-sep"></span><span class="la-w">Knowledge</span><span class="la-sep"></span><span class="la-w">Acrylic</span><span class="la-sep"></span><span class="la-w">Dark Academia</span><span class="la-sep"></span></div><div class="la-seg" aria-hidden="true"><span class="la-w">Water</span><span class="la-sep"></span><span class="la-w">Psychological Development</span><span class="la-sep"></span><span class="la-w">Botanical</span><span class="la-sep"></span><span class="la-w">Hand-Painted</span><span class="la-sep"></span><span class="la-w">Mixed Media</span><span class="la-sep"></span><span class="la-w">Knowledge</span><span class="la-sep"></span><span class="la-w">Acrylic</span><span class="la-sep"></span><span class="la-w">Dark Academia</span><span class="la-sep"></span></div></div></div><div class="la-row la-back" style="top:43cqw;font-size:10cqw;--t:78s"><div class="la-track"><div class="la-seg"><span class="la-w">Quiet Color</span><span class="la-sep"></span><span class="la-w">Mixed Media</span><span class="la-sep"></span><span class="la-w">Detail-Oriented</span><span class="la-sep"></span><span class="la-w">Acrylic</span><span class="la-sep"></span><span class="la-w">Iterative</span><span class="la-sep"></span><span class="la-w">Contextual</span><span class="la-sep"></span><span class="la-w">Green</span><span class="la-sep"></span><span class="la-w">Books</span><span class="la-sep"></span></div><div class="la-seg" aria-hidden="true"><span class="la-w">Quiet Color</span><span class="la-sep"></span><span class="la-w">Mixed Media</span><span class="la-sep"></span><span class="la-w">Detail-Oriented</span><span class="la-sep"></span><span class="la-w">Acrylic</span><span class="la-sep"></span><span class="la-w">Iterative</span><span class="la-sep"></span><span class="la-w">Contextual</span><span class="la-sep"></span><span class="la-w">Green</span><span class="la-sep"></span><span class="la-w">Books</span><span class="la-sep"></span></div></div></div><div class="la-row la-back" style="top:58cqw;font-size:10cqw;--t:72s"><div class="la-track"><div class="la-seg"><span class="la-w">Spec Sheet</span><span class="la-sep"></span><span class="la-w">Botanical</span><span class="la-sep"></span><span class="la-w">Knowledge</span><span class="la-sep"></span><span class="la-w">Detail-Oriented</span><span class="la-sep"></span><span class="la-w">Simplistic</span><span class="la-sep"></span><span class="la-w">Learning</span><span class="la-sep"></span><span class="la-w">Acrylic</span><span class="la-sep"></span><span class="la-w">Books</span><span class="la-sep"></span></div><div class="la-seg" aria-hidden="true"><span class="la-w">Spec Sheet</span><span class="la-sep"></span><span class="la-w">Botanical</span><span class="la-sep"></span><span class="la-w">Knowledge</span><span class="la-sep"></span><span class="la-w">Detail-Oriented</span><span class="la-sep"></span><span class="la-w">Simplistic</span><span class="la-sep"></span><span class="la-w">Learning</span><span class="la-sep"></span><span class="la-w">Acrylic</span><span class="la-sep"></span><span class="la-w">Books</span><span class="la-sep"></span></div></div></div></div>
               <div class="la-layer la-layer-front"><div class="la-row la-mo" style="top:1.0cqw;font-size:3.0cqw;--t:30s"><div class="la-track"><div class="la-seg"><span class="la-w">Animation</span><span class="la-sep">·</span><span class="la-w">Claude</span><span class="la-sep">·</span><span class="la-w">Posters</span><span class="la-sep">·</span><span class="la-w">Research</span><span class="la-sep">·</span><span class="la-w">비나리</span><span class="la-sep">·</span><span class="la-w">HTML</span><span class="la-sep">·</span><span class="la-w">Illustrator</span><span class="la-sep">·</span><span class="la-w">CSS</span><span class="la-sep">·</span><span class="la-w">Painting</span><span class="la-sep">·</span><span class="la-w">Wireframes</span><span class="la-sep">·</span><span class="la-w">Cinematography</span><span class="la-sep">·</span><span class="la-w">Vinted</span><span class="la-sep">·</span></div><div class="la-seg" aria-hidden="true"><span class="la-w">Animation</span><span class="la-sep">·</span><span class="la-w">Claude</span><span class="la-sep">·</span><span class="la-w">Posters</span><span class="la-sep">·</span><span class="la-w">Research</span><span class="la-sep">·</span><span class="la-w">비나리</span><span class="la-sep">·</span><span class="la-w">HTML</span><span class="la-sep">·</span><span class="la-w">Illustrator</span><span class="la-sep">·</span><span class="la-w">CSS</span><span class="la-sep">·</span><span class="la-w">Painting</span><span class="la-sep">·</span><span class="la-w">Wireframes</span><span class="la-sep">·</span><span class="la-w">Cinematography</span><span class="la-sep">·</span><span class="la-w">Vinted</span><span class="la-sep">·</span></div></div></div><div class="la-row la-in" style="top:6.3cqw;font-size:3.8cqw;--t:26s"><div class="la-track"><div class="la-seg"><span class="la-w">Rainy Cafe</span><span class="la-sep">·</span><span class="la-w">Layout</span><span class="la-sep">·</span><span class="la-w">Emotion</span><span class="la-sep">·</span><span class="la-w">Tea Leaves</span><span class="la-sep">·</span><span class="la-w">Bold Composition</span><span class="la-sep">·</span><span class="la-w">UX/UI</span><span class="la-sep">·</span><span class="la-w">Learning</span><span class="la-sep">·</span><span class="la-w">JavaScript</span><span class="la-sep">·</span><span class="la-w">Claude</span><span class="la-sep">·</span><span class="la-w">Flexibility</span><span class="la-sep">·</span><span class="la-w">HTML</span><span class="la-sep">·</span><span class="la-w">Vinted</span><span class="la-sep">·</span></div><div class="la-seg" aria-hidden="true"><span class="la-w">Rainy Cafe</span><span class="la-sep">·</span><span class="la-w">Layout</span><span class="la-sep">·</span><span class="la-w">Emotion</span><span class="la-sep">·</span><span class="la-w">Tea Leaves</span><span class="la-sep">·</span><span class="la-w">Bold Composition</span><span class="la-sep">·</span><span class="la-w">UX/UI</span><span class="la-sep">·</span><span class="la-w">Learning</span><span class="la-sep">·</span><span class="la-w">JavaScript</span><span class="la-sep">·</span><span class="la-w">Claude</span><span class="la-sep">·</span><span class="la-w">Flexibility</span><span class="la-sep">·</span><span class="la-w">HTML</span><span class="la-sep">·</span><span class="la-w">Vinted</span><span class="la-sep">·</span></div></div></div><div class="la-row la-st" style="top:12.5cqw;font-size:4.6cqw;--t:38s"><div class="la-track"><div class="la-seg"><span class="la-w">Water</span><span class="la-sep">/</span><span class="la-w">Books</span><span class="la-sep">/</span><span class="la-w">Botanical</span><span class="la-sep">/</span><span class="la-w">Watercolor</span><span class="la-sep">/</span><span class="la-w">Neurodivergence</span><span class="la-sep">/</span><span class="la-w">Dark Academia</span><span class="la-sep">/</span><span class="la-w">Tea Leaves</span><span class="la-sep">/</span><span class="la-w">Emotion</span><span class="la-sep">/</span><span class="la-w">Mixed Media</span><span class="la-sep">/</span><span class="la-w">Detail-Oriented</span><span class="la-sep">/</span><span class="la-w">Iterative</span><span class="la-sep">/</span><span class="la-w">Restraint</span><span class="la-sep">/</span></div><div class="la-seg" aria-hidden="true"><span class="la-w">Water</span><span class="la-sep">/</span><span class="la-w">Books</span><span class="la-sep">/</span><span class="la-w">Botanical</span><span class="la-sep">/</span><span class="la-w">Watercolor</span><span class="la-sep">/</span><span class="la-w">Neurodivergence</span><span class="la-sep">/</span><span class="la-w">Dark Academia</span><span class="la-sep">/</span><span class="la-w">Tea Leaves</span><span class="la-sep">/</span><span class="la-w">Emotion</span><span class="la-sep">/</span><span class="la-w">Mixed Media</span><span class="la-sep">/</span><span class="la-w">Detail-Oriented</span><span class="la-sep">/</span><span class="la-w">Iterative</span><span class="la-sep">/</span><span class="la-w">Restraint</span><span class="la-sep">/</span></div></div></div><div class="la-row la-mo" style="top:19.7cqw;font-size:3.0cqw;--t:22s"><div class="la-track"><div class="la-seg"><span class="la-w">Painting</span><span class="la-sep">·</span><span class="la-w">Front-End</span><span class="la-sep">·</span><span class="la-w">Still Water</span><span class="la-sep">·</span><span class="la-w">3D</span><span class="la-sep">·</span><span class="la-w">Project ND</span><span class="la-sep">·</span><span class="la-w">Interaction</span><span class="la-sep">·</span><span class="la-w">Motion</span><span class="la-sep">·</span><span class="la-w">Rainy Cafe</span><span class="la-sep">·</span><span class="la-w">Cinematography</span><span class="la-sep">·</span><span class="la-w">Illustrator</span><span class="la-sep">·</span><span class="la-w">Claude</span><span class="la-sep">·</span><span class="la-w">Pixel Art</span><span class="la-sep">·</span></div><div class="la-seg" aria-hidden="true"><span class="la-w">Painting</span><span class="la-sep">·</span><span class="la-w">Front-End</span><span class="la-sep">·</span><span class="la-w">Still Water</span><span class="la-sep">·</span><span class="la-w">3D</span><span class="la-sep">·</span><span class="la-w">Project ND</span><span class="la-sep">·</span><span class="la-w">Interaction</span><span class="la-sep">·</span><span class="la-w">Motion</span><span class="la-sep">·</span><span class="la-w">Rainy Cafe</span><span class="la-sep">·</span><span class="la-w">Cinematography</span><span class="la-sep">·</span><span class="la-w">Illustrator</span><span class="la-sep">·</span><span class="la-w">Claude</span><span class="la-sep">·</span><span class="la-w">Pixel Art</span><span class="la-sep">·</span></div></div></div><div class="la-row la-in" style="top:25.0cqw;font-size:3.4cqw;--t:32s"><div class="la-track"><div class="la-seg"><span class="la-w">Study with Me</span><span class="la-sep">·</span><span class="la-w">Wireframes</span><span class="la-sep">·</span><span class="la-w">UX/UI</span><span class="la-sep">·</span><span class="la-w">Photoshop</span><span class="la-sep">·</span><span class="la-w">Iterative</span><span class="la-sep">·</span><span class="la-w">Painting</span><span class="la-sep">·</span><span class="la-w">Layout</span><span class="la-sep">·</span><span class="la-w">Flexibility</span><span class="la-sep">·</span><span class="la-w">Illustration</span><span class="la-sep">·</span><span class="la-w">Typography</span><span class="la-sep">·</span><span class="la-w">CSS</span><span class="la-sep">·</span><span class="la-w">Learning</span><span class="la-sep">·</span></div><div class="la-seg" aria-hidden="true"><span class="la-w">Study with Me</span><span class="la-sep">·</span><span class="la-w">Wireframes</span><span class="la-sep">·</span><span class="la-w">UX/UI</span><span class="la-sep">·</span><span class="la-w">Photoshop</span><span class="la-sep">·</span><span class="la-w">Iterative</span><span class="la-sep">·</span><span class="la-w">Painting</span><span class="la-sep">·</span><span class="la-w">Layout</span><span class="la-sep">·</span><span class="la-w">Flexibility</span><span class="la-sep">·</span><span class="la-w">Illustration</span><span class="la-sep">·</span><span class="la-w">Typography</span><span class="la-sep">·</span><span class="la-w">CSS</span><span class="la-sep">·</span><span class="la-w">Learning</span><span class="la-sep">·</span></div></div></div><div class="la-row la-st" style="top:30.8cqw;font-size:5.2cqw;--t:44s"><div class="la-track"><div class="la-seg"><span class="la-w">Neurodivergence</span><span class="la-sep">/</span><span class="la-w">Books</span><span class="la-sep">/</span><span class="la-w">Knowledge</span><span class="la-sep">/</span><span class="la-w">Quiet Color</span><span class="la-sep">/</span><span class="la-w">Bold Composition</span><span class="la-sep">/</span><span class="la-w">Contextual</span><span class="la-sep">/</span><span class="la-w">Hand-Painted</span><span class="la-sep">/</span><span class="la-w">Simplistic</span><span class="la-sep">/</span><span class="la-w">Green</span><span class="la-sep">/</span><span class="la-w">Spec Sheet</span><span class="la-sep">/</span><span class="la-w">Watercolor</span><span class="la-sep">/</span><span class="la-w">Adaptability</span><span class="la-sep">/</span></div><div class="la-seg" aria-hidden="true"><span class="la-w">Neurodivergence</span><span class="la-sep">/</span><span class="la-w">Books</span><span class="la-sep">/</span><span class="la-w">Knowledge</span><span class="la-sep">/</span><span class="la-w">Quiet Color</span><span class="la-sep">/</span><span class="la-w">Bold Composition</span><span class="la-sep">/</span><span class="la-w">Contextual</span><span class="la-sep">/</span><span class="la-w">Hand-Painted</span><span class="la-sep">/</span><span class="la-w">Simplistic</span><span class="la-sep">/</span><span class="la-w">Green</span><span class="la-sep">/</span><span class="la-w">Spec Sheet</span><span class="la-sep">/</span><span class="la-w">Watercolor</span><span class="la-sep">/</span><span class="la-w">Adaptability</span><span class="la-sep">/</span></div></div></div><div class="la-row la-mo" style="top:38.7cqw;font-size:3.2cqw;--t:28s"><div class="la-track"><div class="la-seg"><span class="la-w">Typography</span><span class="la-sep">·</span><span class="la-w">Layout</span><span class="la-sep">·</span><span class="la-w">Interaction</span><span class="la-sep">·</span><span class="la-w">Illustration</span><span class="la-sep">·</span><span class="la-w">Motion</span><span class="la-sep">·</span><span class="la-w">Still Water</span><span class="la-sep">·</span><span class="la-w">Front-End</span><span class="la-sep">·</span><span class="la-w">Painting</span><span class="la-sep">·</span><span class="la-w">Atelier</span><span class="la-sep">·</span><span class="la-w">Design Systems</span><span class="la-sep">·</span><span class="la-w">비나리</span><span class="la-sep">·</span><span class="la-w">Illustrator</span><span class="la-sep">·</span></div><div class="la-seg" aria-hidden="true"><span class="la-w">Typography</span><span class="la-sep">·</span><span class="la-w">Layout</span><span class="la-sep">·</span><span class="la-w">Interaction</span><span class="la-sep">·</span><span class="la-w">Illustration</span><span class="la-sep">·</span><span class="la-w">Motion</span><span class="la-sep">·</span><span class="la-w">Still Water</span><span class="la-sep">·</span><span class="la-w">Front-End</span><span class="la-sep">·</span><span class="la-w">Painting</span><span class="la-sep">·</span><span class="la-w">Atelier</span><span class="la-sep">·</span><span class="la-w">Design Systems</span><span class="la-sep">·</span><span class="la-w">비나리</span><span class="la-sep">·</span><span class="la-w">Illustrator</span><span class="la-sep">·</span></div></div></div><div class="la-row la-in" style="top:44.2cqw;font-size:3.8cqw;--t:24s"><div class="la-track"><div class="la-seg"><span class="la-w">Books</span><span class="la-sep">·</span><span class="la-w">Watercolor</span><span class="la-sep">·</span><span class="la-w">Media Arts</span><span class="la-sep">·</span><span class="la-w">Front-End</span><span class="la-sep">·</span><span class="la-w">Prototyping</span><span class="la-sep">·</span><span class="la-w">Motion</span><span class="la-sep">·</span><span class="la-w">Spec Sheet</span><span class="la-sep">·</span><span class="la-w">Emotion</span><span class="la-sep">·</span><span class="la-w">Neurodivergence</span><span class="la-sep">·</span><span class="la-w">Still Water</span><span class="la-sep">·</span><span class="la-w">Pixel Art</span><span class="la-sep">·</span><span class="la-w">Cinematography</span><span class="la-sep">·</span></div><div class="la-seg" aria-hidden="true"><span class="la-w">Books</span><span class="la-sep">·</span><span class="la-w">Watercolor</span><span class="la-sep">·</span><span class="la-w">Media Arts</span><span class="la-sep">·</span><span class="la-w">Front-End</span><span class="la-sep">·</span><span class="la-w">Prototyping</span><span class="la-sep">·</span><span class="la-w">Motion</span><span class="la-sep">·</span><span class="la-w">Spec Sheet</span><span class="la-sep">·</span><span class="la-w">Emotion</span><span class="la-sep">·</span><span class="la-w">Neurodivergence</span><span class="la-sep">·</span><span class="la-w">Still Water</span><span class="la-sep">·</span><span class="la-w">Pixel Art</span><span class="la-sep">·</span><span class="la-w">Cinematography</span><span class="la-sep">·</span></div></div></div><div class="la-row la-st" style="top:50.5cqw;font-size:4.4cqw;--t:36s"><div class="la-track"><div class="la-seg"><span class="la-w">Psychological Development</span><span class="la-sep">/</span><span class="la-w">Simplistic</span><span class="la-sep">/</span><span class="la-w">Quiet Color</span><span class="la-sep">/</span><span class="la-w">Process</span><span class="la-sep">/</span><span class="la-w">Books</span><span class="la-sep">/</span><span class="la-w">Acrylic</span><span class="la-sep">/</span><span class="la-w">Flexibility</span><span class="la-sep">/</span><span class="la-w">Water</span><span class="la-sep">/</span><span class="la-w">Dark Academia</span><span class="la-sep">/</span><span class="la-w">Botanical</span><span class="la-sep">/</span><span class="la-w">Spec Sheet</span><span class="la-sep">/</span><span class="la-w">Knowledge</span><span class="la-sep">/</span></div><div class="la-seg" aria-hidden="true"><span class="la-w">Psychological Development</span><span class="la-sep">/</span><span class="la-w">Simplistic</span><span class="la-sep">/</span><span class="la-w">Quiet Color</span><span class="la-sep">/</span><span class="la-w">Process</span><span class="la-sep">/</span><span class="la-w">Books</span><span class="la-sep">/</span><span class="la-w">Acrylic</span><span class="la-sep">/</span><span class="la-w">Flexibility</span><span class="la-sep">/</span><span class="la-w">Water</span><span class="la-sep">/</span><span class="la-w">Dark Academia</span><span class="la-sep">/</span><span class="la-w">Botanical</span><span class="la-sep">/</span><span class="la-w">Spec Sheet</span><span class="la-sep">/</span><span class="la-w">Knowledge</span><span class="la-sep">/</span></div></div></div><div class="la-row la-mo" style="top:57.4cqw;font-size:3.0cqw;--t:30s"><div class="la-track"><div class="la-seg"><span class="la-w">Front-End</span><span class="la-sep">·</span><span class="la-w">CSS</span><span class="la-sep">·</span><span class="la-w">Painting</span><span class="la-sep">·</span><span class="la-w">Heuristics</span><span class="la-sep">·</span><span class="la-w">Study with Me</span><span class="la-sep">·</span><span class="la-w">Animation</span><span class="la-sep">·</span><span class="la-w">Typography</span><span class="la-sep">·</span><span class="la-w">Project ND</span><span class="la-sep">·</span><span class="la-w">Illustrator</span><span class="la-sep">·</span><span class="la-w">Still Water</span><span class="la-sep">·</span><span class="la-w">Layout</span><span class="la-sep">·</span><span class="la-w">Vinted</span><span class="la-sep">·</span></div><div class="la-seg" aria-hidden="true"><span class="la-w">Front-End</span><span class="la-sep">·</span><span class="la-w">CSS</span><span class="la-sep">·</span><span class="la-w">Painting</span><span class="la-sep">·</span><span class="la-w">Heuristics</span><span class="la-sep">·</span><span class="la-w">Study with Me</span><span class="la-sep">·</span><span class="la-w">Animation</span><span class="la-sep">·</span><span class="la-w">Typography</span><span class="la-sep">·</span><span class="la-w">Project ND</span><span class="la-sep">·</span><span class="la-w">Illustrator</span><span class="la-sep">·</span><span class="la-w">Still Water</span><span class="la-sep">·</span><span class="la-w">Layout</span><span class="la-sep">·</span><span class="la-w">Vinted</span><span class="la-sep">·</span></div></div></div><div class="la-row la-in" style="top:62.7cqw;font-size:3.4cqw;--t:27s"><div class="la-track"><div class="la-seg"><span class="la-w">Figma</span><span class="la-sep">·</span><span class="la-w">Hand-Painted</span><span class="la-sep">·</span><span class="la-w">Interaction</span><span class="la-sep">·</span><span class="la-w">Prototyping</span><span class="la-sep">·</span><span class="la-w">Botanical</span><span class="la-sep">·</span><span class="la-w">Graphic Design</span><span class="la-sep">·</span><span class="la-w">Photoshop</span><span class="la-sep">·</span><span class="la-w">HTML</span><span class="la-sep">·</span><span class="la-w">Quiet Color</span><span class="la-sep">·</span><span class="la-w">Knowledge</span><span class="la-sep">·</span><span class="la-w">CSS</span><span class="la-sep">·</span><span class="la-w">Process</span><span class="la-sep">·</span></div><div class="la-seg" aria-hidden="true"><span class="la-w">Figma</span><span class="la-sep">·</span><span class="la-w">Hand-Painted</span><span class="la-sep">·</span><span class="la-w">Interaction</span><span class="la-sep">·</span><span class="la-w">Prototyping</span><span class="la-sep">·</span><span class="la-w">Botanical</span><span class="la-sep">·</span><span class="la-w">Graphic Design</span><span class="la-sep">·</span><span class="la-w">Photoshop</span><span class="la-sep">·</span><span class="la-w">HTML</span><span class="la-sep">·</span><span class="la-w">Quiet Color</span><span class="la-sep">·</span><span class="la-w">Knowledge</span><span class="la-sep">·</span><span class="la-w">CSS</span><span class="la-sep">·</span><span class="la-w">Process</span><span class="la-sep">·</span></div></div></div><div class="la-row la-st" style="top:68.5cqw;font-size:4.6cqw;--t:40s"><div class="la-track"><div class="la-seg"><span class="la-w">Simplistic</span><span class="la-sep">/</span><span class="la-w">Contextual</span><span class="la-sep">/</span><span class="la-w">Detail-Oriented</span><span class="la-sep">/</span><span class="la-w">Mixed Media</span><span class="la-sep">/</span><span class="la-w">Hand-Painted</span><span class="la-sep">/</span><span class="la-w">Emotion</span><span class="la-sep">/</span><span class="la-w">Dark Academia</span><span class="la-sep">/</span><span class="la-w">Bold Composition</span><span class="la-sep">/</span><span class="la-w">Botanical</span><span class="la-sep">/</span><span class="la-w">Restraint</span><span class="la-sep">/</span><span class="la-w">Knowledge</span><span class="la-sep">/</span><span class="la-w">Watercolor</span><span class="la-sep">/</span></div><div class="la-seg" aria-hidden="true"><span class="la-w">Simplistic</span><span class="la-sep">/</span><span class="la-w">Contextual</span><span class="la-sep">/</span><span class="la-w">Detail-Oriented</span><span class="la-sep">/</span><span class="la-w">Mixed Media</span><span class="la-sep">/</span><span class="la-w">Hand-Painted</span><span class="la-sep">/</span><span class="la-w">Emotion</span><span class="la-sep">/</span><span class="la-w">Dark Academia</span><span class="la-sep">/</span><span class="la-w">Bold Composition</span><span class="la-sep">/</span><span class="la-w">Botanical</span><span class="la-sep">/</span><span class="la-w">Restraint</span><span class="la-sep">/</span><span class="la-w">Knowledge</span><span class="la-sep">/</span><span class="la-w">Watercolor</span><span class="la-sep">/</span></div></div></div></div>
             </div>
-          <div class="nd-thumb" id="preview-nd" hidden role="img" aria-label="A looping mockup of the Project ND homework chat: a question in plain words, a hint, a student answer, and feedback">
+          <div class="nd-thumb" id="preview-nd" role="img" aria-label="A looping mockup of the Project ND homework chat: a question in plain words, a hint, a student answer, and feedback">
               <div class="nd-thumb-win">
                 <div class="nd-thumb-top"><span>Homework Companion</span><span class="nd-thumb-tok">12 tokens</span></div>
                 <div class="nd-thumb-body">
@@ -190,55 +296,48 @@
                 </div>
               </div>
             </div>
-          <div class="da-thumb" id="preview-da" hidden role="img" aria-label="비나리 floating beside the jellyfish desktop pet, which cycles through its overheating animation">
+          <div class="da-thumb" id="preview-da" role="img" aria-label="비나리 floating beside the jellyfish desktop pet, which cycles through its overheating animation">
               <img class="da-binari" src="IMG_/eunara/eunara-moving.png" alt="">
               <img class="da-jelly" src="IMG_/eunara/web/thumb-overheat-1.png" alt="" data-frames="IMG_/eunara/web/thumb-overheat-1.png|IMG_/eunara/web/thumb-overheat-2.png|IMG_/eunara/web/thumb-overheat-3.png|IMG_/eunara/web/thumb-overheat-4.png|IMG_/eunara/web/thumb-overheat-5.png|IMG_/eunara/web/thumb-overheat-6.png|IMG_/eunara/web/thumb-overheat-7.png">
             </div>
-          <span class="preview-visual-text" id="preview-visual-text"></span>
         </div>
-        <p class="project-preview-tag" id="preview-tag"></p>
-        <h3 class="project-preview-title" id="preview-title"></h3>
-        <p class="project-preview-desc" id="preview-desc"></p>
+        <div class="pile-paper pile-info is-up" id="pile-info" style="--fx:15;--fy:52;--fr:1.5deg;--w:46">
+          <div class="pile-info-content" id="pile-info-content">
+            <p class="project-preview-tag" id="preview-tag"></p>
+            <h3 class="project-preview-title" id="preview-title"></h3>
+            <p class="project-preview-desc" id="preview-desc"></p>
+            <a class="file-open" id="file-open" href="case_nd.html">Open file <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
       </div>
     </aside>
 
   </main>
 
-  <footer class="site-footer-flat">
-    <p>&copy; 2026 Solbee Lee. All rights reserved.</p>
+  <footer class="site-footer-flat site-foot" id="site-foot">
+    <!-- Contact on the left; on the right, room for a signature with a wax
+         seal pressed over its corner (site-footer.js presses the seal each
+         time the footer scrolls into view). To add the signature, put an
+         <img> inside .foot-sign. -->
+    <div class="foot-card" id="foot-stamp-pad">
+      <div class="foot-contact">
+        <p class="foot-eyebrow">Get in touch</p>
+        <ul class="foot-links">
+          <li><span>Email</span><a href="mailto:sol16.rena@gmail.com">sol16.rena@gmail.com</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/solbee-lee-053358386/" target="_blank" rel="noopener">/in/solbee-lee</a></li>
+          <li><span>Instagram</span><a href="https://www.instagram.com/bee._.nus/" target="_blank" rel="noopener">@bee._.nus</a></li>
+          <li><span>Resume</span><a href="IMG_/Solbee-Lee-Resume.pdf" target="_blank" rel="noopener">PDF</a></li>
+        </ul>
+      </div>
+      <div class="foot-signed">
+        <div class="foot-sign" id="foot-sign"><!-- signature image goes here --></div>
+        <div class="foot-stamp-slot" id="foot-stamp-slot" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="foot-copy">&copy; 2026 Solbee Lee. All rights reserved.</p>
   </footer>
 
   <script>
-    // Metaball blob field — ambient blobs drift on their own via CSS; this
-    // just steers the one "cursor" blob toward the pointer, eased so it
-    // trails smoothly rather than snapping to each pointermove event.
-    (function () {
-      var hero = document.getElementById('hero-panel');
-      var cursorBlob = document.getElementById('hero-blob-cursor');
-      if (!hero || !cursorBlob) return;
-
-      var targetX = null, targetY = null;
-      var curX = 0, curY = 0, started = false;
-
-      hero.addEventListener('pointermove', function (e) {
-        var rect = hero.getBoundingClientRect();
-        targetX = e.clientX - rect.left;
-        targetY = e.clientY - rect.top;
-        if (!started) { curX = targetX; curY = targetY; started = true; }
-      });
-
-      function raf() {
-        if (targetX !== null) {
-          curX += (targetX - curX) * 0.12;
-          curY += (targetY - curY) * 0.12;
-          cursorBlob.style.transform =
-            'translate3d(' + (curX - 65) + 'px,' + (curY - 65) + 'px, 0)';
-        }
-        requestAnimationFrame(raf);
-      }
-      raf();
-    })();
-
     // Custom ease-out smooth scroll — native scrollIntoView's easing can't
     // be customized, so this animates scrollY on an ease-out curve instead.
     function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
@@ -264,72 +363,445 @@
       var target = document.getElementById('projects-section');
       if (!cue || !target) return;
       cue.addEventListener('click', function () {
-        var targetY = target.getBoundingClientRect().top + window.scrollY;
+        var nav = document.querySelector('.nav-topleft');
+        var targetY = target.getBoundingClientRect().top + window.scrollY - (nav ? nav.offsetHeight : 0);
         smoothScrollTo(targetY, 900);
       });
     })();
 
-    // Hover/focus preview — updates the right-hand panel with the
-    // hovered project's info. Swap the placeholder visual for a real
-    // <img> per project once screenshots exist.
+    // File pile — builds one cover per project (its animated preview, or
+    // its image) plus the extra pages listed in data-pile, then lets the
+    // list, the small covers and the mobile tabs all drive the same pile.
     (function () {
-      var rows    = document.querySelectorAll('.project-row');
-      var preview = document.getElementById('project-preview');
-      var visual  = document.getElementById('preview-visual');
-      var tag     = document.getElementById('preview-tag');
-      var title   = document.getElementById('preview-title');
-      var desc    = document.getElementById('preview-desc');
+      var rows  = Array.prototype.slice.call(document.querySelectorAll('.project-row'));
+      var stage = document.getElementById('pile-stage');
+      var info  = document.getElementById('pile-info');
+      if (!stage || !info || !rows.length) return;
+      var infoContent = document.getElementById('pile-info-content');
+      var tag = document.getElementById('preview-tag');
+      var title = document.getElementById('preview-title');
+      var desc = document.getElementById('preview-desc');
+      var openLink = document.getElementById('file-open');
+      var tabs = document.querySelectorAll('.pile-tab');
+      var THUMB = { 'muztime': 'preview-mz', 'vinted-compare': 'preview-vt', 'atlas': 'preview-la', 'nd-chat': 'preview-nd', 'desktop-agent': 'preview-da' };
+      // Where each file rests in the pile (x, y as % of the stage, tilt)
+      var HOME = [[-3, 56, 4], [2, 74, -6], [21, 77, 3], [41, 75, -3], [61, 77, 5], [80, 72, -4]];
+      // Where a file's extra pages land when it is up (x, y, width, tilt)
+      var SLOT = [[58, 2, 31, 4], [63, 45, 27, -4]];
+      var files = [], active = -1, zTop = 40;
+      // Stickers: where they land (x, y, width, tilt) and what they are.
+      var STICKER_SLOT = [[49, -1, 9, -12], [57, 47, 8, 10]];
+      function solid(body, color, top) {     // filled shape with a white die-cut edge
+        return '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round">' + body +
+          '</g><g fill="' + color + '">' + body + '</g>' + (top || '') + '</svg>';
+      }
+      function line(body, color, top) {      // outline shape with a white die-cut edge
+        return '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">' + body +
+          '</g><g fill="none" stroke="' + color + '" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">' + body + '</g>' + (top || '') + '</svg>';
+      }
+      var STICKERS = {
+        muz: [
+          solid('<rect x="17.5" y="11" width="3" height="23"/><rect x="34" y="7" width="3" height="21"/><path d="M17.5 11l19.5-4.5v6L17.5 17z"/><ellipse cx="14.5" cy="34" rx="6" ry="4.4"/><ellipse cx="31" cy="28" rx="6" ry="4.4"/>', '#e0605a'),
+          solid('<rect x="8" y="20" width="6" height="16" rx="3"/><rect x="17" y="10" width="6" height="30" rx="3"/><rect x="26" y="16" width="6" height="22" rx="3"/><rect x="35" y="23" width="6" height="12" rx="3"/>', '#0e0e0e')
+        ],
+        nd: [
+          solid('<g transform="rotate(40 24 24)"><rect x="20" y="5" width="8" height="27" rx="1.2"/><path d="M20 32h8l-4 10z"/></g>', '#2b3a67'),
+          solid('<path d="M24 6l5.3 11.4 12.4 1.5-9.2 8.5 2.5 12.3L24 33.6 13 39.7l2.5-12.3-9.2-8.5 12.4-1.5z"/>', '#c98a2b')
+        ],
+        agent: [
+          solid('<path d="M12 12h8v4h8v-4h8v4h4v12h-4v4h-4v4h-4v4h-8v-4h-4v-4h-4v-4H8V16h4z"/>', '#e86a8a'),
+          solid('<path d="M24 6c1.5 9 7 14.5 16 18-9 3.5-14.5 9-16 18-1.5-9-7-14.5-16-18 9-3.5 14.5-9 16-18z"/>', '#4aa3e0')
+        ],
+        vinted: [
+          solid('<path d="M8 22L24 6h14a4 4 0 0 1 4 4v14L26 40a3 3 0 0 1-4 0L8 26a3 3 0 0 1 0-4z"/>', '#2f7f86', '<circle cx="34" cy="14" r="3.2" fill="#fff"/>'),
+          line('<path d="M24 15a4 4 0 1 1 4-4"/><path d="M24 15v4L6 33h36L24 19"/>', '#0B1E2D')
+        ],
+        study: [
+          solid('<path d="M24 6c7 9 12 15 12 22a12 12 0 0 1-24 0c0-7 5-13 12-22z"/>', '#4c7a8a'),
+          solid('<path d="M14 34a8 8 0 0 1 1-16 11 11 0 0 1 21 3 7 7 0 0 1-1 13z"/>', '#0B1E2D')
+        ],
+        atlas: [
+          solid('<path d="M10 38C10 18 22 8 40 8c0 18-10 30-30 30z"/>', '#3F6B57', '<path d="M12 36L31 17" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'),
+          line('<circle cx="24" cy="24" r="15"/>', '#0B1E2D', '<path d="M24 12l5 12-5 12-5-12z" fill="#0B1E2D"/>')
+        ]
+      };
 
-      var visualImg  = document.getElementById('preview-visual-img');
-      var visualText = document.getElementById('preview-visual-text');
-      var visualDa   = document.getElementById('preview-da');
-      var visualNd   = document.getElementById('preview-nd');
-      var visualMz   = document.getElementById('preview-mz');
-      var visualVt   = document.getElementById('preview-vt');
-      var visualLa   = document.getElementById('preview-la');
+      function el(tagName, cls) { var e = document.createElement(tagName); e.className = cls; return e; }
+      function place(paper, home, fx, fy, fr, w) {
+        paper.style.setProperty('--hx', home[0]); paper.style.setProperty('--hy', home[1]);
+        paper.style.setProperty('--hr', home[2] + 'deg');
+        paper.style.setProperty('--fx', fx); paper.style.setProperty('--fy', fy);
+        paper.style.setProperty('--fr', fr + 'deg'); paper.style.setProperty('--w', w);
+      }
 
-      function showPreview(row) {
-        var imgSrc = row.dataset.img;
-        var kind = row.dataset.anim || '';
-        var isAnim = kind === 'desktop-agent' || kind === 'nd-chat' || kind === 'muztime' || kind === 'vinted-compare' || kind === 'atlas';
-        visualMz.hidden = kind !== 'muztime';
-        visualVt.hidden = kind !== 'vinted-compare';
-        visualLa.hidden = kind !== 'atlas';
-        visualDa.hidden = kind !== 'desktop-agent';
-        visualNd.hidden = kind !== 'nd-chat';
-        visual.classList.toggle('is-da', isAnim);
-        if (isAnim) {
-          visualImg.hidden = true;
-          visualImg.src = '';
-          visualText.textContent = '';
-        } else if (imgSrc) {
-          visualImg.src = imgSrc;
-          visualImg.alt = row.dataset.title || '';
-          visualImg.hidden = false;
-          visualText.textContent = '';
-        } else {
-          visualImg.hidden = true;
-          visualImg.src = '';
-          visualText.textContent = row.dataset.title || '';
+      rows.forEach(function (row, i) {
+        var home = HOME[i % HOME.length];
+        var kit = row.dataset.kit ? ' pile-k-' + row.dataset.kit : '';
+        var cover = el('div', 'pile-paper pile-cover' + kit);
+        cover.dataset.p = i;
+        place(cover, home, 3, 4, -2, 50);
+        var label = el('span', 'pile-label');
+        label.textContent = row.querySelector('.project-row-num').textContent + ' — ' + row.dataset.title;
+        cover.appendChild(label);
+        var visual = el('div', 'project-preview-visual');
+        var thumb = THUMB[row.dataset.anim] && document.getElementById(THUMB[row.dataset.anim]);
+        if (thumb) { visual.classList.add('is-da'); visual.appendChild(thumb); }
+        else {
+          var im = el('img', 'preview-visual-img');
+          im.src = row.dataset.img; im.alt = ''; im.draggable = false;
+          visual.appendChild(im);
         }
-        tag.textContent    = row.dataset.tag || '';
-        title.textContent  = row.dataset.title || '';
-        desc.textContent   = row.dataset.desc || '';
-        preview.classList.add('is-visible');
-        preview.setAttribute('aria-hidden', 'false');
-      }
+        cover.appendChild(visual);
+        stage.appendChild(cover);
 
-      function hidePreview() {
-        preview.classList.remove('is-visible');
-        preview.setAttribute('aria-hidden', 'true');
-      }
-
-      rows.forEach(function (row) {
-        row.addEventListener('mouseenter', function () { showPreview(row); });
-        row.addEventListener('focus',      function () { showPreview(row); });
-        row.addEventListener('mouseleave', hidePreview);
-        row.addEventListener('blur',       hidePreview);
+        var extras = (row.dataset.pile || '').split(';').filter(Boolean).map(function (item, n) {
+          var parts = item.split('|'), slot = SLOT[n % SLOT.length];
+          var paper = el('div', 'pile-paper pile-extra' + kit + (parts[2] ? ' pile-' + parts[2] : ''));
+          paper.dataset.p = i;
+          place(paper, home, slot[0] + (parts[2] === 'phone' ? 7 : 0), slot[1], slot[3], parts[2] === 'phone' ? 17 : slot[2]);
+          var img = el('img', 'pile-img');
+          img.src = parts[0]; img.alt = ''; img.draggable = false; img.loading = 'lazy';
+          img.style.setProperty('--ar', parts[1] || '4/3');
+          paper.appendChild(img);
+          stage.appendChild(paper);
+          return paper;
+        });
+        // Small die-cut stickers that belong to the project (a music note
+        // for MuzTime, a price tag for Vinted…). They come up with the file
+        // and can be dragged like any other sheet.
+        var stickers = (STICKERS[row.dataset.kit] || []).map(function (def, n) {
+          var slot = STICKER_SLOT[n % STICKER_SLOT.length];
+          var paper = el('div', 'pile-paper pile-extra pile-sticker');
+          paper.dataset.p = i;
+          place(paper, home, slot[0], slot[1], slot[3], slot[2]);
+          paper.innerHTML = def;
+          stage.appendChild(paper);
+          return paper;
+        });
+        files.push({ row: row, cover: cover, papers: [cover].concat(extras, stickers) });
       });
+
+      function setActive(i) {
+        if (i === active || !files[i]) return;
+        active = i;
+        var row = files[i].row;
+        files.forEach(function (f, n) {
+          f.papers.forEach(function (p) {
+            p.classList.toggle('is-up', n === i);
+            p.style.removeProperty('--dx'); p.style.removeProperty('--dy'); p.style.zIndex = '';
+          });
+          f.row.classList.toggle('is-active', n === i);
+        });
+        info.style.removeProperty('--dx'); info.style.removeProperty('--dy'); info.style.zIndex = '';
+        tabs.forEach(function (t, n) {
+          t.classList.toggle('is-active', n === i);
+          t.setAttribute('aria-selected', n === i ? 'true' : 'false');
+        });
+        // the info slip takes the paper of the file that is up
+        info.className = info.className.replace(/\s*pile-k-\S+/g, '') + (row.dataset.kit ? ' pile-k-' + row.dataset.kit : '');
+        tag.textContent = row.dataset.tag || '';
+        title.textContent = row.dataset.title || '';
+        desc.textContent = row.dataset.desc || '';
+        openLink.href = row.getAttribute('href');
+        infoContent.classList.remove('is-swapping');
+        void infoContent.offsetWidth;
+        infoContent.classList.add('is-swapping');
+      }
+
+      rows.forEach(function (row, i) {
+        row.addEventListener('mouseenter', function () { setActive(i); });
+        row.addEventListener('focus',      function () { setActive(i); });
+      });
+      tabs.forEach(function (tab, i) { tab.addEventListener('click', function () { setActive(i); }); });
+
+      // Drag any sheet; a press without movement counts as a click:
+      // a small cover comes up, the cover that is up opens its file,
+      // any other sheet just comes to the top of the pile.
+      var freeLayout = window.matchMedia('(min-width: 801px)');
+      stage.querySelectorAll('.pile-paper').forEach(function (paper) {
+        var sx, sy, bx, by, moved, down = false;
+        paper.addEventListener('pointerdown', function (e) {
+          if (e.button !== 0 || e.target.closest('a')) return;
+          down = true; moved = false; sx = e.clientX; sy = e.clientY;
+          bx = parseFloat(paper.style.getPropertyValue('--dx')) || 0;
+          by = parseFloat(paper.style.getPropertyValue('--dy')) || 0;
+          if (freeLayout.matches) { paper.setPointerCapture(e.pointerId); paper.style.zIndex = ++zTop; }
+        });
+        paper.addEventListener('pointermove', function (e) {
+          if (!down || !freeLayout.matches) return;
+          var dx = e.clientX - sx, dy = e.clientY - sy;
+          if (!moved && Math.abs(dx) + Math.abs(dy) < 5) return;
+          moved = true; paper.classList.add('is-dragging');
+          paper.style.setProperty('--dx', (bx + dx) + 'px');
+          paper.style.setProperty('--dy', (by + dy) + 'px');
+        });
+        function end() {
+          if (!down) return;
+          down = false; paper.classList.remove('is-dragging');
+          if (moved || !paper.classList.contains('pile-cover')) return;
+          var p = parseInt(paper.dataset.p, 10);
+          if (p !== active) setActive(p);
+          else window.location.href = files[p].row.getAttribute('href');
+        }
+        paper.addEventListener('pointerup', end);
+        paper.addEventListener('pointercancel', function () { down = false; paper.classList.remove('is-dragging'); });
+      });
+
+      setActive(0);
+    })();
+
+    // Hero paint: still pools of white watercolor on the green ground.
+    // Everything that never changes (the paper's pull on the edges, blooms,
+    // pooling, grain) is computed ONCE into two textures. Each frame then
+    // only adds up the pools and reads those textures, which is what keeps
+    // dragging smooth. Falls back to the CSS blobs without WebGL.
+    (function () {
+      var hero = document.getElementById('hero-panel');
+      var canvas = document.getElementById('hero-paint');
+      var hint = document.getElementById('hero-paint-hint');
+      if (!hero || !canvas) return;
+      var gl = null;
+      try { gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false }); } catch (e) {}
+
+      function legacy() {
+        hero.classList.remove('has-paint');
+        var cursorBlob = document.getElementById('hero-blob-cursor');
+        if (!cursorBlob) return;
+        var tx = null, ty = null, cx = 0, cy = 0, started = false;
+        hero.addEventListener('pointermove', function (e) {
+          var r = hero.getBoundingClientRect();
+          tx = e.clientX - r.left; ty = e.clientY - r.top;
+          if (!started) { cx = tx; cy = ty; started = true; }
+        });
+        (function raf() {
+          if (tx !== null) {
+            cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
+            cursorBlob.style.transform = 'translate3d(' + (cx - 65) + 'px,' + (cy - 65) + 'px, 0)';
+          }
+          requestAnimationFrame(raf);
+        })();
+      }
+      if (!gl) { legacy(); return; }
+
+      var MAX = 40;
+      var VERT = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }';
+      var NOISE = [
+        'precision highp float;',
+        'uniform vec2 uRes;',
+        // hash without sin(): the sin-based one breaks into bands on some GPUs
+        'float hash(vec2 p){ vec3 p3 = fract(vec3(p.xyx)*0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y)*p3.z); }',
+        'float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);',
+        '  return mix(mix(hash(i), hash(i+vec2(1.0,0.0)), f.x), mix(hash(i+vec2(0.0,1.0)), hash(i+vec2(1.0,1.0)), f.x), f.y); }',
+        'float fbm(vec2 p){ float v = 0.0, a = 0.5; for (int i = 0; i < 5; i++){ v += a*noise(p); p = p*2.03 + 17.0; a *= 0.5; } return v; }'
+      ].join('\n');
+      // Baked texture A: edge warp (xy), ragged-front noise (z), bloom noise (w)
+      var BAKE_A = NOISE + '\n' + [
+        'void main(){',
+        '  vec2 p = (gl_FragCoord.xy - 0.5*uRes)/min(uRes.x, uRes.y);',
+        '  vec2 w = 0.14*vec2(fbm(p*1.6) - 0.5, fbm(p*1.6 + vec2(5.2, 0.0)) - 0.5) + 0.05*vec2(fbm(p*6.0 + 11.0) - 0.5, fbm(p*6.0 + 23.0) - 0.5);',
+        '  float edge = (fbm(p*17.0) - 0.5)*0.17 + (fbm(p*44.0 + 7.0) - 0.5)*0.08;',
+        '  gl_FragColor = vec4(w/0.2 + 0.5, edge/0.3 + 0.5, fbm(p*4.3 + vec2(3.1, 0.0)));',
+        '}'
+      ].join('\n');
+      // Baked texture B: bloom-edge noise (x), pooling (y), paper grain (z)
+      var BAKE_B = NOISE + '\n' + [
+        'void main(){',
+        '  vec2 p = (gl_FragCoord.xy - 0.5*uRes)/min(uRes.x, uRes.y);',
+        '  float grain = 0.5*noise(gl_FragCoord.xy*0.85) + 0.5*noise(gl_FragCoord.xy*0.33 + 40.0);',
+        '  gl_FragColor = vec4(fbm(p*23.0), fbm(p*2.6), grain, 1.0);',
+        '}'
+      ].join('\n');
+      var MAIN = [
+        'precision highp float;',
+        'uniform vec2 uRes; uniform vec4 uBalls[' + MAX + ']; uniform int uCount; uniform vec4 uText;',
+        'uniform sampler2D uA; uniform sampler2D uB;',
+        'void main(){',
+        '  vec2 uv = gl_FragCoord.xy/uRes;',
+        '  vec4 A = texture2D(uA, uv); vec4 B = texture2D(uB, uv);',
+        '  vec2 p = (gl_FragCoord.xy - 0.5*uRes)/min(uRes.x, uRes.y);',
+        '  vec2 q = p + (A.xy - 0.5)*0.2;',
+        // each ball is a soft pool of pigment; pools add where they overlap
+        '  float f = 0.0;',
+        '  for (int i = 0; i < ' + MAX + '; i++){ if (i >= uCount) break; vec4 b = uBalls[i]; vec2 d = q - b.xy; f += b.w*exp(-dot(d,d)/(b.z*b.z)); }',
+        '  float fn = f + (A.z - 0.5)*0.3;',                                  // ragged, feathered front
+        '  float w1 = smoothstep(0.15, 0.19, fn);',                           // the wash
+        '  float e1 = w1*(1.0 - smoothstep(0.19, 0.34, fn));',                // pigment at its rim
+        '  float inner = f*0.5 + 0.75*A.w;',                                  // blooms inside it
+        '  float b1 = smoothstep(0.62, 0.66, inner + (B.x - 0.5)*0.10);',
+        '  float be = b1*(1.0 - smoothstep(0.66, 0.80, inner));',
+        '  float pool = 0.60 + 0.80*B.y;',
+        '  float a = w1*(0.30*pool + b1*0.12 + be*0.15) + e1*0.26;',
+        '  a += w1*0.15*smoothstep(0.3, 1.5, f);',
+        '  a *= 0.78 + 0.44*B.z;',                                            // paper grain
+        '  a += smoothstep(0.05, 0.15, fn)*(1.0 - w1)*0.05;',                 // damp halo
+        '  vec2 dq = max(max(uText.xy - uv, uv - uText.zw), 0.0);',           // thin behind the text
+        '  float wash = 1.0 - smoothstep(0.0, 0.14, length(dq*vec2(uRes.x/uRes.y, 1.0)));',
+        '  a *= 1.0 - 0.74*wash;',
+        '  a = clamp(a, 0.0, 0.94);',
+        '  gl_FragColor = vec4(vec3(0.957, 0.965, 0.953)*a, a);',
+        '}'
+      ].join('\n');
+
+      function program(fragSrc) {
+        var vs = gl.createShader(gl.VERTEX_SHADER); gl.shaderSource(vs, VERT); gl.compileShader(vs);
+        var fs = gl.createShader(gl.FRAGMENT_SHADER); gl.shaderSource(fs, fragSrc); gl.compileShader(fs);
+        if (!gl.getShaderParameter(vs, gl.COMPILE_STATUS) || !gl.getShaderParameter(fs, gl.COMPILE_STATUS)) return null;
+        var pr = gl.createProgram();
+        gl.attachShader(pr, vs); gl.attachShader(pr, fs);
+        gl.bindAttribLocation(pr, 0, 'p');
+        gl.linkProgram(pr);
+        return gl.getProgramParameter(pr, gl.LINK_STATUS) ? pr : null;
+      }
+      var progA = program(BAKE_A), progB = program(BAKE_B), prog = program(MAIN);
+      if (!progA || !progB || !prog) { legacy(); return; }
+      var buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      var uRes = gl.getUniformLocation(prog, 'uRes'), uBalls = gl.getUniformLocation(prog, 'uBalls');
+      var uCount = gl.getUniformLocation(prog, 'uCount'), uText = gl.getUniformLocation(prog, 'uText');
+      var uA = gl.getUniformLocation(prog, 'uA'), uB = gl.getUniformLocation(prog, 'uB');
+      var textBox = document.querySelector('.hero-full-inner');
+      var W = 1, H = 1, texA = null, texB = null, fbo = gl.createFramebuffer(), ok = true;
+
+      function target() {
+        var t = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        return t;
+      }
+      function bakeInto(tex, pr) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+        if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) { ok = false; return; }
+        gl.viewport(0, 0, W, H);
+        gl.useProgram(pr);
+        gl.uniform2f(gl.getUniformLocation(pr, 'uRes'), W, H);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+      function resize() {
+        var r = canvas.getBoundingClientRect();
+        var scale = Math.min(window.devicePixelRatio || 1, 2) * 0.7;
+        var px = r.width * r.height * scale * scale;
+        if (px > 1100000) scale *= Math.sqrt(1100000 / px);       // cap the work on large screens
+        W = Math.max(1, Math.round(r.width * scale)); H = Math.max(1, Math.round(r.height * scale));
+        canvas.width = W; canvas.height = H;
+        if (texA) gl.deleteTexture(texA);
+        if (texB) gl.deleteTexture(texB);
+        texA = target(); texB = target();
+        bakeInto(texA, progA); bakeInto(texB, progB);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.viewport(0, 0, W, H);
+        wake = Math.max(wake, 4);
+      }
+
+      // The still pools: x, y as fractions of the hero, radius in units of
+      // its shorter side. Kept to the right so the name stays clear.
+      var AMBIENT = [[0.62, 0.24, 0.095], [0.82, 0.50, 0.125], [0.68, 0.74, 0.075], [0.91, 0.17, 0.058], [0.53, 0.56, 0.045], [0.94, 0.80, 0.065], [0.74, 0.37, 0.040]];
+      var drops = [], pointer = { x: 0, y: 0, tx: 0, ty: 0, on: false }, down = false, last = null;
+      var wake = 6;                  // frames left to draw; topped up when the mouse does something
+      var data = new Float32Array(MAX * 4);
+
+      function toSpace(x, y, r) { var m = Math.min(r.width, r.height); return [(x - r.width / 2) / m, (r.height / 2 - y) / m]; }
+      function drop(x, y, big) {
+        var r = hero.getBoundingClientRect(), s = toSpace(x - r.left, y - r.top, r);
+        if (drops.length >= 30) return;                           // full: no sudden disappearing of old paint
+        drops.push({ x: s[0], y: s[1], r: (big ? 0.040 : 0.022) + Math.random() * 0.016, born: performance.now() });
+        wake = 170;
+        if (hint) hint.classList.add('is-used');
+      }
+      hero.addEventListener('pointermove', function (e) {
+        var r = hero.getBoundingClientRect(), s = toSpace(e.clientX - r.left, e.clientY - r.top, r);
+        pointer.tx = s[0]; pointer.ty = s[1]; wake = Math.max(wake, 60);
+        if (!pointer.on) { pointer.x = s[0]; pointer.y = s[1]; pointer.on = true; }
+        if (down && last && Math.abs(e.clientX - last[0]) + Math.abs(e.clientY - last[1]) > 56) {
+          drop(e.clientX, e.clientY, false); last = [e.clientX, e.clientY];
+        }
+      });
+      hero.addEventListener('pointerdown', function (e) {
+        if (e.button !== 0 || e.target.closest('a, button')) return;
+        down = true; last = [e.clientX, e.clientY]; hero.classList.add('is-painting');
+        drop(e.clientX, e.clientY, true);
+      });
+      function up() { down = false; hero.classList.remove('is-painting'); }
+      window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+      hero.addEventListener('pointerleave', function () { pointer.on = false; wake = Math.max(wake, 4); });
+
+      function frame(now) {
+        requestAnimationFrame(frame);
+        var rect = hero.getBoundingClientRect();
+        var cover = document.getElementById('projects-section');
+        if (rect.bottom <= 0 || (cover && cover.getBoundingClientRect().top <= rect.top + 60)) {
+          // scrolled away: the paint goes back to how it started
+          if (drops.length || pointer.on) { drops.length = 0; pointer.on = false; wake = 4; }
+          return;
+        }
+        if (wake <= 0) return;       // nothing is changing, so nothing is drawn
+        wake -= 1;
+        var m = Math.min(rect.width, rect.height), n = 0, i;
+        for (i = 0; i < AMBIENT.length; i++) {
+          data[n * 4] = (AMBIENT[i][0] - 0.5) * rect.width / m; data[n * 4 + 1] = (0.5 - AMBIENT[i][1]) * rect.height / m;
+          data[n * 4 + 2] = AMBIENT[i][2]; data[n * 4 + 3] = 1; n++;
+        }
+        if (pointer.on || down) {
+          pointer.x += (pointer.tx - pointer.x) * 0.14; pointer.y += (pointer.ty - pointer.y) * 0.14;
+          data[n * 4] = pointer.x; data[n * 4 + 1] = pointer.y; data[n * 4 + 2] = 0.05; data[n * 4 + 3] = 0.7; n++;
+        }
+        for (i = 0; i < drops.length && n < MAX; i++) {
+          var d = drops[i], age = (now - d.born) / 1000;
+          // a drop spreads for a couple of seconds, then stays where it is
+          var k = Math.min(age, 2.5) / 2.5;
+          data[n * 4] = d.x; data[n * 4 + 1] = d.y;
+          data[n * 4 + 2] = d.r * (0.6 + 1.4 * (1 - (1 - k) * (1 - k)));
+          data[n * 4 + 3] = Math.min(age / 0.3, 1); n++;
+        }
+        gl.useProgram(prog);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texA); gl.uniform1i(uA, 0);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texB); gl.uniform1i(uB, 1);
+        if (textBox) {
+          var tb = textBox.getBoundingClientRect();
+          gl.uniform4f(uText, (tb.left - rect.left) / rect.width, 1 - (tb.bottom - rect.top) / rect.height,
+                              (tb.right - rect.left) / rect.width, 1 - (tb.top - rect.top) / rect.height);
+        }
+        gl.uniform2f(uRes, W, H);
+        gl.uniform4fv(uBalls, data); gl.uniform1i(uCount, n);
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+      hero.classList.add('has-paint');
+      var resizeTimer = null;
+      window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 150); });
+      window.addEventListener('scroll', function () { wake = Math.max(wake, 4); }, { passive: true });
+      resize();
+      if (!ok) { legacy(); return; }
+      requestAnimationFrame(frame);
+    })();
+
+    // Puddle edge: --p runs 0 → 1 as the projects sheet rises from the
+    // bottom of the screen to the nav bar. CSS flattens the curve and
+    // fades the ripple rings with it.
+    (function () {
+      var section = document.getElementById('projects-section');
+      var nav = document.querySelector('.nav-topleft');
+      if (!section) return;
+      var ticking = false;
+      function update() {
+        ticking = false;
+        var navH = nav ? nav.offsetHeight : 0;
+        var span = window.innerHeight - navH;
+        var top = section.getBoundingClientRect().top - navH;
+        var p = span > 0 ? 1 - top / span : 1;
+        p = Math.max(0, Math.min(1, p));
+        section.style.setProperty('--p', p.toFixed(4));
+      }
+      function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+      window.addEventListener('scroll', request, { passive: true });
+      window.addEventListener('resize', request);
+      update();
     })();
   
     // Desktop Agent thumbnail: jellyfish cycles its overheat frames.
@@ -367,6 +839,8 @@
       });
     })();
   </script>
+
+  <script src="site-footer.js"></script>
 
 </body>
 </html>

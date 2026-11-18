@@ -25,6 +25,50 @@
     <p class="page-intro-desc">Everything — UI/UX case studies, graphic design, and fine art, all in one place.</p>
   </header>
 
+  <!-- KEY WORKS — pulled out of the drawers and laid on the table.
+       The storybook can be paged through in place (script at the end). -->
+  <section class="arch-key" aria-labelledby="arch-key-title">
+    <div class="arch-key-head">
+      <p class="arch-eyebrow">Drawer 00 · Key works</p>
+      <h2 id="arch-key-title">Pulled for viewing</h2>
+    </div>
+
+    <article class="arch-book">
+      <div class="arch-tag"><span class="arch-acc">Acc. GD–001</span><span>Illustration</span><span>12 spreads</span></div>
+      <div class="arch-book-stage">
+        <button class="arch-book-nav" type="button" id="book-prev" aria-label="Previous spread">←</button>
+        <figure class="arch-book-page"><img id="book-img" src="IMG_/storybook/page-01.jpg" alt="Children’s book illustration, spread 1 of 12"></figure>
+        <button class="arch-book-nav" type="button" id="book-next" aria-label="Next spread">→</button>
+      </div>
+      <div class="arch-book-foot">
+        <div>
+          <h3>Children’s Book Illustration</h3>
+          <p>Illustration work for a children’s book. Turn the spreads here, or open the full mock-up.</p>
+        </div>
+        <div class="arch-book-meta">
+          <span id="book-count">01 / 12</span>
+          <a href="IMG_/childrens-book-storybook-mock-up.pdf" target="_blank" rel="noopener">Open the PDF ↗</a>
+        </div>
+      </div>
+      <span class="arch-stamp" aria-hidden="true">Key work</span>
+    </article>
+
+    <div class="arch-specimens">
+      <button class="arch-spec" type="button" data-key="card-neuro">
+        <span class="arch-spec-img"><img src="IMG_/FINE/neuro_typical.jpg" alt="neuro_, mixed-media painting" loading="lazy"></span>
+        <span class="arch-tag"><span class="arch-acc">Acc. FA–003</span><span>Mixed media</span></span>
+        <span class="arch-spec-title">neuro_</span>
+        <span class="arch-spec-desc">A double-sided work mapping the inner mind of my neurodivergent brother.</span>
+      </button>
+      <button class="arch-spec" type="button" data-key="card-sansuhwa">
+        <span class="arch-spec-img"><img src="IMG_/FINE/Sansuhwa.jpg" alt="sansuhwa, painting" loading="lazy"></span>
+        <span class="arch-tag"><span class="arch-acc">Acc. FA–005</span><span>Painting</span></span>
+        <span class="arch-spec-title">sansuhwa</span>
+        <span class="arch-spec-desc">A homage to Korean mountain-water painting.</span>
+      </button>
+    </div>
+  </section>
+
   <!-- MAIN CONTAINER -->
   <div class="project-container">
     <main class="project-main">
@@ -398,8 +442,27 @@
   </div>
 
   <!-- FOOTER -->
-  <footer class="site-footer-flat">
-    <p>&copy; 2026 Solbee Lee. All rights reserved.</p>
+  <footer class="site-footer-flat site-foot" id="site-foot">
+    <!-- Contact on the left; on the right, room for a signature with a wax
+         seal pressed over its corner (site-footer.js presses the seal each
+         time the footer scrolls into view). To add the signature, put an
+         <img> inside .foot-sign. -->
+    <div class="foot-card" id="foot-stamp-pad">
+      <div class="foot-contact">
+        <p class="foot-eyebrow">Get in touch</p>
+        <ul class="foot-links">
+          <li><span>Email</span><a href="mailto:sol16.rena@gmail.com">sol16.rena@gmail.com</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/solbee-lee-053358386/" target="_blank" rel="noopener">/in/solbee-lee</a></li>
+          <li><span>Instagram</span><a href="https://www.instagram.com/bee._.nus/" target="_blank" rel="noopener">@bee._.nus</a></li>
+          <li><span>Resume</span><a href="IMG_/Solbee-Lee-Resume.pdf" target="_blank" rel="noopener">PDF</a></li>
+        </ul>
+      </div>
+      <div class="foot-signed">
+        <div class="foot-sign" id="foot-sign"><!-- signature image goes here --></div>
+        <div class="foot-stamp-slot" id="foot-stamp-slot" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="foot-copy">&copy; 2026 Solbee Lee. All rights reserved.</p>
   </footer>
 
   <!-- ── LIGHTBOX MODAL ── -->
@@ -628,6 +691,49 @@
       });
     })();
   </script>
+
+  <script>
+    // Key works: page through the storybook, and open the two specimens
+    // in the same viewer their cards in the drawers use.
+    (function () {
+      var img = document.getElementById('book-img'), count = document.getElementById('book-count');
+      var prev = document.getElementById('book-prev'), next = document.getElementById('book-next');
+      if (img && prev && next) {
+        var total = 12, i = 0;
+        function pad(n) { return (n < 10 ? '0' : '') + n; }
+        function src(n) { return 'IMG_/storybook/page-' + pad(n + 1) + '.jpg'; }
+        function show(n) {
+          i = (n + total) % total;
+          img.classList.add('is-turning');
+          window.setTimeout(function () {
+            img.src = src(i);
+            img.alt = 'Children’s book illustration, spread ' + (i + 1) + ' of ' + total;
+            if (count) count.textContent = pad(i + 1) + ' / ' + total;
+            img.classList.remove('is-turning');
+            new Image().src = src((i + 1) % total);
+          }, 160);
+        }
+        prev.addEventListener('click', function () { show(i - 1); });
+        next.addEventListener('click', function () { show(i + 1); });
+        img.addEventListener('click', function () { show(i + 1); });
+        var x0 = null;
+        img.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+        img.addEventListener('touchend', function (e) {
+          if (x0 === null) return;
+          var dx = e.changedTouches[0].clientX - x0; x0 = null;
+          if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+        });
+        new Image().src = src(1);
+      }
+      document.querySelectorAll('.arch-spec').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var card = document.getElementById(btn.dataset.key);
+          if (card) card.click();
+        });
+      });
+    })();
+  </script>
+  <script src="site-footer.js"></script>
 
 </body>
 </html>

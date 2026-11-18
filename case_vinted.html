@@ -41,7 +41,7 @@
 
         <!-- 01 OVERVIEW -->
         <section class="archive-section">
-          <p class="archive-section-label">01 — Overview</p>
+          <p class="archive-section-label">01 — One hoodie</p>
           <div class="archive-section-desc">
             <p>Vinted is a secondhand clothing marketplace I use as both a buyer and a seller. For this project, I evaluated the app as a buyer with one concrete task: find a black zip-up hoodie for under $20 using search and category browsing. I walked through the task against Nielsen’s ten usability heuristics, documented every issue with an annotated screenshot and a recommendation, then redesigned the three problems that most affected the task.</p>
             <p>The project started from my own frustrations as a seller, which I sketched first. The evaluation shifted the focus to the buyer’s side, where the problems were more fundamental: finding an item, comparing options, and deciding whether to trust a seller.</p>
@@ -50,14 +50,14 @@
 
         <!-- 02 CHALLENGE & GOAL -->
         <section class="archive-section">
-          <p class="archive-section-label">02 — Challenge &amp; Goal</p>
+          <p class="archive-section-label">02 — The guesswork</p>
           <div class="archive-two-col">
             <div class="archive-card">
-              <h3>The Challenge</h3>
+              <h3>Pay before judging</h3>
               <p>A simple shopping goal turns into guesswork. To find a cardigan, a buyer has to know it lives under Clothing → Jumpers &amp; Sweaters → Cardigans, and search doesn’t follow the same logic as the category tree. Choosing between similar listings depends on memory or screenshots, because the app has no way to see options side by side. The information that tells you whether a seller is reliable (rating, review count, shipping history) lives on separate screens from the item, so buyers are asked to pay before they can easily judge the risk.</p>
             </div>
             <div class="archive-card">
-              <h3>The Goal</h3>
+              <h3>Less guessing</h3>
               <p>Turn the evaluation into a clear story, Find → Compare → Trust, and propose a redesign for each step that reduces how much a buyer has to remember, search for, or guess. The redesigns should inform buyers without blocking them, and without unfairly penalizing new sellers.</p>
             </div>
           </div>
@@ -65,7 +65,7 @@
 
         <!-- 03 SKETCHES & FIRST REDESIGN -->
         <section class="archive-section">
-          <p class="archive-section-label">03 — Sketches &amp; First Redesign</p>
+          <p class="archive-section-label">03 — Seller sketches</p>
           <div class="archive-card">
             <h3>Phase 01 — Seller-Side Sketches</h3>
             <p>I started with problems I had run into as a seller: my own listings were hard to find, “My orders” and “Orders” blurred together, and notifications sat in an inbox I had to check just in case. I sketched a reorganized profile in my notebook and split orders into Sold and Bought.</p>
@@ -98,7 +98,7 @@
 
         <!-- 04 HOW I EVALUATED IT -->
         <section class="archive-section">
-          <p class="archive-section-label">04 — How I Evaluated It</p>
+          <p class="archive-section-label">04 — Ten heuristics</p>
           <div class="archive-card">
             <h3>Phase 02 — Buyer-Side Heuristic Evaluation</h3>
             <p>To ground the redesign in a method, not just my own habits, I switched to a structured heuristic evaluation of the buying flow. The seller-side redesign above came first and was not evaluated against the heuristics, so the two designs address different problems. The buyer side turned out to have the more fundamental ones.</p>
@@ -127,7 +127,7 @@
 
         <!-- 05 DESIGN & PROTOTYPING -->
         <section class="archive-section">
-          <p class="archive-section-label">05 — Design &amp; Prototyping</p>
+          <p class="archive-section-label">05 — Find, compare, trust</p>
           <div class="archive-card">
             <h3>Phase 03 — Find → Compare → Trust</h3>
             <p>I narrowed 23 issues down to three that followed one another in a single purchase: finding the item, choosing between options, and trusting the seller enough to pay. This introduced a broader design question: how might a peer-to-peer marketplace give buyers enough information to decide confidently, without overwhelming them or unfairly penalizing new sellers?</p>
@@ -158,7 +158,7 @@
 
         <!-- 06 FEEDBACK -->
         <section class="archive-section">
-          <p class="archive-section-label">06 — Feedback</p>
+          <p class="archive-section-label">06 — Method limits</p>
           <p>This project taught me the difference between noticing that something is frustrating and being able to explain why. Using heuristics as a framework turned my own complaints as a Vinted user into specific, documented issues, and showed me that the most useful findings were the ones that repeated across several heuristics.</p>
           <p>It also showed me the limits of the method. A heuristic evaluation flags likely problems, but it can’t tell me which ones real shoppers actually run into or how much they matter. The Compare and Trust redesigns are proposals until they’re tested. I’d like to test them with Vinted buyers on the same hoodie task, and redraw the AI-generated wireframes by hand so every screen reflects my own design decisions.</p>
         </section>
@@ -252,6 +252,8 @@
       if (type === 'navigate' && !location.hash) window.scrollTo(0, 0);
     })();
   </script>
+
+  <script src="case-toc.js"></script>
 
 </body>
 </html>

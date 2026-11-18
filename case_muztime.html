@@ -51,21 +51,21 @@
 
         <!-- 01 OVERVIEW -->
         <section class="archive-section">
-          <p class="archive-section-label">01 — Overview</p>
+          <p class="archive-section-label">01 — Timer vs. music</p>
           <p>Interval workouts usually mean running two apps that ignore each other: a timer and a music player. When I paused the music, the timer kept counting. When the timer switched to rest, nothing in my ears told me so. I spent sets glancing at my phone instead of training. MuzTime merges the two into one session, so the music itself tells you where you are in the workout.</p>
           <div class="archive-card">
-            <h3>The Challenge</h3>
+            <h3>The disconnect</h3>
             <p>Interval timers and music apps don’t sync, and you can’t hear where a work or rest interval begins or ends.</p>
           </div>
           <div class="archive-card">
-            <h3>The Goal</h3>
+            <h3>One session</h3>
             <p>One session where the timer and Spotify react to each other automatically. There’s enough manual control (volume drop, playlist choice) to feel personal, without having to babysit two apps between sets.</p>
           </div>
         </section>
 
         <!-- 02 FEATURES -->
         <section class="archive-section">
-          <p class="archive-section-label">02 — Features</p>
+          <p class="archive-section-label">02 — Music keeps time</p>
           <div class="archive-three-col">
             <div class="archive-step">
               <span class="archive-step-num">A</span>
@@ -88,7 +88,7 @@
 
         <!-- 03 DESIGN PROCESS -->
         <section class="archive-section">
-          <p class="archive-section-label">03 — Design Process</p>
+          <p class="archive-section-label">03 — Drafts to redraw</p>
           <p>I started by generating two full screen sets with Claude Design. I used them to quickly learn what a sporty, professional fitness interface looks like: type weight, contrast, how a large countdown sits next to secondary information. From those passes I settled the flow, then redesigned it by hand in Figma after trying the working web version.</p>
           <p>I built MuzTime as a web app because that was the faster path to a working, testable product: a browser handles audio, timers, and the Spotify connection without a native build. But a workout timer is used on a phone, propped up mid-set, so I also designed the experience as a mobile UI. The eight screens below are that mobile design; they are a design translation of the web version, not a shipped native app.</p>
           <div class="mz-claude-designs">
@@ -139,7 +139,7 @@
 
         <!-- 04 DESIGN DECISIONS -->
         <section class="archive-section">
-          <p class="archive-section-label">04 — Design Decisions</p>
+          <p class="archive-section-label">04 — Spotify limits</p>
           <div class="mz-decisions-row">
           <div class="mz-decision-list">
             <div class="mz-decision">
@@ -180,7 +180,7 @@
 
         <!-- 05 GOING FORWARD -->
         <section class="archive-section">
-          <p class="archive-section-label">05 — Going Forward</p>
+          <p class="archive-section-label">05 — Next build</p>
           <p>The flow and core mechanics are settled. I’m building the backend against the Spotify Web API in Python, a language I’ve largely learned through this project.</p>
           <div class="archive-card">
             <h3>What’s Next</h3>
@@ -382,6 +382,8 @@
       if (type === 'navigate' && !location.hash) window.scrollTo(0, 0);
     })();
   </script>
+
+  <script src="case-toc.js"></script>
 
 </body>
 </html>

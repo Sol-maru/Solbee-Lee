@@ -1451,7 +1451,7 @@
    
    /* ══════════════════════════════════════════════════════════
       THEME v2 — HOMEPAGE ONLY (dark academia / utilitarian)
-      Porcelain #FBFEF9 · Evergreen #19381F · Moss #5E7A63
+      Porcelain #F4F6F3 · Evergreen #0B1E2D · Moss #3F6B57
       Serif (Fraunces) reserved for highlight moments only.
       Applies only to elements used on index.html — about/project/
       contact keep the v1 archival theme until we extend this pass.
@@ -1460,12 +1460,12 @@
    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,900&family=Stardos+Stencil:wght@400;700&family=Noto+Serif+KR:wght@400;700;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
    
    :root {
-     --porcelain:        #FBFEF9;
-     --evergreen:         #19381F;
-     --evergreen-deep:    #101F14;
-     --moss:              #5E7A63;
-     --hairline-on-dark:  rgba(94, 122, 99, 0.4);
-     --hairline-on-light: rgba(25, 56, 31, 0.16);
+     --porcelain:        #F4F6F3;
+     --evergreen:         #0B1E2D;
+     --evergreen-deep:    #07141F;
+     --moss:              #3F6B57;
+     --hairline-on-dark:  rgba(63, 107, 87, 0.4);
+     --hairline-on-light: rgba(11, 30, 45, 0.16);
      /* AW Conqueror Stincilla is an Adobe Fonts (Typekit) font — it will only
         render once Bee's Adobe Fonts kit <link>/<script> embed is added to
         <head> on each page (Adobe Fonts is licensed per-project, so the file
@@ -1522,7 +1522,7 @@
      font-family: 'Inter', sans-serif;
      font-size: 0.98rem;
      line-height: 1.6;
-     color: rgba(251, 254, 249, 0.72);
+     color: rgba(244, 246, 243, 0.72);
      max-width: 36rem;
    }
    
@@ -1621,7 +1621,7 @@
      color: var(--porcelain);
    }
    
-   .index-tab:hover .index-tab-num { color: rgba(251, 254, 249, 0.7); }
+   .index-tab:hover .index-tab-num { color: rgba(244, 246, 243, 0.7); }
    
    .site-footer-flat {
      position: relative;
@@ -1655,7 +1655,7 @@
      right: 0;
      justify-content: flex-end;
      background: var(--evergreen-deep);
-     border-bottom: 1px solid rgba(251, 254, 249, 0.08);
+     border-bottom: 1px solid rgba(244, 246, 243, 0.08);
      z-index: 500;
      display: flex;
      gap: 0.85rem;
@@ -1670,7 +1670,7 @@
      letter-spacing: 0.12em;
      text-transform: uppercase;
      text-decoration: none;
-     color: #FBFEF9;
+     color: #F4F6F3;
      opacity: 0.72;
      transition: opacity 0.15s ease;
      padding: 0.85rem 0.4rem;
@@ -1731,7 +1731,7 @@
      /* Translucent green-grey rather than solid porcelain — the blobs should
         read as a layered wash over the hero, not opaque shapes that block the
         name/intro text or the scroll cue sitting underneath them. */
-     background: rgba(94, 122, 99, 0.4);
+     background: rgba(63, 107, 87, 0.4);
    }
    
    .hero-blob-a { width: 260px; height: 260px; top: 6%;  left: 8%;  animation: hero-blob-drift-a 24s ease-in-out infinite; }
@@ -1747,7 +1747,7 @@
      height: 130px;
      left: 0;
      top: 0;
-     background: rgba(94, 122, 99, 0.5);
+     background: rgba(63, 107, 87, 0.5);
      transform: translate3d(-9999px, -9999px, 0);
    }
    
@@ -1817,7 +1817,7 @@
      font-family: 'Inter', sans-serif;
      font-size: 1.05rem;
      line-height: 1.75;
-     color: rgba(251, 254, 249, 0.78);
+     color: rgba(244, 246, 243, 0.78);
      margin-bottom: 1.75rem;
      max-width: 36rem;
    }
@@ -1881,7 +1881,7 @@
      min-height: 100vh;
      display: flex;
      flex-wrap: wrap;
-     box-shadow: 0 -24px 60px rgba(16, 31, 20, 0.35);
+     box-shadow: 0 -24px 60px rgba(7, 20, 31, 0.35);
    }
    
    .projects-list-col { flex: 0 1 38%; min-width: 280px; padding: clamp(3rem, 7vw, 5rem) 0 clamp(3rem, 7vw, 5rem) clamp(2rem, 5vw, 4rem); }
@@ -1970,7 +1970,7 @@
      text-align: center;
      padding: 1.5rem;
      margin-bottom: 0.2rem;
-     box-shadow: 0 20px 50px rgba(16, 31, 20, 0.28);
+     box-shadow: 0 20px 50px rgba(7, 20, 31, 0.28);
    }
 
    .preview-visual-img {
@@ -2106,11 +2106,11 @@
      padding: 0;
      cursor: pointer;
      font: inherit;
-     box-shadow: 0 20px 50px rgba(25, 56, 31, 0.12);
+     box-shadow: 0 20px 50px rgba(11, 30, 45, 0.12);
      transition: box-shadow 0.15s ease, transform 0.15s ease;
    }
    .about-photo-frame:hover {
-     box-shadow: 0 24px 55px rgba(25, 56, 31, 0.18);
+     box-shadow: 0 24px 55px rgba(11, 30, 45, 0.18);
      transform: translateY(-2px);
    }
    .about-photo-frame img {
@@ -2205,7 +2205,7 @@
      transition: box-shadow 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
    }
    .about-contact-tile:hover {
-     box-shadow: 0 20px 50px rgba(25, 56, 31, 0.12);
+     box-shadow: 0 20px 50px rgba(11, 30, 45, 0.12);
      transform: translateY(-2px);
      border-color: var(--moss);
    }
@@ -2437,7 +2437,7 @@
      transition: background 0.15s ease;
    }
    
-   .page-archive .card:hover { transform: none; box-shadow: none; border-color: transparent; background: rgba(25, 56, 31, 0.03); }
+   .page-archive .card:hover { transform: none; box-shadow: none; border-color: transparent; background: rgba(11, 30, 45, 0.03); }
    
    .page-archive .card-img-placeholder {
      background: linear-gradient(135deg, var(--evergreen) 0%, var(--evergreen-deep) 100%);
@@ -2497,7 +2497,7 @@
    .page-archive .lightbox-close,
    .page-archive .lightbox-prev,
    .page-archive .lightbox-next {
-     background: rgba(251, 254, 249, 0.08);
+     background: rgba(244, 246, 243, 0.08);
      border: 1px solid var(--hairline-on-dark);
      color: var(--porcelain);
      border-radius: 50%;
@@ -2566,10 +2566,10 @@
      font-size: clamp(2.2rem, 5vw, 3.4rem);
    }
    
-   .page-case .archive-hero-desc { color: rgba(251, 254, 249, 0.78); font-family: 'Inter', sans-serif; }
+   .page-case .archive-hero-desc { color: rgba(244, 246, 243, 0.78); font-family: 'Inter', sans-serif; }
    
    .page-case .archive-pill {
-     background: rgba(94, 122, 99, 0.15);
+     background: rgba(63, 107, 87, 0.15);
      border: 1px solid var(--hairline-on-dark);
      border-radius: 0;
      color: var(--porcelain);
@@ -2644,11 +2644,11 @@
      font: inherit;
      text-align: left;
      color: inherit;
-     box-shadow: 0 20px 50px rgba(25, 56, 31, 0.12);
+     box-shadow: 0 20px 50px rgba(11, 30, 45, 0.12);
      transition: box-shadow 0.15s ease, transform 0.15s ease;
    }
    .page-nd .nd-page-carousel-frame:hover {
-     box-shadow: 0 24px 55px rgba(25, 56, 31, 0.18);
+     box-shadow: 0 24px 55px rgba(11, 30, 45, 0.18);
      transform: translateY(-2px);
    }
    .page-nd .nd-page-carousel-frame img {
@@ -2718,7 +2718,7 @@
      display: block;
      width: 100%;
      border: 1px solid var(--hairline-on-light);
-     box-shadow: 0 20px 50px rgba(25, 56, 31, 0.12);
+     box-shadow: 0 20px 50px rgba(11, 30, 45, 0.12);
    }
    .page-nd .nd-how-shot figcaption {
      margin-top: 0.65rem;
@@ -2734,7 +2734,7 @@
      margin: 0;
      border: 1px solid var(--hairline-on-light);
      background: #fff;
-     box-shadow: 0 20px 50px rgba(25, 56, 31, 0.12);
+     box-shadow: 0 20px 50px rgba(11, 30, 45, 0.12);
      --nd-chat-navy: #2b3a67;
      --nd-chat-plain-bg: #e7ebf9;
      --nd-chat-user-bg: #dfe6fb;
@@ -2947,7 +2947,7 @@
      color: var(--evergreen);
      opacity: 0.62;
    }
-   .page-nd .nd-parent-note { margin-top: 1.5rem; background: rgba(94, 122, 99, 0.06); }
+   .page-nd .nd-parent-note { margin-top: 1.5rem; background: rgba(63, 107, 87, 0.06); }
    
    @media (max-width: 700px) {
      .page-nd .nd-how-grid { grid-template-columns: 1fr; }
@@ -3034,11 +3034,11 @@
      padding: 0;
      cursor: pointer;
      font: inherit;
-     box-shadow: 0 20px 50px rgba(25, 56, 31, 0.12);
+     box-shadow: 0 20px 50px rgba(11, 30, 45, 0.12);
      transition: box-shadow 0.15s ease, transform 0.15s ease;
    }
    .page-muztime .mz-mood-frame:hover {
-     box-shadow: 0 24px 55px rgba(25, 56, 31, 0.18);
+     box-shadow: 0 24px 55px rgba(11, 30, 45, 0.18);
      transform: translateY(-2px);
    }
    .page-muztime .mz-mood-frame img {
@@ -3067,7 +3067,7 @@
    .page-muztime .mz-claude-design-box {
      border: 1px solid var(--hairline-on-light);
      background: var(--porcelain);
-     box-shadow: 0 20px 50px rgba(25, 56, 31, 0.12);
+     box-shadow: 0 20px 50px rgba(11, 30, 45, 0.12);
    }
    .page-muztime .mz-claude-design-box img {
      display: block;
@@ -3336,7 +3336,7 @@ html { scroll-padding-top: var(--nav-h); }
   padding: 10.5% 0; box-sizing: border-box; background: transparent;
 }
 .da-thumb[hidden] { display: none; }
-.da-binari { height: 100%; width: auto; image-rendering: pixelated; animation: da-float 3.2s ease-in-out infinite; filter: drop-shadow(0 6px 8px rgba(25,56,31,0.18)); }
+.da-binari { height: 100%; width: auto; image-rendering: pixelated; animation: da-float 3.2s ease-in-out infinite; filter: drop-shadow(0 6px 8px rgba(11, 30, 45,0.18)); }
 .da-jelly { width: 22%; height: auto; image-rendering: pixelated; }
 @keyframes da-float { 0%, 100% { transform: translateY(2%); } 50% { transform: translateY(-4%); } }
 @media (prefers-reduced-motion: reduce) { .da-binari { animation: none; } }
@@ -3354,18 +3354,18 @@ html { scroll-padding-top: var(--nav-h); }
 .nd-thumb[hidden] { display: none; }
 .project-preview-visual .nd-thumb { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
 .nd-thumb-win {
-  width: 86%; background: #fff; border: 1px solid rgba(25,56,31,0.16); box-shadow: 0 10px 28px rgba(25,56,31,0.14);
+  width: 86%; background: #fff; border: 1px solid rgba(11, 30, 45,0.16); box-shadow: 0 10px 28px rgba(11, 30, 45,0.14);
   font-family: 'Inter', sans-serif; text-align: left;
   text-transform: none; font-weight: 400; letter-spacing: normal; padding: 0; margin: 0;
 }
-.nd-thumb-top { display: flex; justify-content: space-between; align-items: center; padding: 2.4cqw 3.4cqw; border-bottom: 1px solid rgba(25,56,31,0.12); font-size: 3.1cqw; font-weight: 600; color: #1a1a2e; }
+.nd-thumb-top { display: flex; justify-content: space-between; align-items: center; padding: 2.4cqw 3.4cqw; border-bottom: 1px solid rgba(11, 30, 45,0.12); font-size: 3.1cqw; font-weight: 600; color: #1a1a2e; }
 .nd-thumb-tok { font-family: 'IBM Plex Mono', monospace; font-size: 2.3cqw; letter-spacing: 0.04em; text-transform: uppercase; color: #b8873a; font-weight: 400; }
 .nd-thumb-body { padding: 2.6cqw 3.2cqw 3cqw; display: flex; flex-direction: column; gap: 2cqw; }
 .nd-thumb-plain { background: #e7ebf9; color: var(--nd-navy); padding: 2.2cqw 2.8cqw; font-size: 2.9cqw; line-height: 1.45; }
 .nd-thumb-lab { display: block; margin-bottom: 0.7cqw; font-family: 'IBM Plex Mono', monospace; font-size: 2.1cqw; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.7; }
 .nd-thumb-thread { display: flex; flex-direction: column; gap: 1.8cqw; }
 .nd-thumb-msg { max-width: 92%; padding: 1.5cqw 2.4cqw; font-size: 2.9cqw; line-height: 1.4; opacity: 0; }
-.nd-thumb-a { align-self: flex-start; background: #fff; border: 1px solid rgba(25,56,31,0.16); color: #2f2f3a; }
+.nd-thumb-a { align-self: flex-start; background: #fff; border: 1px solid rgba(11, 30, 45,0.16); color: #2f2f3a; }
 .nd-thumb-u { align-self: flex-end; background: #dfe6fb; color: var(--nd-navy); }
 @media (prefers-reduced-motion: reduce) { .nd-thumb-msg { animation: none; opacity: 1; transform: none; } }
 .nd-thumb .nd-chat-anim-1 { animation: nd-chat-anim-1 9s ease-in-out infinite; }
@@ -3503,9 +3503,9 @@ html { scroll-padding-top: var(--nav-h); }
 /* ── Living Atlas thumbnail: layered word conveyors moving right ── */
 .la-thumb {
   position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; box-sizing: border-box;
-  container-type: inline-size; background: var(--porcelain, #FBFEF9); color: var(--evergreen, #19381F);
+  container-type: inline-size; background: var(--porcelain, #F4F6F3); color: var(--evergreen, #0B1E2D);
   text-transform: none; font-weight: 400; letter-spacing: normal; text-align: left;
-  border-bottom: 1px solid var(--hairline-on-light, rgba(25,56,31,.15));
+  border-bottom: 1px solid var(--hairline-on-light, rgba(11, 30, 45,.15));
 }
 .la-thumb[hidden] { display: none; }
 .project-preview-visual .la-thumb { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; padding: 0; }
@@ -3521,7 +3521,1158 @@ html { scroll-padding-top: var(--nav-h); }
 @keyframes la-conv { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 .la-back { font-family: 'Stardos Stencil', serif; font-weight: 700; color: var(--moss, #7C8A6E); opacity: .13; }
 .la-back .la-sep { margin: 0 0.35em; }
-.la-st { font-family: 'Stardos Stencil', serif; font-weight: 700; color: var(--evergreen, #19381F); }
+.la-st { font-family: 'Stardos Stencil', serif; font-weight: 700; color: var(--evergreen, #0B1E2D); }
 .la-mo { font-family: 'IBM Plex Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--moss, #7C8A6E); }
-.la-in { font-family: 'Inter', sans-serif; color: var(--evergreen, #19381F); opacity: .72; }
+.la-in { font-family: 'Inter', sans-serif; color: var(--evergreen, #0B1E2D); opacity: .72; }
 @media (prefers-reduced-motion: reduce) { .la-track { animation: none; transform: translateX(-20%); } }
+
+/* ══════════════════════════════════════════════════════════
+   HOME — PUDDLE EDGE (Nov 2026)
+   The projects sheet's leading edge is a curved waterline that
+   peeks above the bottom of the hero, so the page visibly
+   continues. It holds the scroll cue, sends out slow ripple
+   rings, and flattens as the sheet rises. --p (0 → 1) is set on
+   .projects-section by a small scroll handler in index.html.
+   ══════════════════════════════════════════════════════════ */
+.puddle {
+  --puddle-h: clamp(68px, 7.5vw, 108px);
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: calc(var(--puddle-h) * 3);
+  overflow: hidden;
+  pointer-events: none;
+}
+.puddle-dome {
+  position: absolute;
+  left: -15%;
+  width: 130%;
+  bottom: calc(var(--puddle-h) * -1);
+  height: calc(var(--puddle-h) * 2);
+  border-radius: 50%;
+}
+.puddle-dome {
+  background: var(--porcelain);
+  transform: scaleY(calc(1 - var(--p, 0)));
+}
+.puddle-cue {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--puddle-h) * 0.1);
+  transform: translateX(-50%);
+  pointer-events: auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.4rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  color: var(--evergreen);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: calc(1 - var(--p, 0) * 3);
+}
+.puddle-arrow { font-size: 1.5rem; line-height: 1; animation: hero-bob 1.8s ease-in-out infinite; }
+.puddle-cue:focus-visible { outline: 2px solid var(--evergreen); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .puddle-arrow { animation: none; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   HOME — FILE PILE (Nov 2026)
+   Every project's file sits in one loose pile on the right.
+   The file that is up shows its cover, two extra pages and an
+   info slip; the other files rest in the pile as small covers
+   with a spine label. Sheets overlap and can be dragged.
+   Positions are custom properties (--hx/--hy/--hr = resting,
+   --fx/--fy/--fr = up), in % of the stage, set by index.html.
+   ══════════════════════════════════════════════════════════ */
+.file-stack {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: clamp(1.5rem, 4vw, 3.5rem);
+  width: min(620px, 48vw, 88vh);
+}
+.pile-tabs { display: none; }
+.pile-stage { position: absolute; inset: 0; container-type: size; }
+
+.pile-paper {
+  --x: var(--hx);
+  --y: var(--hy);
+  --r: var(--hr);
+  --s: 0.34;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  width: calc(var(--w) * 1cqw);
+  box-sizing: border-box;
+  padding: 5px;
+  background: #fff;
+  border: 1px solid var(--hairline-on-light);
+  box-shadow: 0 10px 26px rgba(7, 20, 31, 0.16);
+  transform-origin: 0 0;
+  transform:
+    translate(calc(var(--x) * 1cqw + var(--dx, 0px)), calc(var(--y) * 1cqh + var(--dy, 0px)))
+    rotate(var(--r))
+    scale(var(--s));
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pile-paper.is-up { --x: var(--fx); --y: var(--fy); --r: var(--fr); --s: 1; z-index: 20; }
+.pile-paper.is-dragging {
+  transition: none;
+  cursor: grabbing;
+  box-shadow: 0 22px 48px rgba(7, 20, 31, 0.28);
+}
+.pile-paper > * { pointer-events: none; }
+
+/* Covers resting in the pile: small, slightly muted, clickable */
+.pile-cover:not(.is-up) { filter: saturate(0.55); cursor: pointer; }
+.pile-cover:not(.is-up):hover { filter: none; box-shadow: 0 14px 34px rgba(7, 20, 31, 0.3); }
+.pile-cover .project-preview-visual { margin: 0; border: none; box-shadow: none; }
+
+/* Spine label down the side of every cover. Font size is divided by the
+   paper's scale so it stays readable when the cover is small. */
+.pile-label {
+  position: absolute;
+  right: 100%;
+  top: -1px;
+  bottom: -1px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0.7em 0.4em;
+  background: var(--evergreen);
+  color: var(--porcelain);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: calc(0.6rem / var(--s));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* Extra pages only exist while their file is up */
+.pile-extra { opacity: 0; visibility: hidden; }
+.pile-extra.is-up { opacity: 1; visibility: visible; z-index: 22; }
+.pile-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--ar, 4 / 3);
+  object-fit: cover;
+  object-position: top center;
+}
+.pile-pixel .pile-img { image-rendering: pixelated; object-fit: contain; background: #eef3ec; }
+.pile-phone { background: #0e0e0e; border-color: #0e0e0e; }
+
+/* Info slip */
+.pile-info {
+  z-index: 24;
+  padding: 1rem 1.15rem 1.1rem;
+  background: var(--porcelain);
+}
+.pile-info.is-up { z-index: 24; }
+.pile-info-content { display: flex; flex-direction: column; gap: 0.5rem; pointer-events: auto; }
+.pile-info-content.is-swapping { animation: file-swap 0.3s ease-out; }
+@keyframes file-swap {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+.pile-info .project-preview-tag { margin: 0; }
+.pile-info .project-preview-title { margin: 0; font-size: 1.45rem; line-height: 1.15; }
+.pile-info .project-preview-desc {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  max-width: none;
+  height: calc(1.55em * 5);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+.file-open {
+  align-self: flex-start;
+  margin-top: 0.2rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--evergreen);
+  border-bottom: 1px solid var(--evergreen);
+  padding-bottom: 0.15rem;
+  cursor: pointer;
+}
+.file-open:hover { color: var(--moss); border-color: var(--moss); }
+
+/* The list row for the file that is up stays marked */
+.page-home .project-row.is-active { color: var(--moss); padding-left: 0.75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pile-paper { transition: none; }
+  .pile-info-content.is-swapping { animation: none; }
+}
+
+/* Phones: no free-form pile. Number tabs pick the file; its cover, pages
+   and info slip sit in a simple grid. */
+@media (max-width: 800px) {
+  .file-stack {
+    position: relative;
+    top: auto; bottom: auto; right: auto;
+    width: calc(100% - 2 * clamp(1.25rem, 5vw, 2rem));
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    margin: 0 clamp(1.25rem, 5vw, 2rem) 2.5rem;
+  }
+  .pile-tabs { display: grid; grid-template-columns: repeat(6, 1fr); margin-bottom: 0.9rem; }
+  .pile-tab {
+    height: 2.4rem;
+    border: 1px solid var(--hairline-on-light);
+    margin-left: -1px;
+    background: var(--porcelain);
+    color: var(--moss);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+  }
+  .pile-tab:first-child { margin-left: 0; }
+  .pile-tab.is-active { background: var(--evergreen); border-color: var(--evergreen); color: var(--porcelain); }
+  .pile-stage {
+    position: static;
+    container-type: normal;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    align-items: start;
+  }
+  .pile-paper, .pile-paper.is-up {
+    position: static;
+    width: auto;
+    transform: none;
+    touch-action: auto;
+    cursor: default;
+    box-shadow: 0 8px 20px rgba(7, 20, 31, 0.1);
+  }
+  .pile-paper:not(.is-up) { display: none; }
+  .pile-cover, .pile-info { grid-column: 1 / -1; }
+  .pile-info { order: 3; }
+  .pile-label { display: none; }
+  .pile-info .project-preview-desc { height: auto; display: block; }
+  .page-home .project-row.is-active { color: var(--evergreen); padding-left: 0; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   CASE STUDIES — CONTENTS RAIL (Nov 2026)
+   A sticky list of the page's sections down the left side, built
+   by case-toc.js from each .archive-section-label. Only on wide
+   screens; below that the page is unchanged.
+   ══════════════════════════════════════════════════════════ */
+.case-toc { display: none; }
+@media (min-width: 1100px) {
+  .page-case.has-toc .archive-container {
+    overflow: visible; /* sticky rail needs a non-clipping ancestor */
+    display: grid;
+    grid-template-columns: 11.5rem minmax(0, 1fr);
+    align-items: start;
+  }
+  .case-toc {
+    display: block;
+    position: sticky;
+    top: calc(var(--nav-h) + 2.25rem);
+    padding: clamp(2.5rem, 6vw, 3.5rem) 0 0 clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .case-toc-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--moss);
+    margin: 0 0 1.1rem;
+  }
+  .case-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; }
+  .case-toc a {
+    display: block;
+    font-family: 'Inter', 'Helvetica Neue', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.3;
+    color: var(--moss);
+    opacity: 0.75;
+    text-decoration: none;
+    transition: color 0.15s ease, opacity 0.15s ease;
+  }
+  .case-toc a:hover { opacity: 1; }
+  .case-toc a.is-current { color: var(--evergreen); opacity: 1; font-weight: 600; }
+  .page-case.has-toc .archive-section { scroll-margin-top: calc(var(--nav-h) + 1.5rem); }
+}
+
+/* ══════════════════════════════════════════════════════════
+   ABOUT — PHOTO STRIP + NOTEBOOK (Nov 2026)
+   Photo-booth strip replaces the rotating square photo. The
+   notebook section shows real pages from the six-ring binder in
+   flat frames; the six holes appear once, as a quiet rule.
+   ══════════════════════════════════════════════════════════ */
+.page-about .about-left { display: flex; justify-content: center; }
+.photo-strip {
+  width: min(250px, 100%);
+  margin: 0;
+  padding: 12px 12px 0;
+  background: #fff;
+  border: 1px solid var(--hairline-on-light);
+  box-shadow: 0 22px 50px rgba(11, 30, 45, 0.16);
+  transform: rotate(-2.5deg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.photo-strip-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: none;
+  background: var(--evergreen-deep);
+  overflow: hidden;
+  cursor: pointer;
+}
+.photo-strip-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(1) contrast(1.06);
+  transition: filter 0.25s ease, transform 0.25s ease;
+}
+.photo-strip-frame:hover img,
+.photo-strip-frame:focus-visible img { filter: none; transform: scale(1.03); }
+.photo-strip-frame:focus-visible { outline: 2px solid var(--moss); outline-offset: 2px; }
+.photo-strip figcaption {
+  padding: 0.7rem 0 0.95rem;
+  text-align: right;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--moss);
+}
+
+.about-notebook {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 clamp(2rem, 6vw, 4rem) clamp(3rem, 6vw, 4rem);
+}
+.about-notebook-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--moss);
+  margin: 0 0 0.5rem;
+}
+.about-notebook-title {
+  font-family: var(--font-highlight);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  line-height: 1.1;
+  color: var(--evergreen);
+  margin: 0;
+}
+.about-notebook-intro {
+  font-family: 'Inter', 'Helvetica Neue', sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--evergreen);
+  max-width: 40rem;
+  margin: 0.9rem 0 0;
+}
+/* Six holes on a hairline — the only binder reference on the page */
+.six-ring-rule {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1.6rem 0 1.4rem;
+  padding: 0 8%;
+  background: linear-gradient(var(--hairline-on-light), var(--hairline-on-light)) center / 100% 1px no-repeat;
+}
+.six-ring-rule span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid var(--moss);
+  background: var(--porcelain);
+}
+.about-notebook-pages {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1.1rem;
+}
+.note-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.note-page-frame {
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 1px solid var(--hairline-on-light);
+  background: #fff;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.note-page-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.note-page:hover .note-page-frame,
+.note-page:focus-visible .note-page-frame {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(11, 30, 45, 0.16);
+}
+.note-page:focus-visible { outline: none; }
+.note-page:focus-visible .note-page-frame { outline: 2px solid var(--moss); outline-offset: 2px; }
+.note-page-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--moss);
+  line-height: 1.5;
+}
+.note-page-label b { display: block; font-weight: 600; color: var(--evergreen); }
+@media (max-width: 700px) {
+  .page-about .about-left { max-width: none; }
+  .about-notebook-pages { grid-template-columns: repeat(2, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-strip-frame img, .note-page-frame { transition: none; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   HOME HERO — PAINT + TYPED TEXT (Nov 2026)
+   The drifting bubbles are drawn by a shader as thick white
+   paint on the evergreen ground (index.html, "Hero paint").
+   The CSS blobs remain only as the fallback without WebGL.
+   ══════════════════════════════════════════════════════════ */
+.hero-paint { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-full.has-paint .hero-blob-layer { display: none; }
+.hero-full.is-painting { user-select: none; -webkit-user-select: none; cursor: crosshair; }
+.hero-paint-hint { display: none; }
+.hero-full.has-paint .hero-paint-hint {
+  display: block;
+  position: absolute;
+  left: clamp(2rem, 6vw, 5rem);
+  bottom: clamp(7rem, 16vh, 9rem);
+  z-index: 1;
+  margin: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--porcelain);
+  opacity: 0.6;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+.hero-paint-hint.is-used { opacity: 0; }
+@media (hover: none) { .hero-full.has-paint .hero-paint-hint { display: none; } }
+
+/* Typed text */
+.type-ch { visibility: hidden; }
+.type-ch.is-on { visibility: visible; }
+.type-caret { position: relative; }
+.type-caret::after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  top: 0.12em;
+  bottom: 0.12em;
+  width: 2px;
+  margin-left: 0.06em;
+  background: currentColor;
+  animation: type-blink 0.7s steps(1) infinite;
+}
+@keyframes type-blink { 50% { opacity: 0; } }
+.hero-full .hero-rule,
+.hero-full .hero-links { transition: opacity 0.6s ease; }
+.hero-full.is-typing .hero-rule,
+.hero-full.is-typing .hero-links { opacity: 0; }
+
+/* ══════════════════════════════════════════════════════════
+   FILE PILE — ONE KIND OF PAPER PER PROJECT (Nov 2026)
+   Projects are told apart by material, not by accent colour:
+   each file's cover, pages and info slip share a paper type.
+   The class comes from data-kit on the project's row.
+     nd      index card, ruled, taped at the top
+     agent   pixel grid paper with a hard pixel shadow
+     muz     black card, ticket-stub info slip
+     vinted  receipt paper with a torn edge and a tag hole
+     study   instant-photo frames
+     atlas   graph paper with photo corners and a header band
+   ══════════════════════════════════════════════════════════ */
+.pile-cover::before, .pile-cover::after, .pile-info::before, .pile-info::after { pointer-events: none; }
+
+/* ND — index card */
+.pile-k-nd { background: #fffdf6; }
+.pile-k-nd.pile-cover::before {
+  content: ''; position: absolute; z-index: 2; left: 50%; top: -11px; width: 84px; height: 24px; margin-left: -42px;
+  background: rgba(63, 107, 87, 0.42); transform: rotate(-3deg);
+}
+.pile-info.pile-k-nd {
+  background:
+    linear-gradient(90deg, transparent 2.1rem, rgba(184, 92, 80, 0.35) 2.1rem, rgba(184, 92, 80, 0.35) calc(2.1rem + 1px), transparent calc(2.1rem + 1px)),
+    repeating-linear-gradient(#fffdf6 0, #fffdf6 calc(1.5rem - 1px), #dfe3d6 calc(1.5rem - 1px), #dfe3d6 1.5rem);
+  padding-left: 2.8rem;
+}
+
+/* Desktop Agent — pixel grid */
+.pile-k-agent {
+  background:
+    linear-gradient(rgba(11, 30, 45, 0.10) 1px, transparent 1px) 0 0 / 8px 8px,
+    linear-gradient(90deg, rgba(11, 30, 45, 0.10) 1px, transparent 1px) 0 0 / 8px 8px,
+    #eef4ec;
+  border: 2px solid var(--evergreen);
+  box-shadow: 6px 6px 0 var(--evergreen);
+}
+.pile-k-agent.is-dragging { box-shadow: 10px 10px 0 var(--evergreen); }
+.pile-k-agent .project-preview-title { letter-spacing: 0.04em; }
+
+/* MuzTime — black card and ticket stub */
+.pile-k-muz { background: #0e0e0e; border-color: #0e0e0e; }
+.pile-info.pile-k-muz {
+  color: #F4F6F3;
+  border-left: 3px dashed rgba(244, 246, 243, 0.55);
+  padding-left: 1.4rem;
+}
+.pile-info.pile-k-muz .project-preview-tag { color: #e0605a; }
+.pile-info.pile-k-muz .project-preview-title,
+.pile-info.pile-k-muz .project-preview-desc { color: #F4F6F3; }
+.pile-info.pile-k-muz .file-open { color: #F4F6F3; border-color: #e0605a; }
+.pile-k-muz .pile-label { background: #0e0e0e; }
+
+/* Vinted — receipt and price tag */
+.pile-k-vinted { background: #fff; }
+.pile-k-vinted.pile-cover::before {
+  content: ''; position: absolute; z-index: 2; left: 12px; top: 12px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--porcelain); border: 1px solid var(--hairline-on-light); box-shadow: inset 0 1px 2px rgba(7, 20, 31, 0.25);
+}
+.pile-info.pile-k-vinted {
+  border-bottom: none;
+  border-top: 1px dashed rgba(11, 30, 45, 0.45);
+  font-family: 'IBM Plex Mono', monospace;
+}
+.pile-info.pile-k-vinted .project-preview-desc { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; }
+.pile-info.pile-k-vinted::after {
+  content: ''; position: absolute; left: -1px; right: -1px; top: 100%; height: 9px;
+  background:
+    linear-gradient(135deg, #fff 50%, transparent 50%) 0 0 / 18px 9px repeat-x,
+    linear-gradient(225deg, #fff 50%, transparent 50%) 0 0 / 18px 9px repeat-x;
+  filter: drop-shadow(0 6px 5px rgba(7, 20, 31, 0.12));
+}
+
+/* Study with Me — instant photos */
+.pile-k-study.pile-cover,
+.pile-k-study.pile-extra { padding: 9px 9px 34px; background: #fff; }
+.pile-info.pile-k-study { background: #fff; border-radius: 2px; }
+
+/* The Living Atlas — graph paper, photo corners, header band */
+.pile-k-atlas {
+  background:
+    linear-gradient(rgba(63, 107, 87, 0.16) 1px, transparent 1px) 0 0 / 14px 14px,
+    linear-gradient(90deg, rgba(63, 107, 87, 0.16) 1px, transparent 1px) 0 0 / 14px 14px,
+    var(--porcelain);
+  padding: 12px;
+}
+.pile-k-atlas.pile-cover::before,
+.pile-k-atlas.pile-cover::after {
+  content: ''; position: absolute; z-index: 2; width: 26px; height: 26px; background: var(--evergreen);
+}
+.pile-k-atlas.pile-cover::before { left: 6px; top: 6px; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.pile-k-atlas.pile-cover::after  { right: 6px; bottom: 6px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.pile-info.pile-k-atlas { padding: 1.9rem 1.15rem 1.1rem; }
+.pile-info.pile-k-atlas::before {
+  content: ''; position: absolute; left: -1px; right: -1px; top: -1px; height: 0.8rem; background: var(--evergreen);
+}
+
+/* Resting covers keep their own paper, so the pile reads as six different files */
+.pile-cover:not(.is-up) { filter: none; }
+.pile-cover:not(.is-up):hover { filter: brightness(1.04); }
+
+@media (max-width: 800px) {
+  .pile-k-agent { box-shadow: 4px 4px 0 var(--evergreen); }
+  .pile-info.pile-k-nd { padding-left: 2.8rem; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   HOME — NAME, DEEP-WATER LINE, SMALLER LIST, LARGER FILES (Nov 2026)
+   ══════════════════════════════════════════════════════════ */
+.site-hero-name--mixed {
+  text-transform: none;
+  font-family: 'Fraunces', 'Noto Serif KR', Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(3.2rem, 8.4vw, 6.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  margin-bottom: 1rem;
+}
+.site-hero-name--mixed .nm-r { font-style: normal; }
+.site-hero-name--mixed .nm-i { font-style: italic; letter-spacing: -0.035em; }
+.site-hero-name--mixed .nm-s {
+  line-height: 0.7;
+  letter-spacing: -0.02em;
+}
+.hero-deep {
+  font-family: 'Instrument Serif', 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.1vw, 1.65rem);
+  line-height: 1.3;
+  color: var(--porcelain);
+  max-width: 30rem;
+  margin: 0;
+}
+.hero-full.is-typing .hero-intro { opacity: 1; }
+
+@media (min-width: 801px) {
+  .page-home .projects-list-col { flex: 0 1 24%; min-width: 210px; }
+  .page-home .project-row { gap: 0.8rem; }
+  .page-home .project-row-title { font-size: clamp(0.95rem, min(1.45vw, 2.6vh), 1.25rem); }
+  .page-home .project-row-tag { font-size: 0.6rem; letter-spacing: 0.06em; }
+  .page-home .project-row-num { font-size: 0.68rem; }
+  .file-stack { width: min(880px, 64vw, 124vh); }
+}
+
+/* ══════════════════════════════════════════════════════════
+   FOOTER — CONTACT + FLOWER STAMP (Nov 2026)
+   On every page except the case studies. site-footer.js stamps
+   a flower onto .foot-stamp-pad each time it scrolls into view.
+   ══════════════════════════════════════════════════════════ */
+.site-foot {
+  text-align: left;
+  padding: clamp(2rem, 5vw, 3rem) clamp(1.5rem, 6vw, 4rem) 1.25rem;
+  color: var(--evergreen);
+}
+.page-home { --home-footer-h: 0rem; }
+.page-home .site-foot { height: auto; display: block; padding: clamp(2rem, 5vw, 3rem) clamp(1.5rem, 6vw, 4rem) 1.25rem; }
+.foot-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 420px);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: stretch;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.foot-eyebrow { margin: 0 0 0.9rem; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--moss); }
+.foot-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.foot-links li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: baseline; gap: 0.5rem; }
+.foot-links span { font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--moss); }
+.site-foot .foot-links a {
+  font-family: 'Inter', 'Helvetica Neue', sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  color: var(--evergreen);
+  text-decoration: none;
+  border-bottom: 1px solid var(--hairline-on-light);
+  justify-self: start;
+  overflow-wrap: anywhere;
+}
+.site-foot .foot-links a:hover { border-color: var(--evergreen); }
+.foot-stamp-pad {
+  position: relative;
+  min-height: 132px;
+  border: 1px dashed var(--hairline-on-light);
+}
+.foot-stamp-pad::before {
+  content: 'Stamped on arrival';
+  position: absolute; left: 0.6rem; top: 0.45rem;
+  font-size: 0.56rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--moss); opacity: 0.7;
+}
+.foot-stamp {
+  position: absolute;
+  color: var(--evergreen);
+  transform: rotate(var(--rot, 0deg));
+  animation: foot-stamp-press 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+  transition: opacity 0.6s ease;
+}
+.foot-stamp svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.foot-stamp.is-old { opacity: 0.32; }
+@keyframes foot-stamp-press {
+  0%   { opacity: 0; transform: rotate(var(--rot, 0deg)) scale(1.9); }
+  55%  { opacity: 1; transform: rotate(var(--rot, 0deg)) scale(0.93); }
+  100% { opacity: 1; transform: rotate(var(--rot, 0deg)) scale(1); }
+}
+.foot-copy {
+  max-width: 1100px;
+  margin: 1.5rem auto 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--hairline-on-light);
+  font-size: 0.66rem;
+  color: var(--moss);
+}
+@media (prefers-reduced-motion: reduce) { .foot-stamp { animation: none; } }
+@media (max-width: 700px) {
+  .foot-inner { grid-template-columns: 1fr; }
+  .foot-links li { grid-template-columns: 5.5rem minmax(0, 1fr); }
+  .foot-stamp-pad { min-height: 120px; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   ABOUT — SIX-RING BINDER (Nov 2026)
+   A two-page spread with six rings on the spine. Leaves flip
+   about the rings in 3D; photo inserts are leaves with no paper
+   of their own. Below 900px the same pages stack as a column.
+   Flat and matte on purpose: evergreen board, paper with a faint
+   grid, plain rings. Script: about.html, "Binder".
+   ══════════════════════════════════════════════════════════ */
+.page-about .page-intro { padding-top: calc(var(--nav-h) + 1.75rem); padding-bottom: 1.25rem; }
+.binder-wrap {
+  max-width: none;
+  background: none;
+  padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.25rem, 4vw, 3rem) clamp(3rem, 6vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+}
+.binder-hint {
+  margin: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--moss);
+  transition: opacity 0.5s ease;
+}
+.binder-hint.is-used { opacity: 0; }
+.binder {
+  --paper: #fdfdf8;
+  --ring-y1: 0.11; --ring-y2: 0.19; --ring-y3: 0.27; --ring-y4: 0.73; --ring-y5: 0.81; --ring-y6: 0.89;
+  position: relative;
+  width: min(1040px, 100%);
+  aspect-ratio: 1040 / 680;
+  perspective: 2600px;
+  margin: 14px 16px;
+}
+.binder::before {            /* cover board */
+  content: ''; position: absolute; z-index: -1; inset: -14px -16px;
+  background: var(--evergreen-deep); border-radius: 10px;
+  box-shadow: 0 30px 60px rgba(7, 20, 31, 0.26);
+}
+.binder::after {             /* spine */
+  content: ''; position: absolute; z-index: -1; left: 50%; top: -14px; bottom: -14px; width: 30px; margin-left: -15px;
+  background: var(--evergreen);
+}
+.binder-page, .binder-leaf { position: absolute; top: 0; width: 50%; height: 100%; }
+.binder-base-left { left: 0; }
+.binder-base-right { left: 50%; }
+.binder-leaf {
+  left: 50%;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+  transition: transform 0.95s cubic-bezier(0.35, 0.05, 0.2, 1);
+}
+.binder-leaf.is-flipped { transform: rotateY(-180deg); }
+.binder-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.binder-back { transform: rotateY(180deg); }
+
+/* Paper */
+.binder-page,
+.binder-leaf:not(.binder-insert) .binder-face {
+  box-sizing: border-box;
+  overflow: auto;
+  padding: 2.1rem 2.1rem 1.5rem;
+  background:
+    linear-gradient(rgba(11, 30, 45, 0.05) 1px, transparent 1px) 0 0 / 100% 22px,
+    linear-gradient(90deg, rgba(11, 30, 45, 0.05) 1px, transparent 1px) 0 0 / 22px 100%,
+    var(--paper);
+  color: var(--evergreen);
+  cursor: pointer;
+}
+.binder .is-right { padding-left: 3.7rem; box-shadow: inset 20px 0 24px -20px rgba(7, 20, 31, 0.28); }
+.binder .is-left  { padding-right: 3.7rem; box-shadow: inset -20px 0 24px -20px rgba(7, 20, 31, 0.28); }
+/* Six punched holes beside the spine */
+.binder .is-right::before, .binder .is-left::before {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 14px; pointer-events: none;
+  background:
+    radial-gradient(circle, var(--evergreen-deep) 0 5px, transparent 5.6px) 50% calc(var(--ring-y1) * 100%) / 14px 14px no-repeat,
+    radial-gradient(circle, var(--evergreen-deep) 0 5px, transparent 5.6px) 50% calc(var(--ring-y2) * 100%) / 14px 14px no-repeat,
+    radial-gradient(circle, var(--evergreen-deep) 0 5px, transparent 5.6px) 50% calc(var(--ring-y3) * 100%) / 14px 14px no-repeat,
+    radial-gradient(circle, var(--evergreen-deep) 0 5px, transparent 5.6px) 50% calc(var(--ring-y4) * 100%) / 14px 14px no-repeat,
+    radial-gradient(circle, var(--evergreen-deep) 0 5px, transparent 5.6px) 50% calc(var(--ring-y5) * 100%) / 14px 14px no-repeat,
+    radial-gradient(circle, var(--evergreen-deep) 0 5px, transparent 5.6px) 50% calc(var(--ring-y6) * 100%) / 14px 14px no-repeat;
+}
+.binder .is-right::before { left: 15px; }
+.binder .is-left::before  { right: 15px; }
+
+/* Rings: plain matte loops across the spine, in front of the paper */
+.binder-rings { position: absolute; z-index: 100; left: 50%; top: 0; bottom: 0; width: 0; pointer-events: none; }
+.binder-rings span {
+  position: absolute; left: -29px; width: 58px; height: 14px; box-sizing: border-box;
+  border: 3px solid #aab3ab; border-radius: 8px;
+  background: linear-gradient(#d9dfd9, #aab3ab);
+  box-shadow: 0 2px 3px rgba(7, 20, 31, 0.35);
+}
+.binder-rings span:nth-child(1) { top: calc((100% - 14px) * var(--ring-y1)); }
+.binder-rings span:nth-child(2) { top: calc((100% - 14px) * var(--ring-y2)); }
+.binder-rings span:nth-child(3) { top: calc((100% - 14px) * var(--ring-y3)); }
+.binder-rings span:nth-child(4) { top: calc((100% - 14px) * var(--ring-y4)); }
+.binder-rings span:nth-child(5) { top: calc((100% - 14px) * var(--ring-y5)); }
+.binder-rings span:nth-child(6) { top: calc((100% - 14px) * var(--ring-y6)); }
+
+/* Page content */
+.bp-label {
+  margin: 0 0 0.7rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--moss);
+}
+.bp-label--gap { margin-top: 1.3rem; }
+.bp-title {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-highlight);
+  font-weight: 900; text-transform: uppercase;
+  font-size: clamp(1.15rem, 2vw, 1.55rem); line-height: 1.15; color: var(--evergreen);
+}
+.bp-body { margin: 0 0 0.7rem; font-family: 'Inter', 'Helvetica Neue', sans-serif; font-size: 0.86rem; line-height: 1.62; color: var(--evergreen); }
+.bp-turn { margin: 1.2rem 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--moss); text-align: right; }
+.bp-link { color: var(--evergreen); font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--evergreen); }
+.bp-photo {
+  display: block; position: relative; width: 78%; margin: 0.6rem auto 1.1rem; padding: 9px; box-sizing: border-box;
+  background: #fff; border: 1px solid var(--hairline-on-light); cursor: pointer;
+  box-shadow: 0 12px 26px rgba(7, 20, 31, 0.14); transform: rotate(-2deg);
+}
+.bp-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.05); transition: filter 0.25s ease; }
+.bp-photo:hover img, .bp-photo:focus-visible img { filter: none; }
+.bp-photo--taped::before {
+  content: ''; position: absolute; z-index: 1; left: 50%; top: -11px; width: 80px; height: 22px; margin-left: -40px;
+  background: rgba(63, 107, 87, 0.42); transform: rotate(3deg);
+}
+.bp-name { margin: 0; font-family: var(--font-highlight); font-weight: 900; text-transform: uppercase; font-size: 1.3rem; color: var(--evergreen); }
+.bp-meta { margin: 0.4rem 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; line-height: 1.7; letter-spacing: 0.06em; color: var(--moss); }
+.bp-exp { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; }
+.bp-exp .exp-role { display: block; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.84rem; color: var(--evergreen); }
+.bp-exp .exp-org { display: block; font-family: 'Inter', sans-serif; font-size: 0.78rem; color: var(--evergreen); opacity: 0.8; }
+.bp-exp .exp-date { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--moss); margin: 0.15rem 0; }
+.bp-exp .exp-desc { margin: 0; font-family: 'Inter', sans-serif; font-size: 0.76rem; line-height: 1.5; color: var(--evergreen); opacity: 0.85; }
+.bp-list { margin: 0; padding-left: 1.1rem; font-family: 'Inter', sans-serif; font-size: 0.84rem; line-height: 1.7; color: var(--evergreen); }
+.bp-list li::marker { color: var(--moss); }
+.bp-tools { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.bp-tools li { font-family: 'IBM Plex Mono', monospace; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.55rem; border: 1px solid var(--hairline-on-light); background: var(--paper); color: var(--evergreen); }
+.bp-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; margin-top: 0.9rem; }
+.bp-notes .note-page-label { font-size: 0.56rem; }
+
+/* Photos tucked between pages */
+.binder-insert { pointer-events: none; }
+.bp-snap {
+  position: absolute; left: 17%; top: 15%; width: 60%; box-sizing: border-box;
+  display: block; padding: 10px 10px 12px; margin: 0;
+  background: #fff; border: 1px solid var(--hairline-on-light); cursor: pointer; pointer-events: auto;
+  box-shadow: 0 16px 34px rgba(7, 20, 31, 0.22); transform: rotate(var(--tilt, 0deg));
+  font: inherit; color: inherit;
+}
+.binder-back .bp-snap { left: auto; right: 17%; }
+.bp-snap img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.bp-snap span { display: block; margin-top: 0.6rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--moss); text-align: right; }
+.bp-snap--blank { aspect-ratio: 4 / 3.4; display: flex; align-items: flex-end; justify-content: flex-end; cursor: default; background: #f6f6ef; }
+
+.binder-controls { display: flex; align-items: center; gap: 1rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.14em; color: var(--moss); }
+.binder-controls button {
+  width: 2.4rem; height: 2.4rem; border: 1px solid var(--hairline-on-light); background: var(--porcelain);
+  color: var(--evergreen); font-size: 1rem; cursor: pointer;
+}
+.binder-controls button:hover:not(:disabled) { background: var(--evergreen); color: var(--porcelain); }
+.binder-controls button:disabled { opacity: 0.35; cursor: default; }
+
+@media (prefers-reduced-motion: reduce) { .binder-leaf { transition: none; } }
+
+@media (max-width: 900px) {
+  .binder { aspect-ratio: auto; perspective: none; display: flex; flex-direction: column; gap: 1rem; width: 100%; margin: 0; }
+  .binder::before, .binder::after, .binder-rings, .binder-controls, .binder-hint { display: none; }
+  .binder-page, .binder-leaf { position: relative; left: auto; width: auto; height: auto; }
+  .binder-leaf { display: contents; }
+  .binder-leaf.is-flipped { transform: none; }
+  .binder-face { position: relative; inset: auto; transform: none; backface-visibility: visible; -webkit-backface-visibility: visible; }
+  .binder-page, .binder-leaf:not(.binder-insert) .binder-face {
+    overflow: visible; cursor: default;
+    padding: 1.6rem 1.3rem 1.6rem 2.9rem;
+    border: 1px solid var(--hairline-on-light);
+    box-shadow: 0 10px 24px rgba(7, 20, 31, 0.08);
+  }
+  .binder .is-left, .binder .is-right { padding: 1.6rem 1.3rem 1.6rem 2.9rem; box-shadow: 0 10px 24px rgba(7, 20, 31, 0.08); }
+  .binder .is-left::before, .binder .is-right::before { left: 12px; right: auto; }
+  .binder-insert .binder-face { display: flex; justify-content: center; padding: 0.3rem 0; pointer-events: auto; }
+  .bp-snap, .binder-back .bp-snap { position: relative; left: auto; right: auto; top: auto; width: min(74%, 290px); }
+  .bp-snap--blank { display: none; }
+  .bp-photo { width: min(78%, 300px); }
+  .bp-notes { grid-template-columns: repeat(2, 1fr); }
+  .bp-turn { display: none; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   ARCHIVE — KEY WORKS + CATALOGUE NUMBERS (Nov 2026)
+   A table of pulled works above the drawers: the storybook as a
+   page-through viewer, two specimens beside it, each with an
+   accession tag. Every card in the drawers gets a running number.
+   ══════════════════════════════════════════════════════════ */
+.arch-key {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3rem) clamp(1.5rem, 5vw, 3rem) clamp(1rem, 3vw, 2rem);
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  align-items: start;
+}
+.arch-key-head { grid-column: 1 / -1; }
+.arch-eyebrow { margin: 0 0 0.5rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--moss); }
+.arch-key-head h2 { margin: 0; font-family: var(--font-highlight); font-weight: 900; text-transform: uppercase; font-size: clamp(1.5rem, 3.2vw, 2.2rem); color: var(--evergreen); }
+.arch-tag { display: flex; flex-wrap: wrap; gap: 0.4rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--moss); }
+.arch-tag > span { padding: 0.25rem 0.5rem; border: 1px solid var(--hairline-on-light); background: var(--porcelain); }
+.arch-tag .arch-acc { background: var(--evergreen); border-color: var(--evergreen); color: var(--porcelain); }
+
+.arch-book {
+  position: relative;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid var(--hairline-on-light);
+  box-shadow: 0 22px 50px rgba(7, 20, 31, 0.14);
+  transform: rotate(-0.6deg);
+}
+.arch-book::before {         /* tape */
+  content: ''; position: absolute; left: 50%; top: -12px; width: 110px; height: 24px; margin-left: -55px;
+  background: rgba(63, 107, 87, 0.42); transform: rotate(-2deg);
+}
+.arch-book-stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.6rem; margin-top: 0.8rem; }
+.arch-book-page { margin: 0; background: var(--porcelain); border: 1px solid var(--hairline-on-light); overflow: hidden; }
+.arch-book-page img { display: block; width: 100%; aspect-ratio: 1400 / 549; object-fit: cover; cursor: pointer; transition: opacity 0.16s ease, transform 0.16s ease; }
+.arch-book-page img.is-turning { opacity: 0; transform: translateX(-10px); }
+.arch-book-nav {
+  width: 2.3rem; height: 2.3rem; border: 1px solid var(--hairline-on-light); background: var(--porcelain);
+  color: var(--evergreen); font-size: 1rem; cursor: pointer;
+}
+.arch-book-nav:hover { background: var(--evergreen); color: var(--porcelain); }
+.arch-book-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-top: 0.9rem; }
+.arch-book-foot h3 { margin: 0 0 0.3rem; font-family: var(--font-highlight); font-weight: 900; text-transform: uppercase; font-size: 1.25rem; color: var(--evergreen); }
+.arch-book-foot p { margin: 0; font-family: 'Inter', sans-serif; font-size: 0.88rem; line-height: 1.55; color: var(--evergreen); opacity: 0.8; max-width: 30rem; }
+.arch-book-meta { display: grid; gap: 0.4rem; justify-items: end; font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--moss); white-space: nowrap; }
+.arch-book-meta a { color: var(--evergreen); text-decoration: none; border-bottom: 1px solid var(--evergreen); }
+.arch-stamp {
+  position: absolute; right: 1.1rem; top: 0.7rem;
+  padding: 0.25rem 0.6rem; border: 2px solid var(--evergreen); color: var(--evergreen);
+  font-family: 'IBM Plex Mono', monospace; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  transform: rotate(6deg); opacity: 0.8;
+}
+.arch-specimens { display: grid; gap: clamp(1rem, 2.5vw, 1.6rem); }
+.arch-spec {
+  display: grid; gap: 0.55rem; padding: 0.8rem; text-align: left; cursor: pointer; font: inherit; color: inherit;
+  background: #fff; border: 1px solid var(--hairline-on-light); box-shadow: 0 14px 32px rgba(7, 20, 31, 0.1);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.arch-spec:nth-child(odd) { transform: rotate(1deg); }
+.arch-spec:nth-child(even) { transform: rotate(-1.2deg); }
+.arch-spec:hover, .arch-spec:focus-visible { transform: rotate(0) translateY(-3px); box-shadow: 0 20px 40px rgba(7, 20, 31, 0.18); }
+.arch-spec-img { display: block; overflow: hidden; }
+.arch-spec-img img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.arch-spec-title { font-family: var(--font-highlight); font-weight: 900; text-transform: uppercase; font-size: 1.05rem; color: var(--evergreen); }
+.arch-spec-desc { font-family: 'Inter', sans-serif; font-size: 0.8rem; line-height: 1.5; color: var(--evergreen); opacity: 0.8; }
+
+/* Running catalogue number on every card in the drawers */
+.page-archive .tab-panel { counter-reset: acc; }
+.page-archive .tab-panel .card:not(.card-coming-soon) { counter-increment: acc; position: relative; }
+.page-archive .tab-panel .card:not(.card-coming-soon)::after {
+  content: 'No. ' counter(acc, decimal-leading-zero);
+  position: absolute; left: 0.6rem; top: 0.6rem; z-index: 2;
+  padding: 0.2rem 0.45rem; background: var(--porcelain); border: 1px solid var(--hairline-on-light);
+  font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; letter-spacing: 0.12em; color: var(--evergreen);
+}
+@media (max-width: 800px) {
+  .arch-key { grid-template-columns: 1fr; }
+  .arch-book { transform: none; padding: 0.75rem; }
+  .arch-book-stage { grid-template-columns: minmax(0, 1fr); }
+  .arch-book-nav { display: none; }            /* swipe or tap the spread instead */
+  .arch-book-foot { flex-direction: column; align-items: flex-start; }
+  .arch-book-meta { justify-items: start; }
+  .arch-specimens { grid-template-columns: 1fr 1fr; }
+  .arch-spec, .arch-spec:nth-child(odd), .arch-spec:nth-child(even) { transform: none; }
+  .arch-stamp { display: none; }
+}
+
+/* Small corrections after the first render of the Nov 2026 batch */
+.page-home .site-foot .foot-eyebrow, .site-foot .foot-eyebrow { margin: 0 0 0.9rem; }
+.page-home .site-foot .foot-copy, .site-foot .foot-copy { margin: 2rem auto 0; }
+.binder { width: min(1040px, 100%, calc((100vh - 11rem) * 1.53)); }
+@media (max-width: 900px) { .binder { width: 100%; } }
+@media (max-width: 800px) {
+  /* tape, tag hole and photo corners sit oddly in the phone grid */
+  .pile-cover::before, .pile-cover::after { display: none; }
+}
+/* A photo that has been turned onto the left page rests in its lower
+   corner, so it does not cover the text there. */
+@media (min-width: 901px) {
+  .binder-back .bp-snap { left: 9%; right: auto; top: auto; bottom: 6%; width: 44%; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   NOV 2026, LATER — footer card with one lily, name-type sets,
+   line above the name, taller pile clearance, loose binder photos
+   ══════════════════════════════════════════════════════════ */
+
+/* Footer: contact inside the dashed stamp box, one stamp beside it */
+.foot-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(1.1rem, 3vw, 1.6rem) clamp(1.1rem, 3vw, 1.8rem);
+  border: 1px dashed rgba(11, 30, 45, 0.3);
+}
+.foot-stamp-slot { position: relative; width: clamp(104px, 13vw, 140px); aspect-ratio: 1; }
+.foot-stamp-slot .foot-stamp { position: absolute; inset: 0; width: auto; height: auto; }
+@media (max-width: 560px) {
+  .foot-card { grid-template-columns: 1fr; }
+  .foot-stamp-slot { justify-self: end; width: 104px; margin-top: -0.5rem; }
+}
+
+/* The line above the name */
+.hero-deep { margin: 0 0 0.35rem; max-width: none; font-size: clamp(1.25rem, 2.3vw, 1.8rem); }
+.site-hero-name--mixed { margin-bottom: 0.4rem; }
+
+
+/* Pile: a little less tall so nothing reaches the footer line */
+@media (min-width: 801px) { .file-stack { width: min(880px, 64vw, 116vh); } }
+
+/* Binder: loose photos that can be dragged anywhere, even off the notebook */
+.about-main.binder-wrap { overflow: visible; }
+.bp-loose {
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  right: auto; bottom: auto;
+  width: 23%;
+  z-index: 200;
+  transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--tilt, 0deg));
+  cursor: grab;
+  touch-action: none;
+  user-select: none; -webkit-user-select: none;
+  transition: box-shadow 0.2s ease;
+}
+.bp-loose.is-dragging { cursor: grabbing; box-shadow: 0 26px 50px rgba(7, 20, 31, 0.32); }
+.bp-loose img { pointer-events: none; }
+@media (min-width: 901px) {
+  .binder-back .bp-snap.bp-loose, .bp-snap.bp-loose { left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); right: auto; bottom: auto; width: 23%; }
+  /* room at the sides for the prints that start off the notebook */
+  .about-main.binder-wrap { padding-left: clamp(4rem, 9vw, 9rem); padding-right: clamp(4rem, 9vw, 9rem); padding-top: clamp(4rem, 7vw, 5.5rem); }
+}
+@media (max-width: 900px) {
+  /* phones: the prints sit in a row after the pages, not draggable */
+  .bp-snap.bp-loose { position: relative; left: auto; top: auto; width: min(74%, 290px); align-self: center; transform: rotate(var(--tilt, 0deg)); touch-action: auto; cursor: pointer; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   NOV 2026, THIRD PASS
+   Footer wax seal + signature space, one mixed-face name, pile
+   stickers, About with photo strip + scrapbook + resume.
+   ══════════════════════════════════════════════════════════ */
+
+/* FOOTER — CONTACT + WAX SEAL. Narrower card; signature space on the
+   right with the seal pressed over its lower corner. */
+.foot-card {
+  max-width: 680px;
+  grid-template-columns: minmax(0, 1fr) clamp(150px, 26%, 200px);
+  align-items: stretch;
+}
+.site-foot .foot-copy { max-width: 680px; }
+.foot-signed { position: relative; min-height: 132px; border-left: 1px dashed rgba(11, 30, 45, 0.22); padding-left: clamp(0.8rem, 2vw, 1.4rem); }
+.foot-sign { position: absolute; left: clamp(0.8rem, 2vw, 1.4rem); right: 0; top: 0; bottom: 34%; display: flex; align-items: center; justify-content: center; }
+.foot-sign img { max-width: 100%; max-height: 100%; display: block; }
+.foot-signed .foot-stamp-slot { position: absolute; right: -6px; bottom: -8px; width: clamp(78px, 9vw, 96px); margin: 0; }
+.foot-seal { filter: drop-shadow(0 5px 6px rgba(7, 20, 31, 0.35)); }
+@media (max-width: 560px) {
+  .foot-card { grid-template-columns: 1fr; }
+  .foot-signed { border-left: none; border-top: 1px dashed rgba(11, 30, 45, 0.22); padding: 0; min-height: 104px; }
+  .foot-sign { left: 0; }
+  .foot-signed .foot-stamp-slot { right: 0; bottom: 0; width: 84px; margin-top: 0; }
+}
+
+/* NAME — one setting, four faces mixed letter by letter */
+.site-hero-name--mixed { font-family: 'Abril Fatface', Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
+.site-hero-name--mixed .nm-a { font-family: 'Abril Fatface', Georgia, serif; font-weight: 400; font-style: normal; }
+.site-hero-name--mixed .nm-b { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-style: italic; font-size: 1.08em; }
+.site-hero-name--mixed .nm-c { font-family: 'Bodoni Moda', Georgia, serif; font-weight: 900; font-style: normal; }
+.site-hero-name--mixed .nm-d { font-family: 'Bodoni Moda', Georgia, serif; font-weight: 900; font-style: italic; }
+.site-hero-name--mixed .nm-e { font-family: 'Pinyon Script', 'Instrument Serif', Georgia, serif; font-weight: 400; font-style: normal; font-size: 1.45em; line-height: 0.7; margin-right: 0.04em; }
+
+/* PILE — stickers: no paper of their own, just a die-cut shape */
+.pile-sticker { background: none; border: none; padding: 0; box-shadow: none; filter: drop-shadow(0 4px 6px rgba(7, 20, 31, 0.28)); }
+.pile-sticker.is-dragging { box-shadow: none; filter: drop-shadow(0 10px 14px rgba(7, 20, 31, 0.36)); }
+.pile-sticker svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pile-sticker.pile-extra.is-up { z-index: 26; }
+@media (max-width: 800px) { .pile-sticker { display: none !important; } }
+
+/* ABOUT — photo strip + intro, then the scrapbook, then the resume */
+.page-about .about-main { padding: 0; background: none; max-width: none; }
+.binder-wrap { overflow: visible; }
+@media (min-width: 901px) {
+  .binder-wrap { padding: clamp(4rem, 7vw, 5.5rem) clamp(4rem, 9vw, 9rem) clamp(3rem, 6vw, 4rem); }
+}
+.bp-list--open { margin-bottom: 1.2rem; }
+.bp-list li { margin-bottom: 0.25rem; }
+.about-extra-head {
+  max-width: 980px; margin: 0 auto 1.4rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+}
+.about-extra-eyebrow { margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--moss); }
+
+/* ══════════════════════════════════════════════════════════
+   PALETTE B (Nov 2026) — blue leads, green as the accent.
+   Paper F4F6F3 · ink navy 0B1E2D (text) · deepest navy 07141F
+   (hero, nav, binder board) · pine 3F6B57 (labels, accents) ·
+   harbour blue 2A5C82 (links) · deep pine 183B33 (green surfaces)
+   · sage A9C2B0 (small text on dark). The old evergreen/moss
+   names are kept as variable names so nothing else breaks.
+   ══════════════════════════════════════════════════════════ */
+:root {
+  --harbour:   #2A5C82;
+  --pine-deep: #183B33;
+  --sage-ink:  #A9C2B0;
+}
+/* Links in harbour blue */
+.site-foot .foot-links a,
+.file-open,
+.bp-link,
+.arch-book-meta a,
+.page-case .archive-section p a { color: var(--harbour); border-color: rgba(42, 92, 130, 0.45); }
+.site-foot .foot-links a:hover,
+.file-open:hover,
+.bp-link:hover,
+.arch-book-meta a:hover { color: var(--evergreen); border-color: var(--evergreen); }
+/* Small text on the dark hero in sage */
+.hero-intro { color: var(--sage-ink); }
+.hero-full .hero-deep { color: var(--sage-ink); }
+/* Nav: a deep-pine hairline separates it from the hero, both navy */
+.nav-topleft { border-bottom-color: var(--pine-deep); }
+.nav-topleft a { color: #F4F6F3; }
+/* Green surfaces keep green: file spine labels, atlas band, binder spine */
+.pile-label { background: var(--pine-deep); }
+.pile-k-muz .pile-label { background: #0e0e0e; }
+.pile-info.pile-k-atlas::before,
+.pile-k-atlas.pile-cover::before,
+.pile-k-atlas.pile-cover::after { background: var(--pine-deep); }
+.binder::after { background: var(--pine-deep); }
+.arch-tag .arch-acc { background: var(--pine-deep); border-color: var(--pine-deep); }
