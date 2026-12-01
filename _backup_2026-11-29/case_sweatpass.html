@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Solbee Lee — Sweat Pass Case Study</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="main.css?v=20261127a">
+</head>
+
+<body class="page-case page-sweatpass">
+
+  <!-- NAV -->
+  <nav class="nav-topleft" aria-label="Primary">
+    <a href="index.html">Projects</a>
+    <a href="study.html">Study with Me</a>
+    <a href="about.html">About me</a>
+    <a href="archive.html">Archive</a>
+    <a href="IMG_/Solbee-Lee-Resume.pdf" class="nav-resume" target="_blank" rel="noopener">Resume</a>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <header class="archive-hero">
+    <div class="archive-hero-text">
+      <a href="index.html" class="archive-hero-back" id="case-back-link">← Back to Projects</a>
+      <p class="archive-hero-eyebrow">Personal Project · Phone Web App · Product Design</p>
+      <h1>Sweat Pass</h1>
+      <p class="archive-hero-desc">A workout tracker that works like a café stamp card: every day you work out fills a cup, and the cups turn into treats you chose.</p>
+      <div class="archive-meta">
+        <span class="archive-pill"><strong>Role</strong> Designer · Builder</span>
+        <span class="archive-pill"><strong>Timeline</strong> Oct 2026</span>
+        <span class="archive-pill"><strong>Platform</strong> Phone web app, saved on the device</span>
+        <span class="archive-pill"><strong>Languages</strong> Korean · English</span>
+        <!-- TODO (Bee): add a Status pill (e.g. "In use", "Paused") and Tools if you want them. -->
+      </div>
+    </div>
+  </header>
+
+  <!-- ── MAIN CONTAINER ── -->
+  <main class="archive-main">
+    <div class="archive-container">
+      <div class="archive-body">
+
+        <!-- 01 -->
+        <section class="archive-section">
+          <p class="archive-section-label">01 — A stamp card</p>
+          <p class="cs-lead">Sweat Pass turns workouts into a café stamp card. Work out long enough and that day's cup fills; enough cups and you earn a pass for a treat you picked.</p>
+          <div class="cs-stats">
+            <div><b>20 min</b><span>in a day fills that day's cup</span></div>
+            <div><b>3 cups</b><span>earn a coffee pass, again and again</span></div>
+            <div><b>6 a month</b><span>earn a bubble tea pass, once a month</span></div>
+          </div>
+          <!-- TODO (Bee): one or two sentences on why you made it — what wasn't working
+               for you with other trackers, or what got you to the gym. -->
+          <div class="sp-row">
+            <figure class="sp-phone"><div class="sp-screen" tabindex="0" aria-label="Scrollable screen: logging and calendar"><img data-light="IMG_/sweatpass/sp-home.jpg" data-dark="IMG_/sweatpass/sp-home-dark.jpg" src="IMG_/sweatpass/sp-home.jpg" alt="Sweat Pass home: a form to log today's workout, a calendar of coffee cups with six filled, pass progress toward 3 and 6 cups, and October's records" loading="lazy"></div><figcaption>Log · calendar · records <i>scroll</i></figcaption></figure>
+            <figure class="sp-phone"><div class="sp-screen" tabindex="0" aria-label="Scrollable screen: pass wallet"><img data-light="IMG_/sweatpass/sp-wallet.jpg" data-dark="IMG_/sweatpass/sp-wallet-dark.jpg" src="IMG_/sweatpass/sp-wallet.jpg" alt="Pass wallet: three passes available, a bubble tea pass and two coffee passes, each with a Use button, and the rules for earning passes" loading="lazy"></div><figcaption>Pass wallet <i>scroll</i></figcaption></figure>
+          </div>
+          <div class="sp-theme" role="group" aria-label="Screen theme">
+            <button type="button" class="is-on" data-theme="light" aria-pressed="true">Light</button>
+            <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+            <span>Every screen comes in both themes.</span>
+          </div>
+        </section>
+
+        <!-- 02 -->
+        <section class="archive-section">
+          <p class="archive-section-label">02 — Your own rules</p>
+          <p>The first two screens set the deal. Nothing is fixed: the goal, how often, how long counts, and what you get are all yours, and can be changed later.</p>
+          <div class="sp-row">
+            <figure class="sp-phone"><div class="sp-screen" tabindex="0" aria-label="Scrollable screen: goals"><img data-light="IMG_/sweatpass/sp-goals.jpg" data-dark="IMG_/sweatpass/sp-goals-dark.jpg" src="IMG_/sweatpass/sp-goals.jpg" alt="Onboarding step 1: pick goals, workouts per week, daily minimum time and main workout types" loading="lazy"></div><figcaption>Step 1 · Goals</figcaption></figure>
+            <figure class="sp-phone"><div class="sp-screen" tabindex="0" aria-label="Scrollable screen: rewards"><img data-light="IMG_/sweatpass/sp-rewards.jpg" data-dark="IMG_/sweatpass/sp-rewards-dark.jpg" src="IMG_/sweatpass/sp-rewards.jpg" alt="Onboarding step 2: a preview of the stamp card, the stamp rule, and choices for a small repeat reward and a big monthly reward" loading="lazy"></div><figcaption>Step 2 · Rewards</figcaption></figure>
+            <div class="sp-notes">
+              <h3>Step 1 · Goals</h3>
+              <ul class="archive-bullets">
+                <li>Pick any goals: steady habit, strength, stamina, weight, flexibility, stress relief.</li>
+                <li>Workouts per week, shown as cups a month ("3 a week ≈ 12 cups").</li>
+                <li>A daily minimum (20, 30, 45 or 60 minutes) becomes the stamp rule.</li>
+              </ul>
+              <h3>Step 2 · Rewards</h3>
+              <ul class="archive-bullets">
+                <li>A small reward that repeats: coffee, dessert, a snack or your own.</li>
+                <li>A big reward once a month: bubble tea, a movie, new workout clothes or your own.</li>
+                <li>A live preview of your card, and what a month looks like: "4 small + 1 big".</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 -->
+        <section class="archive-section">
+          <p class="archive-section-label">03 — Logging a day</p>
+          <div class="sp-row sp-row--text">
+            <figure class="sp-phone sp-phone--tall"><div class="sp-screen" tabindex="0" aria-label="Scrollable screen: logging"><img data-light="IMG_/sweatpass/sp-home.jpg" data-dark="IMG_/sweatpass/sp-home-dark.jpg" src="IMG_/sweatpass/sp-home.jpg" alt="The logging screen in full" loading="lazy"></div><figcaption>Home <i>scroll</i></figcaption></figure>
+            <div class="sp-notes">
+              <p>Logging comes first on the home screen, because it's what you do most.</p>
+              <ul class="archive-bullets">
+                <li><strong>Fast entry:</strong> date, minutes with 30 / 45 / 60 / 90 shortcuts, workout type chips, and a free note ("squats 4×10, leg press 3×12").</li>
+                <li><strong>The day's total counts:</strong> two short sessions add up. Once the total passes your minimum, the cup fills.</li>
+                <li><strong>No logging ahead:</strong> only today or earlier. Missed one? Tap that day on the calendar.</li>
+                <li><strong>The cup calendar:</strong> filled cups steam; today is outlined. A bar shows how close the next coffee and bubble tea passes are.</li>
+                <li><strong>Records:</strong> every entry, with edit and delete.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 -->
+        <section class="archive-section">
+          <p class="archive-section-label">04 — Passes as tickets</p>
+          <div class="sp-row sp-row--text">
+            <figure class="sp-phone sp-phone--tall"><div class="sp-screen" tabindex="0" aria-label="Scrollable screen: pass wallet"><img data-light="IMG_/sweatpass/sp-wallet.jpg" data-dark="IMG_/sweatpass/sp-wallet-dark.jpg" src="IMG_/sweatpass/sp-wallet.jpg" alt="The pass wallet in full" loading="lazy"></div><figcaption>Pass wallet</figcaption></figure>
+            <div class="sp-notes">
+              <p>Passes look like real tickets, with notched edges, so earning one feels like getting something.</p>
+              <ul class="archive-bullets">
+                <li>Available and used passes are kept apart.</li>
+                <li>Tapping <em>Use</em> keeps a record, so you know when you treated yourself.</li>
+                <li>The earning rules sit at the bottom in plain words, so nobody has to guess.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 -->
+        <section class="archive-section">
+          <p class="archive-section-label">05 — Three versions</p>
+          <div class="sp-row sp-row--three">
+            <figure class="sp-phone"><div class="sp-screen" tabindex="0" aria-label="Scrollable screen: version A"><img data-light="IMG_/sweatpass/sp-wf-before-quests.jpg" data-dark="IMG_/sweatpass/sp-wf-before-quests-dark.jpg" src="IMG_/sweatpass/sp-wf-before-quests.jpg" alt="Version A: one long page starting with the cup calendar" loading="lazy"></div><figcaption>A · One page</figcaption></figure>
+            <figure class="sp-phone"><div class="sp-screen" tabindex="0" aria-label="Scrollable screen: version B"><img data-light="IMG_/sweatpass/sp-wf-before-tabs.jpg" data-dark="IMG_/sweatpass/sp-wf-before-tabs-dark.jpg" src="IMG_/sweatpass/sp-wf-before-tabs.jpg" alt="Version B: a level and XP bar, a weekly streak, the calendar, and monthly quests" loading="lazy"></div><figcaption>B · Levels and quests</figcaption></figure>
+            <figure class="sp-phone"><div class="sp-screen" tabindex="0" aria-label="Scrollable screen: app design"><img data-light="IMG_/sweatpass/sp-home.jpg" data-dark="IMG_/sweatpass/sp-home-dark.jpg" src="IMG_/sweatpass/sp-home.jpg" alt="The app design: logging first, then calendar and records" loading="lazy"></div><figcaption>C · App design</figcaption></figure>
+          </div>
+          <ul class="archive-bullets">
+            <li><strong>A · One page:</strong> the cup calendar first, then logging, records and passes, all in one long scroll.</li>
+            <li><strong>B · Levels and quests:</strong> a game layer on top: coffee-named levels ("Lv.3 Americano, 312 / 600 XP"), a weekly streak, and five monthly quests worth 50 XP each.</li>
+            <li><strong>C · App design:</strong> onboarding with your own rules, logging first, and passes on their own screen. Levels and quests aren't in it.</li>
+          </ul>
+          <!-- TODO (Bee): say why you moved from B to C — e.g. did levels and quests compete with
+               the cups and passes? Check the A → B → C order too; I read it from the file names. -->
+        </section>
+
+        <!-- 06 -->
+        <section class="archive-section">
+          <p class="archive-section-label">06 — Decisions</p>
+          <div class="archive-two-col">
+            <div class="archive-card"><h3>A minimum, not a checkbox</h3><p>A day counts once its total time passes your minimum. Ten minutes of stretching doesn't fill a cup; two half-hour sessions do.</p></div>
+            <div class="archive-card"><h3>Rewards at two speeds</h3><p>A small treat every few cups keeps it going week to week; one big treat a month gives the month a goal. Capping the big one at once a month keeps it special.</p></div>
+            <div class="archive-card"><h3>No logging ahead</h3><p>You can only stamp today or earlier, so the card stays honest.</p></div>
+            <div class="archive-card"><h3>Saved on the phone</h3><p>No account: everything stays on the device. The trade-off is that data can be lost, so the app reminds you to save a backup file now and then.</p></div>
+          </div>
+        </section>
+
+        <!-- 07 -->
+        <section class="archive-section">
+          <p class="archive-section-label">07 — Next</p>
+          <ul class="archive-bullets">
+            <li>Japanese is on hold until someone can proofread it.</li>
+            <li>Turn the Light / Dark screens into a setting that follows the phone.</li>
+          </ul>
+          <!-- TODO (Bee): add what you learned using it, or anything you'd test next. -->
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ── FOOTER ── -->
+  <footer class="site-footer-flat">
+    <p>&copy; 2026 Solbee Lee. All rights reserved.</p>
+  </footer>
+
+  </div>
+
+
+
+  <script>
+    // "Back" link reflects wherever the visitor actually came from: Projects
+    // (index.html) by default, or Archive when they arrived from there.
+    (function () {
+      var back = document.getElementById('case-back-link');
+      if (!back) return;
+      try {
+        if (document.referrer) {
+          var ref = new URL(document.referrer);
+          if (ref.origin === window.location.origin) {
+            var refFile = ref.pathname.split('/').pop() || 'index.html';
+            if (refFile === 'archive.html') { back.setAttribute('href', 'archive.html'); back.textContent = '← Back to Archive'; }
+          }
+        }
+      } catch (e) { /* leave the default Projects link in place */ }
+    })();
+  </script>
+
+  <script>
+    // Opening a case study from a link (Projects, Archive) always starts at
+    // the top. Coming back with Back/Forward or a reload keeps the browser's
+    // remembered position, so a reader returns to where they left off.
+    (function () {
+      var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || null;
+      var type = nav ? nav.type : (performance.navigation && performance.navigation.type === 2 ? 'back_forward' : 'navigate');
+      if (type === 'navigate' && !location.hash) window.scrollTo(0, 0);
+    })();
+  </script>
+
+  <script>
+    // Light / Dark switch for every screen on the page
+    (function () {
+      var buttons = document.querySelectorAll('.sp-theme button');
+      if (!buttons.length) return;
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var theme = b.dataset.theme;
+          buttons.forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
+          document.querySelectorAll('.sp-screen img[data-light]').forEach(function (img) { img.src = img.dataset[theme]; });
+          document.body.classList.toggle('sp-is-dark', theme === 'dark');
+        });
+      });
+    })();
+  </script>
+
+  <script src="case-toc.js?v=20261127a"></script>
+
+</body>
+</html>

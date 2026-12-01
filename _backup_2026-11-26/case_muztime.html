@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <title>Solbee Lee — MuzTime Case Study</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="main.css?v=20261124e">
 </head>
 
 <body class="page-case page-muztime">
@@ -16,15 +16,16 @@
     <a href="study.html">Study with Me</a>
     <a href="about.html">About me</a>
     <a href="archive.html">Archive</a>
+    <a href="IMG_/Solbee-Lee-Resume.pdf" class="nav-resume" target="_blank" rel="noopener">Resume</a>
   </nav>
 
   <!-- ── HERO ── -->
   <header class="archive-hero">
     <div class="archive-hero-text">
       <a href="index.html" class="archive-hero-back" id="case-back-link">← Back to Projects</a>
-      <p class="archive-hero-eyebrow">Personal Project · Web App · Product Design</p>
+      <p class="archive-hero-eyebrow">Personal Project · Browser Prototype + Mobile Design</p>
       <h1>MuzTime</h1>
-      <p class="archive-hero-desc">An interval timer that runs on your Spotify music. The timer pauses when the music pauses, and the volume drops during rest so the work and rest intervals sound different.</p>
+      <p class="archive-hero-desc">An interval timer that runs on your Spotify music: pause the song and the timer pauses, and rest sounds quieter than work.</p>
       <div class="archive-meta">
         <span class="archive-pill"><strong>Role</strong> Product Designer · Developer</span>
         <span class="archive-pill"><strong>Timeline</strong> July, 2026 – Present (Paused by choice)</span>
@@ -39,58 +40,66 @@
     <div class="archive-container">
       <div class="archive-body">
 
-        <!-- COUNTDOWN DIAL HERO GRAPHIC -->
-        <div class="mz-dial-wrap" aria-hidden="true">
-          <div class="mz-dial">
-            <div class="mz-dial-inner">
-              <div class="mz-dial-num">00:45</div>
-              <div class="mz-dial-label">Work Interval</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 01 OVERVIEW -->
+        <!-- 01 THE INTERACTION — a small simulated demo, so the idea is felt
+             before it's explained. Script: "MuzTime demo" below. -->
         <section class="archive-section">
-          <p class="archive-section-label">01 — Timer vs. music</p>
-          <p>Interval workouts usually mean running two apps that ignore each other: a timer and a music player. When I paused the music, the timer kept counting. When the timer switched to rest, nothing in my ears told me so. I spent sets glancing at my phone instead of training. MuzTime merges the two into one session, so the music itself tells you where you are in the workout.</p>
-          <div class="archive-card">
-            <h3>The disconnect</h3>
-            <p>Interval timers and music apps don’t sync, and you can’t hear where a work or rest interval begins or ends.</p>
-          </div>
-          <div class="archive-card">
-            <h3>One session</h3>
-            <p>One session where the timer and Spotify react to each other automatically. There’s enough manual control (volume drop, playlist choice) to feel personal, without having to babysit two apps between sets.</p>
+          <p class="archive-section-label">01 — When the music stops</p>
+          <p class="cs-lead">Pause your song and the workout pauses with it. When rest starts, the music drops to a murmur, so you hear the switch without looking.</p>
+          <div class="mzd" id="mzd" data-phase="work">
+            <div class="mzd-screen">
+              <p class="mzd-phase" id="mzd-phase">Work</p>
+              <p class="mzd-time" id="mzd-time">00:08</p>
+              <p class="mzd-round" id="mzd-round">Round 1 of 3</p>
+              <div class="mzd-song">
+                <button type="button" class="mzd-play" id="mzd-play" aria-label="Pause the music"><span></span></button>
+                <div><b>Your playlist</b><i id="mzd-state">Playing</i></div>
+                <span class="mzd-vol" id="mzd-volnum">80%</span>
+              </div>
+              <div class="mzd-bar"><span id="mzd-vol"></span></div>
+            </div>
+            <div class="mzd-side">
+              <p class="mzd-try">Try it</p>
+              <ul>
+                <li>Press the song's pause button: the timer stops too.</li>
+                <li>Wait for rest: volume falls from 80% to 35% and the label turns green.</li>
+                <li><label><input type="checkbox" id="mzd-mute"> Muted mode</label>: no music, so the screen does the signalling.</li>
+              </ul>
+              <p class="cs-badge cs-badge--sim">Simulated · no real audio</p>
+            </div>
           </div>
         </section>
 
-        <!-- 02 FEATURES -->
+        <!-- 02 WHAT'S REAL — reconcile web vs mobile -->
         <section class="archive-section">
-          <p class="archive-section-label">02 — Music keeps time</p>
-          <div class="archive-three-col">
-            <div class="archive-step">
-              <span class="archive-step-num">A</span>
-              <h3>Linked Pause</h3>
-              <p>The timer pauses as soon as Spotify pauses, during both work and rest. There’s no separate control to tap mid-set.</p>
-            </div>
-            <div class="archive-step">
-              <span class="archive-step-num">B</span>
-              <h3>Volume Drop at Rest</h3>
-              <p>During rest the music volume drops, then comes back up when the next work interval starts. You hear the change, so you don’t have to look at the screen.</p>
-            </div>
-            <div class="archive-step">
-              <span class="archive-step-num">C</span>
-              <h3>Your Playlist, Your Order</h3>
-              <p>The session plays from a playlist you choose. If you don’t use music, a muted mode runs the timer on its own.</p>
-            </div>
+          <p class="archive-section-label">02 — What exists where</p>
+          <p>MuzTime is two things: a browser prototype that simulates the behaviors, and a mobile design in Figma that shows how it would look on a phone mid-set. Neither is a shipped app.</p>
+          <div class="cs-matrix">
+            <div class="cs-mrow cs-mrow--head" aria-hidden="true"><span>Behavior</span><span>Browser prototype</span><span>Figma mobile design</span></div>
+            <div class="cs-mrow"><span><b>Linked pause</b><i>timer follows Spotify playback</i></span><span><em class="cs-badge cs-badge--sim">Simulated</em></span><span><em class="cs-badge cs-badge--fig">Designed</em> Pause Workout button</span></div>
+            <div class="cs-mrow"><span><b>Volume drop at rest</b><i>80% work, 35% rest</i></span><span><em class="cs-badge cs-badge--sim">Simulated</em></span><span><em class="cs-badge cs-badge--fig">Designed</em> work and rest screens</span></div>
+            <div class="cs-mrow"><span><b>Muted mode</b><i>timer with no music</i></span><span><em class="cs-badge cs-badge--sim">Simulated</em></span><span><em class="cs-badge cs-badge--plan">Planned</em></span></div>
+            <div class="cs-mrow"><span><b>Real Spotify playback</b><i>Web API, needs Premium</i></span><span><em class="cs-badge cs-badge--plan">Building</em> Python backend</span><span>—</span></div>
           </div>
-          <p class="mz-after-grid"><strong>Explored, then blocked:</strong> skipping quiet song intros so every round starts on the beat, and an AI-sorted queue that orders songs by energy. Both are in section 04.</p>
         </section>
 
-        <!-- 03 DESIGN PROCESS -->
+        <!-- 03 SOUND OFF -->
         <section class="archive-section">
-          <p class="archive-section-label">03 — Drafts to redraw</p>
-          <p>I started by generating two full screen sets with Claude Design. I used them to quickly learn what a sporty, professional fitness interface looks like: type weight, contrast, how a large countdown sits next to secondary information. From those passes I settled the flow, then redesigned it by hand in Figma after trying the working web version.</p>
-          <p>I built MuzTime as a web app because that was the faster path to a working, testable product: a browser handles audio, timers, and the Spotify connection without a native build. But a workout timer is used on a phone, propped up mid-set, so I also designed the experience as a mobile UI. The eight screens below are that mobile design; they are a design translation of the web version, not a shipped native app.</p>
+          <p class="archive-section-label">03 — Sound off</p>
+          <p>Playback control needs Spotify Premium, so free users can't stream through MuzTime at all. Muted mode began as an extra and became essential. Without the volume cue, work and rest have to be told apart by eye.</p>
+          <div class="cs-pair">
+            <figure class="mz-phone"><div class="mz-phone-frame"><img src="IMG_/muztime/my-04-active-work.png" alt="Work screen: red WORK label, 00:45, volume 80%" loading="lazy"></div><figcaption class="mz-phone-caption"><span class="mz-idx">Work</span><span class="mz-name">Red label · 80% volume</span></figcaption></figure>
+            <figure class="mz-phone"><div class="mz-phone-frame"><img src="IMG_/muztime/my-05-rest.png" alt="Rest screen: green REST label, 00:05, volume 35%" loading="lazy"></div><figcaption class="mz-phone-caption"><span class="mz-idx">Rest</span><span class="mz-name">Green label · 35% volume</span></figcaption></figure>
+          </div>
+          <ul class="archive-bullets">
+            <li><strong>Designed:</strong> the phase label switches red (work) to green (rest).</li>
+            <li><strong>Planned for muted mode:</strong> the whole screen tints with the phase, and the last three seconds flash, so the switch reads from across the room.</li>
+          </ul>
+        </section>
+
+        <!-- 04 DESIGN PROCESS -->
+        <section class="archive-section">
+          <p class="archive-section-label">04 — Drafts to redraw</p>
+          <p>Two quick Claude Design passes taught me how sporty fitness UI handles type, contrast and a big countdown. I settled the flow from them, then redrew all eight mobile screens by hand in Figma.</p>
           <div class="mz-claude-designs">
             <div class="mz-claude-design-box">
               <img src="IMG_/muztime/muz-claude-design-1.png" alt="MuzTime — Claude Design pass 1 (AI-generated exploration), full screen set" loading="lazy">
@@ -134,37 +143,19 @@
               <div class="mz-phone-frame"><img src="IMG_/muztime/my-08-history-expanded.png" alt="MuzTime — History — Expanded screen (my Figma design)" loading="lazy"></div>
               <div class="mz-phone-caption"><span class="mz-idx">08</span><span class="mz-name">History — Expanded</span></div>
             </div>
-          </div>
+                    </div>
         </section>
 
-        <!-- 04 DESIGN DECISIONS -->
+        <!-- 05 DECISIONS -->
         <section class="archive-section">
-          <p class="archive-section-label">04 — Spotify limits</p>
+          <p class="archive-section-label">05 — Spotify limits</p>
           <div class="mz-decisions-row">
           <div class="mz-decision-list">
-            <div class="mz-decision">
-              <span class="mz-decision-tag">01</span>
-              <p><strong>Its own identity, not Spotify green</strong> — MuzTime connects to Spotify but doesn’t copy its look. It’s a workout tool that happens to play your music, not a Spotify skin.</p>
-            </div>
-            <div class="mz-decision">
-              <span class="mz-decision-tag">02</span>
-              <p><strong>Rest and work have to sound different</strong> — Starting and stopping is tied to Spotify playback, and the volume drops during rest. That way the user’s ears track the interval, not their eyes.</p>
-            </div>
-            <div class="mz-decision">
-              <span class="mz-decision-tag">03</span>
-              <p><strong>A timer that works without music</strong> — A muted mode is built in. It started as a nice extra. It became necessary once I learned that Spotify playback control requires Premium, which means free Spotify users can’t stream through MuzTime at all.</p>
-            </div>
-            <div class="mz-decision">
-              <span class="mz-decision-tag">04</span>
-              <p><strong>Web first</strong> — The Spotify API supports in-app playback on the web, so the first build targets the browser, which is also the easier place to implement and test the core loop. The mobile UI design came after, as a translation of that working web version.</p>
-            </div>
-            <div class="mz-decision">
-              <span class="mz-decision-tag">05</span>
-              <p><strong>Designing against a platform that changed</strong> — Two features in my original plan depended on Spotify data a new app can’t get. Spotify restricted those endpoints to existing apps in November 2024: <strong>Intro Skip</strong> needed Audio Analysis to find quiet intros, and <strong>the energy-sorted queue</strong> needed Audio Features to measure each song’s tempo and energy, with Recommendations as a fallback.</p>
-              <!-- TODO (Bee): add what you decided about the blocked features. For example: dropped them,
-                   replaced Intro Skip with a manual "start at" offset, or let users tag songs as
-                   warm-up / push / cool-down themselves. -->
-            </div>
+            <div class="mz-decision"><span class="mz-decision-tag">01</span><p><strong>Its own identity, not Spotify green</strong>: a workout tool that plays your music, not a Spotify skin.</p></div>
+            <div class="mz-decision"><span class="mz-decision-tag">02</span><p><strong>Rest has to sound different</strong>: ears track the interval, not eyes.</p></div>
+            <div class="mz-decision"><span class="mz-decision-tag">03</span><p><strong>Browser first</strong>: Spotify supports in-app playback on the web, and it's the fastest place to test the loop. The mobile design came after.</p></div>
+            <div class="mz-decision"><span class="mz-decision-tag">04</span><p><strong>A platform that changed</strong>: Spotify closed two data endpoints to new apps in November 2024, which killed <strong>Intro Skip</strong> (Audio Analysis) and <strong>the energy-sorted queue</strong> (Audio Features).</p>
+              <!-- TODO (Bee): add what you decided about the blocked features. --></div>
           </div>
           <div class="mz-mood-carousel">
             <button class="mz-mood-frame" type="button" id="mz-mood-frame-btn" aria-label="Open full-size mood board sketch">
@@ -178,18 +169,15 @@
           </div>
         </section>
 
-        <!-- 05 GOING FORWARD -->
+        <!-- 06 NEXT -->
         <section class="archive-section">
-          <p class="archive-section-label">05 — Next build</p>
-          <p>The flow and core mechanics are settled. I’m building the backend against the Spotify Web API in Python, a language I’ve largely learned through this project.</p>
-          <div class="archive-card">
-            <h3>What’s Next</h3>
-            <ul class="archive-tag-list">
-              <li>Build the Spotify connection and the workout timer, starting with linked pause</li>
-              <li>Test the volume drop at rest during a real workout</li>
-              <li>Build the mobile design as a native or installable app, starting from the web version</li>
-            </ul>
-          </div>
+          <p class="archive-section-label">06 — Next build</p>
+          <p>Turning the simulation real, in this order:</p>
+          <ol class="archive-bullets">
+            <li>Connect Spotify (Python backend) and make linked pause real.</li>
+            <li>Test the rest volume drop in a real workout.</li>
+            <li>Build muted mode's screen cues, then turn the mobile design into an installable app.</li>
+          </ol>
         </section>
 
       </div>
@@ -211,6 +199,47 @@
       <p class="lightbox-title" id="lightbox-title"></p>
     </div>
   </div>
+
+  <script>
+    // MuzTime demo: a simulated session (8 s work, 4 s rest, 3 rounds, then
+    // it loops). Pausing the "song" pauses the timer; rest drops the volume
+    // to 35%; muted mode hides the song and lets the screen tint instead.
+    (function () {
+      var box = document.getElementById('mzd');
+      if (!box) return;
+      var el = function (id) { return document.getElementById(id); };
+      var WORK = 8, REST = 4, ROUNDS = 3;
+      var phase = 'work', left = WORK, round = 1, playing = true, vol = 80;
+      var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function render() {
+        box.dataset.phase = phase;
+        box.classList.toggle('is-paused', !playing);
+        el('mzd-phase').textContent = phase === 'work' ? 'Work' : 'Rest';
+        el('mzd-time').textContent = '00:' + String(left).padStart(2, '0');
+        el('mzd-round').textContent = 'Round ' + round + ' of ' + ROUNDS + (playing ? '' : ' · paused');
+        el('mzd-state').textContent = playing ? 'Playing' : 'Paused';
+        el('mzd-play').setAttribute('aria-label', playing ? 'Pause the music' : 'Play the music');
+        box.classList.toggle('is-last', left <= 3 && playing);
+      }
+      function setVol(target) {
+        vol = target;
+        el('mzd-vol').style.width = vol + '%';
+        el('mzd-volnum').textContent = vol + '%';
+      }
+      el('mzd-play').addEventListener('click', function () { playing = !playing; render(); });
+      el('mzd-mute').addEventListener('change', function () { box.classList.toggle('is-muted', this.checked); });
+      setInterval(function () {
+        if (!playing) return;
+        left -= 1;
+        if (left < 0) {
+          if (phase === 'work') { phase = 'rest'; left = REST; setVol(35); }
+          else { phase = 'work'; left = WORK; round = round % ROUNDS + 1; setVol(80); }
+        }
+        render();
+      }, calm ? 1500 : 1000);
+      setVol(80); render();
+    })();
+  </script>
 
   <script>
     // ── Lightbox state (shared modal, same pattern as case_nd.html) ──
@@ -383,7 +412,7 @@
     })();
   </script>
 
-  <script src="case-toc.js"></script>
+  <script src="case-toc.js?v=20261124e"></script>
 
 </body>
 </html>

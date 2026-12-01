@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Solbee Lee — MuzTime Case Study</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="main.css">
+</head>
+
+<body class="page-case page-muztime">
+
+  <!-- NAV -->
+  <nav class="nav-topleft" aria-label="Primary">
+    <a href="index.html">Projects</a>
+    <a href="study.html">Study with Me</a>
+    <a href="about.html">About me</a>
+    <a href="archive.html">Archive</a>
+    <a href="IMG_/Solbee-Lee-Resume.pdf" class="nav-resume" target="_blank" rel="noopener">Resume</a>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <header class="archive-hero">
+    <div class="archive-hero-text">
+      <a href="index.html" class="archive-hero-back" id="case-back-link">← Back to Projects</a>
+      <p class="archive-hero-eyebrow">Personal Project · Browser Prototype + Mobile Design</p>
+      <h1>MuzTime</h1>
+      <p class="archive-hero-desc">An interval timer that runs on your Spotify music: pause the song and the timer pauses, and rest sounds quieter than work.</p>
+      <div class="archive-meta">
+        <span class="archive-pill"><strong>Role</strong> Product Designer · Developer</span>
+        <span class="archive-pill"><strong>Timeline</strong> July, 2026 – Present (Paused by choice)</span>
+        <span class="archive-pill"><strong>Skills</strong> Interaction Design, AI-Assisted Development, Prototyping</span>
+        <span class="archive-pill"><strong>Tools</strong> Figma · Claude · Spotify Web API</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── MAIN CONTAINER ── -->
+  <main class="archive-main">
+    <div class="archive-container">
+      <div class="archive-body">
+
+        <!-- 01 THE INTERACTION — a small simulated demo, so the idea is felt
+             before it's explained. Script: "MuzTime demo" below. -->
+        <section class="archive-section">
+          <p class="archive-section-label">01 — When the music stops</p>
+          <p class="cs-lead">Pause your song and the workout pauses with it. When rest starts, the music drops to a murmur, so you hear the switch without looking.</p>
+          <div class="mzd" id="mzd" data-phase="work">
+            <div class="mzd-screen">
+              <p class="mzd-phase" id="mzd-phase">Work</p>
+              <p class="mzd-time" id="mzd-time">00:08</p>
+              <p class="mzd-round" id="mzd-round">Round 1 of 3</p>
+              <div class="mzd-song">
+                <button type="button" class="mzd-play" id="mzd-play" aria-label="Pause the music"><span></span></button>
+                <div><b>Your playlist</b><i id="mzd-state">Playing</i></div>
+                <span class="mzd-vol" id="mzd-volnum">80%</span>
+              </div>
+              <div class="mzd-bar"><span id="mzd-vol"></span></div>
+            </div>
+            <div class="mzd-side">
+              <p class="mzd-try">Try it</p>
+              <ul>
+                <li>Press the song's pause button: the timer stops too.</li>
+                <li>Wait for rest: volume falls from 80% to 35% and the label turns green.</li>
+                <li><label><input type="checkbox" id="mzd-mute"> Muted mode</label>: no music, so the screen does the signalling.</li>
+              </ul>
+              <p class="cs-badge cs-badge--sim">Simulated · no real audio</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 WHAT'S REAL — reconcile web vs mobile -->
+        <section class="archive-section">
+          <p class="archive-section-label">02 — What exists where</p>
+          <p>MuzTime is two things: a browser prototype that simulates the behaviors, and a mobile design in Figma that shows how it would look on a phone mid-set. Neither is a shipped app.</p>
+          <div class="cs-matrix">
+            <div class="cs-mrow cs-mrow--head" aria-hidden="true"><span>Behavior</span><span>Browser prototype</span><span>Figma mobile design</span></div>
+            <div class="cs-mrow"><span><b>Linked pause</b><i>timer follows Spotify playback</i></span><span><em class="cs-badge cs-badge--sim">Simulated</em></span><span><em class="cs-badge cs-badge--fig">Designed</em> Pause Workout button</span></div>
+            <div class="cs-mrow"><span><b>Volume drop at rest</b><i>80% work, 35% rest</i></span><span><em class="cs-badge cs-badge--sim">Simulated</em></span><span><em class="cs-badge cs-badge--fig">Designed</em> work and rest screens</span></div>
+            <div class="cs-mrow"><span><b>Muted mode</b><i>timer with no music</i></span><span><em class="cs-badge cs-badge--sim">Simulated</em></span><span><em class="cs-badge cs-badge--plan">Planned</em></span></div>
+            <div class="cs-mrow"><span><b>Real Spotify playback</b><i>Web API, needs Premium</i></span><span><em class="cs-badge cs-badge--plan">Building</em> Python backend</span><span>—</span></div>
+          </div>
+        </section>
+
+        <!-- 03 SOUND OFF -->
+        <section class="archive-section">
+          <p class="archive-section-label">03 — Sound off</p>
+          <p>Playback control needs Spotify Premium, so free users can't stream through MuzTime at all. Muted mode began as an extra and became essential. Without the volume cue, work and rest have to be told apart by eye.</p>
+          <div class="cs-pair">
+            <figure class="mz-phone"><div class="mz-phone-frame"><img src="IMG_/muztime/my-04-active-work.png" alt="Work screen: red WORK label, 00:45, volume 80%" loading="lazy"></div><figcaption class="mz-phone-caption"><span class="mz-idx">Work</span><span class="mz-name">Red label · 80% volume</span></figcaption></figure>
+            <figure class="mz-phone"><div class="mz-phone-frame"><img src="IMG_/muztime/my-05-rest.png" alt="Rest screen: green REST label, 00:05, volume 35%" loading="lazy"></div><figcaption class="mz-phone-caption"><span class="mz-idx">Rest</span><span class="mz-name">Green label · 35% volume</span></figcaption></figure>
+          </div>
+          <ul class="archive-bullets">
+            <li><strong>Designed:</strong> the phase label switches red (work) to green (rest).</li>
+            <li><strong>Planned for muted mode:</strong> the whole screen tints with the phase, and the last three seconds flash, so the switch reads from across the room.</li>
+          </ul>
+        </section>
+
+        <!-- 04 DESIGN PROCESS -->
+        <section class="archive-section">
+          <p class="archive-section-label">04 — Drafts to redraw</p>
+          <p>Two quick Claude Design passes taught me how sporty fitness UI handles type, contrast and a big countdown. I settled the flow from them, then redrew all eight mobile screens by hand in Figma.</p>
+          <div class="mz-claude-designs">
+            <div class="mz-claude-design-box">
+              <img src="IMG_/muztime/muz-claude-design-1.png" alt="MuzTime — Claude Design pass 1 (AI-generated exploration), full screen set" loading="lazy">
+              <span class="mz-claude-design-label">Claude Design (AI) — Pass 1</span>
+            </div>
+            <div class="mz-claude-design-box">
+              <img src="IMG_/muztime/muz-claude-design-2-crop.png" alt="MuzTime — Claude Design pass 2 (AI-generated exploration), full screen set" loading="lazy">
+              <span class="mz-claude-design-label">Claude Design (AI) — Pass 2</span>
+            </div>
+          </div>
+          <div class="mz-screens">
+            <div class="mz-phone">
+              <div class="mz-phone-frame"><img src="IMG_/muztime/my-01-splash.png" alt="MuzTime — Splash screen (my Figma design)" loading="lazy"></div>
+              <div class="mz-phone-caption"><span class="mz-idx">01</span><span class="mz-name">Splash</span></div>
+            </div>
+            <div class="mz-phone">
+              <div class="mz-phone-frame"><img src="IMG_/muztime/my-02-spotify-connect.png" alt="MuzTime — Spotify Connect screen (my Figma design)" loading="lazy"></div>
+              <div class="mz-phone-caption"><span class="mz-idx">02</span><span class="mz-name">Spotify Connect</span></div>
+            </div>
+            <div class="mz-phone">
+              <div class="mz-phone-frame"><img src="IMG_/muztime/my-03-home-setup.png" alt="MuzTime — Home / Setup screen (my Figma design)" loading="lazy"></div>
+              <div class="mz-phone-caption"><span class="mz-idx">03</span><span class="mz-name">Home / Setup</span></div>
+            </div>
+            <div class="mz-phone">
+              <div class="mz-phone-frame"><img src="IMG_/muztime/my-04-active-work.png" alt="MuzTime — Active / Work screen (my Figma design)" loading="lazy"></div>
+              <div class="mz-phone-caption"><span class="mz-idx">04</span><span class="mz-name">Active / Work</span></div>
+            </div>
+            <div class="mz-phone">
+              <div class="mz-phone-frame"><img src="IMG_/muztime/my-05-rest.png" alt="MuzTime — Rest screen (my Figma design)" loading="lazy"></div>
+              <div class="mz-phone-caption"><span class="mz-idx">05</span><span class="mz-name">Rest</span></div>
+            </div>
+            <div class="mz-phone">
+              <div class="mz-phone-frame"><img src="IMG_/muztime/my-06-complete.png" alt="MuzTime — Complete screen (my Figma design)" loading="lazy"></div>
+              <div class="mz-phone-caption"><span class="mz-idx">06</span><span class="mz-name">Complete</span></div>
+            </div>
+            <div class="mz-phone">
+              <div class="mz-phone-frame"><img src="IMG_/muztime/my-07-history-collapsed.png" alt="MuzTime — History — Collapsed screen (my Figma design)" loading="lazy"></div>
+              <div class="mz-phone-caption"><span class="mz-idx">07</span><span class="mz-name">History — Collapsed</span></div>
+            </div>
+            <div class="mz-phone">
+              <div class="mz-phone-frame"><img src="IMG_/muztime/my-08-history-expanded.png" alt="MuzTime — History — Expanded screen (my Figma design)" loading="lazy"></div>
+              <div class="mz-phone-caption"><span class="mz-idx">08</span><span class="mz-name">History — Expanded</span></div>
+            </div>
+                    </div>
+        </section>
+
+        <!-- 05 DECISIONS -->
+        <section class="archive-section">
+          <p class="archive-section-label">05 — Spotify limits</p>
+          <div class="mz-decisions-row">
+          <div class="mz-decision-list">
+            <div class="mz-decision"><span class="mz-decision-tag">01</span><p><strong>Its own identity, not Spotify green</strong>: a workout tool that plays your music, not a Spotify skin.</p></div>
+            <div class="mz-decision"><span class="mz-decision-tag">02</span><p><strong>Rest has to sound different</strong>: ears track the interval, not eyes.</p></div>
+            <div class="mz-decision"><span class="mz-decision-tag">03</span><p><strong>Browser first</strong>: Spotify supports in-app playback on the web, and it's the fastest place to test the loop. The mobile design came after.</p></div>
+            <div class="mz-decision"><span class="mz-decision-tag">04</span><p><strong>A platform that changed</strong>: Spotify closed two data endpoints to new apps in November 2024, which killed <strong>Intro Skip</strong> (Audio Analysis) and <strong>the energy-sorted queue</strong> (Audio Features).</p>
+              <!-- TODO (Bee): add what you decided about the blocked features. --></div>
+          </div>
+          <div class="mz-mood-carousel">
+            <button class="mz-mood-frame" type="button" id="mz-mood-frame-btn" aria-label="Open full-size mood board sketch">
+              <img src="IMG_/muztime/mood-idea-1.png" alt="MuzTime mood board sketch, page 1" id="mz-mood-img" loading="lazy">
+            </button>
+            <div class="mz-mood-dots" role="tablist" aria-label="Mood sketch page">
+              <button class="mz-mood-dot is-active" type="button" data-mz-mood="0" aria-label="Sketch page 1"></button>
+              <button class="mz-mood-dot" type="button" data-mz-mood="1" aria-label="Sketch page 2"></button>
+            </div>
+          </div>
+          </div>
+        </section>
+
+        <!-- 06 NEXT -->
+        <section class="archive-section">
+          <p class="archive-section-label">06 — Next build</p>
+          <p>Turning the simulation real, in this order:</p>
+          <ol class="archive-bullets">
+            <li>Connect Spotify (Python backend) and make linked pause real.</li>
+            <li>Test the rest volume drop in a real workout.</li>
+            <li>Build muted mode's screen cues, then turn the mobile design into an installable app.</li>
+          </ol>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="site-footer-flat">
+    <p>&copy; 2026 Solbee Lee. All rights reserved.</p>
+  </footer>
+
+  <!-- ── LIGHTBOX MODAL ── -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close image viewer">&#x2715;</button>
+    <button class="lightbox-prev" id="lightbox-prev" aria-label="Previous image">←</button>
+    <button class="lightbox-next" id="lightbox-next" aria-label="Next image">→</button>
+    <div class="lightbox-content">
+      <img src="" alt="" id="lightbox-img">
+      <p class="lightbox-title" id="lightbox-title"></p>
+    </div>
+  </div>
+
+  <script>
+    // MuzTime demo: a simulated session (8 s work, 4 s rest, 3 rounds, then
+    // it loops). Pausing the "song" pauses the timer; rest drops the volume
+    // to 35%; muted mode hides the song and lets the screen tint instead.
+    (function () {
+      var box = document.getElementById('mzd');
+      if (!box) return;
+      var el = function (id) { return document.getElementById(id); };
+      var WORK = 8, REST = 4, ROUNDS = 3;
+      var phase = 'work', left = WORK, round = 1, playing = true, vol = 80;
+      var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function render() {
+        box.dataset.phase = phase;
+        box.classList.toggle('is-paused', !playing);
+        el('mzd-phase').textContent = phase === 'work' ? 'Work' : 'Rest';
+        el('mzd-time').textContent = '00:' + String(left).padStart(2, '0');
+        el('mzd-round').textContent = 'Round ' + round + ' of ' + ROUNDS + (playing ? '' : ' · paused');
+        el('mzd-state').textContent = playing ? 'Playing' : 'Paused';
+        el('mzd-play').setAttribute('aria-label', playing ? 'Pause the music' : 'Play the music');
+        box.classList.toggle('is-last', left <= 3 && playing);
+      }
+      function setVol(target) {
+        vol = target;
+        el('mzd-vol').style.width = vol + '%';
+        el('mzd-volnum').textContent = vol + '%';
+      }
+      el('mzd-play').addEventListener('click', function () { playing = !playing; render(); });
+      el('mzd-mute').addEventListener('change', function () { box.classList.toggle('is-muted', this.checked); });
+      setInterval(function () {
+        if (!playing) return;
+        left -= 1;
+        if (left < 0) {
+          if (phase === 'work') { phase = 'rest'; left = REST; setVol(35); }
+          else { phase = 'work'; left = WORK; round = round % ROUNDS + 1; setVol(80); }
+        }
+        render();
+      }, calm ? 1500 : 1000);
+      setVol(80); render();
+    })();
+  </script>
+
+  <script>
+    // ── Lightbox state (shared modal, same pattern as case_nd.html) ──
+    (function () {
+      var lightbox      = document.getElementById('lightbox');
+      var lightboxImg   = document.getElementById('lightbox-img');
+      var lightboxTitle = document.getElementById('lightbox-title');
+      var lightboxClose = document.getElementById('lightbox-close');
+      var lightboxPrev  = document.getElementById('lightbox-prev');
+      var lightboxNext  = document.getElementById('lightbox-next');
+      if (!lightbox) return;
+
+      var currentImages = [];
+      var currentIndex  = 0;
+
+      function openLightbox(images, index) {
+        currentImages = images;
+        currentIndex  = index;
+        updateLightbox();
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        lightboxClose.focus();
+        var multi = images.length > 1;
+        lightboxPrev.style.display = multi ? 'flex' : 'none';
+        lightboxNext.style.display = multi ? 'flex' : 'none';
+      }
+
+      function updateLightbox() {
+        var current = currentImages[currentIndex];
+        lightboxImg.src = current.src;
+        lightboxImg.alt = current.title;
+        lightboxTitle.textContent = currentImages.length > 1
+          ? current.title + ' (' + (currentIndex + 1) + ' / ' + currentImages.length + ')'
+          : current.title;
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+        lightboxImg.src = '';
+        currentImages = [];
+      }
+
+      lightboxPrev.addEventListener('click', function (e) {
+        e.stopPropagation();
+        currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+        updateLightbox();
+      });
+      lightboxNext.addEventListener('click', function (e) {
+        e.stopPropagation();
+        currentIndex = (currentIndex + 1) % currentImages.length;
+        updateLightbox();
+      });
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+      document.addEventListener('keydown', function (e) {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft' && currentImages.length > 1) { currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length; updateLightbox(); }
+        if (e.key === 'ArrowRight' && currentImages.length > 1) { currentIndex = (currentIndex + 1) % currentImages.length; updateLightbox(); }
+      });
+
+      window.mzOpenLightbox = openLightbox;
+    })();
+  </script>
+
+  <script>
+    // Hero countdown dial — loops a 45s "Work Interval" so the ring/number
+    // actually move instead of sitting frozen on a static mockup value.
+    (function () {
+      var dial = document.querySelector('.mz-dial');
+      var numEl = document.querySelector('.mz-dial-num');
+      if (!dial || !numEl) return;
+      var TOTAL = 45;
+      var remaining = TOTAL;
+      function tick() {
+        var deg = (remaining / TOTAL) * 300;
+        dial.style.setProperty('--mz-fill', deg + 'deg');
+        numEl.textContent = '00:' + String(remaining).padStart(2, '0');
+        remaining -= 1;
+        if (remaining < 0) remaining = TOTAL;
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+
+  <script>
+    // Mood-sketch carousel (04 — Design Decisions) — auto-rotates between the
+    // two mood-board sketch pages, fade transition + dots, same pattern as
+    // the "01 — Why" run-through carousel on case_nd.html.
+    (function () {
+      var moodImages = [
+        { src: 'IMG_/muztime/mood-idea-1.png', alt: 'MuzTime mood board sketch, page 1', title: 'MuzTime — Mood Board, Page 1' },
+        { src: 'IMG_/muztime/mood-idea-2.png', alt: 'MuzTime mood board sketch, page 2', title: 'MuzTime — Mood Board, Page 2' }
+      ];
+      var moodImg = document.getElementById('mz-mood-img');
+      var moodFrameBtn = document.getElementById('mz-mood-frame-btn');
+      var moodDots = document.querySelectorAll('.mz-mood-dot');
+      if (!moodImg || !moodDots.length) return;
+      var moodIndex = 0;
+      var moodTimer = null;
+
+      function showMood(index) {
+        moodIndex = index;
+        var page = moodImages[index];
+        moodImg.classList.add('is-fading');
+        window.setTimeout(function () {
+          moodImg.src = page.src;
+          moodImg.alt = page.alt;
+          moodDots.forEach(function (dot, i) { dot.classList.toggle('is-active', i === index); });
+          requestAnimationFrame(function () { moodImg.classList.remove('is-fading'); });
+        }, 220);
+      }
+
+      function startMoodCarousel() {
+        clearInterval(moodTimer);
+        moodTimer = window.setInterval(function () {
+          showMood((moodIndex + 1) % moodImages.length);
+        }, 4200);
+      }
+
+      moodDots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          showMood(parseInt(dot.dataset.mzMood, 10));
+          startMoodCarousel();
+        });
+      });
+
+      if (moodFrameBtn) {
+        moodFrameBtn.addEventListener('click', function () {
+          if (window.mzOpenLightbox) window.mzOpenLightbox(moodImages, moodIndex);
+        });
+      }
+
+      startMoodCarousel();
+    })();
+  </script>
+
+  <script>
+    // "Back" link reflects wherever the visitor actually came from — Projects
+    // (index.html) or Archive (archive.html) — rather than a single hardcoded
+    // page, since every case study is reachable from both.
+    (function () {
+      var back = document.getElementById('case-back-link');
+      if (!back) return;
+      try {
+        if (document.referrer) {
+          var ref = new URL(document.referrer);
+          if (ref.origin === window.location.origin) {
+            var refFile = ref.pathname.split('/').pop() || 'index.html';
+            if (refFile === 'archive.html') {
+              back.setAttribute('href', 'archive.html');
+              back.textContent = '← Back to Archive';
+            }
+          }
+        }
+      } catch (e) { /* leave the default Projects link in place */ }
+    })();
+  </script>
+
+  <script>
+    // Opening a case study from a link (Projects, Archive) always starts at
+    // the top. Coming back with Back/Forward or a reload keeps the browser's
+    // remembered position, so a reader returns to where they left off.
+    (function () {
+      var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || null;
+      var type = nav ? nav.type : (performance.navigation && performance.navigation.type === 2 ? 'back_forward' : 'navigate');
+      if (type === 'navigate' && !location.hash) window.scrollTo(0, 0);
+    })();
+  </script>
+
+  <script src="case-toc.js"></script>
+
+</body>
+</html>

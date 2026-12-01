@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Solbee Lee — Vinted Redesign Case Study</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="main.css">
+</head>
+
+<body class="page-case page-vinted">
+
+  <!-- NAV -->
+  <nav class="nav-topleft" aria-label="Primary">
+    <a href="index.html">Projects</a>
+    <a href="study.html">Study with Me</a>
+    <a href="about.html">About me</a>
+    <a href="archive.html">Archive</a>
+    <a href="IMG_/Solbee-Lee-Resume.pdf" class="nav-resume" target="_blank" rel="noopener">Resume</a>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <header class="archive-hero">
+    <div class="archive-hero-text">
+      <a href="index.html" class="archive-hero-back" id="case-back-link">← Back to Projects</a>
+      <p class="archive-hero-eyebrow">Course Project · Heuristic Evaluation · UI/UX Redesign</p>
+      <h1>Vinted Redesign</h1>
+      <p class="archive-hero-desc">One buyer task, 23 issues, three redesigns: finding, comparing and trusting, all for one black hoodie under $20.</p>
+      <div class="archive-meta">
+        <span class="archive-pill"><strong>Role</strong> UX Researcher · Designer</span>
+        <span class="archive-pill"><strong>Timeline</strong> October, 2026</span>
+        <span class="archive-pill"><strong>Skills</strong> Heuristic Evaluation, Interaction Design, Wireframing</span>
+        <span class="archive-pill"><strong>Tools</strong> Figma, Claude Design, Pen &amp; Paper</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── MAIN CONTAINER ── -->
+  <main class="archive-main">
+    <div class="archive-container">
+      <div class="archive-body">
+
+        <!-- 01 THE TASK — the through-line for the whole study -->
+        <section class="archive-section">
+          <p class="archive-section-label">01 — One hoodie</p>
+          <p class="cs-lead">Task: find a black zip-up hoodie under $20, once by search and once by browsing categories.</p>
+          <div class="cs-stats">
+            <div><b>1</b><span>buyer task</span></div>
+            <div><b>23</b><span>issues, across all ten heuristics</span></div>
+            <div><b>3</b><span>redesign proposals</span></div>
+          </div>
+          <p>I walked the task screen by screen against Nielsen's ten heuristics and logged every issue with a screenshot and a fix. Three issues sat directly in the hoodie's path, so those became the proposals.</p>
+        </section>
+
+        <!-- 02 PRIORITY — task impact first, heuristics as evidence -->
+        <section class="archive-section">
+          <p class="archive-section-label">02 — Why these three</p>
+          <p>I ranked by what each issue did to the hoodie task, then used repeated heuristic tags as evidence.</p>
+          <div class="cs-priority">
+            <div class="cs-prow cs-prow--head" aria-hidden="true"><span>Step</span><span>What it did to the task</span><span>Heuristics</span></div>
+            <div class="cs-prow"><span><b>Find</b></span><span><em class="cs-impact cs-impact--block">Blocks</em> Search and categories disagree, so the hoodie may never show up.</span><span><i class="cs-tag">H2</i><i class="cs-tag">H9</i></span></div>
+            <div class="cs-prow"><span><b>Compare</b></span><span><em class="cs-impact cs-impact--slow">Slows</em> Choosing between two hoodies means memory or screenshots.</span><span><i class="cs-tag">H6</i></span></div>
+            <div class="cs-prow"><span><b>Trust</b></span><span><em class="cs-impact cs-impact--risk">Risks money</em> The seller's record sits on other screens, so you pay before you can judge.</span><span><i class="cs-tag">H1</i><i class="cs-tag">H5</i><i class="cs-tag">H6</i></span></div>
+          </div>
+          <p class="cs-note">H1 visibility of status · H2 match with the real world · H5 error prevention · H6 recognition over recall · H9 recovering from errors</p>
+        </section>
+
+        <!-- 03–05 THE PROPOSALS — original, issue, redesign side by side.
+             Empty frames load your image automatically once a file with the
+             name shown in the frame exists in IMG_/UIUX/. -->
+        <section class="archive-section">
+          <p class="archive-section-label">03 — Find</p>
+          <div class="cs-tri">
+            <figure class="cs-slot" data-src="IMG_/UIUX/vinted-orig-find.png"><span>Original screen<br><code>vinted-orig-find.png</code><br>search results for "black zip up hoodie"</span><figcaption>Original</figcaption></figure>
+            <div class="cs-issue">
+              <p class="cs-issue-label">Observed in the task</p>
+              <p>Searching "black zip up hoodie" and browsing Clothing → Jumpers &amp; Sweaters → Hoodies gave different results. To browse at all, I had to know where Vinted files a hoodie.</p>
+              <p class="cs-issue-tags"><em class="cs-impact cs-impact--block">Blocks</em><i class="cs-tag">H2</i><i class="cs-tag">H9</i></p>
+            </div>
+            <figure class="cs-slot cs-slot--wide" data-src="IMG_/UIUX/vinted-wf-find.png"><span>My redesign<br><code>vinted-wf-find.png</code><br>your Find wireframe</span><figcaption>Redesign</figcaption></figure>
+          </div>
+          <!-- TODO (Bee): check this line matches your Find wireframe -->
+          <p><strong>Change:</strong> search shows the category path it matched, and filters follow how people describe clothes, so search and browsing lead to the same hoodie.</p>
+        </section>
+
+        <section class="archive-section">
+          <p class="archive-section-label">04 — Compare</p>
+          <div class="cs-tri">
+            <figure class="cs-slot" data-src="IMG_/UIUX/vinted-orig-compare.png"><span>Original screen<br><code>vinted-orig-compare.png</code><br>two hoodie listings, one at a time</span><figcaption>Original</figcaption></figure>
+            <div class="cs-issue">
+              <p class="cs-issue-label">Observed in the task</p>
+              <p>Two similar hoodies, one at a time. To compare price, condition and seller, I had to remember them or take screenshots.</p>
+              <p class="cs-issue-tags"><em class="cs-impact cs-impact--slow">Slows</em><i class="cs-tag">H6</i></p>
+            </div>
+            <figure class="vt-figure"><button type="button" class="vt-figure-btn"><img src="IMG_/UIUX/vinted-wf-compare.png" alt="Compare wireframes: select two listings, compare them side by side, keep the comparison reminder on the listing" loading="lazy"></button><figcaption>Redesign · drafted in Claude Design</figcaption></figure>
+          </div>
+          <p><strong>Change:</strong> tick two listings and see them side by side. Back on a listing, a small reminder keeps what you compared it with.</p>
+        </section>
+
+        <section class="archive-section">
+          <p class="archive-section-label">05 — Trust</p>
+          <div class="cs-tri">
+            <figure class="cs-slot" data-src="IMG_/UIUX/vinted-orig-trust.png"><span>Original screen<br><code>vinted-orig-trust.png</code><br>checkout, seller details elsewhere</span><figcaption>Original</figcaption></figure>
+            <div class="cs-issue">
+              <p class="cs-issue-label">Observed in the task</p>
+              <p>Rating, review count and shipping history lived on the seller's profile, away from the hoodie. Checkout asked me to pay before I'd seen any of it.</p>
+              <p class="cs-issue-tags"><em class="cs-impact cs-impact--risk">Risks money</em><i class="cs-tag">H1</i><i class="cs-tag">H5</i><i class="cs-tag">H6</i></p>
+            </div>
+            <figure class="vt-figure"><button type="button" class="vt-figure-btn"><img src="IMG_/UIUX/vinted-wf-trust.png" alt="Trust wireframes: seller reliability card for an established seller, the same card for a new seller, and a Before you pay note at checkout" loading="lazy"></button><figcaption>Redesign · drafted in Claude Design</figcaption></figure>
+          </div>
+          <p><strong>Change:</strong> a seller card on the listing, and a short "before you pay" note at checkout. It informs; it never blocks the purchase.</p>
+          <div class="archive-card cs-tradeoff">
+            <h3>Trade-off: new sellers</h3>
+            <p>A trust card can punish sellers with no history yet. So a new seller is described neutrally ("new to Vinted, 0 reviews"), never with a warning. The buyer still gets the facts; the seller isn't treated as a risk for being new.</p>
+          </div>
+        </section>
+
+        <!-- 06 THE WHOLE FLOW -->
+        <section class="archive-section">
+          <p class="archive-section-label">06 — One purchase</p>
+          <p>The three proposals in order, as one purchase of the same hoodie.</p>
+          <div class="cs-flow">
+            <figure class="cs-slot cs-slot--wide" data-src="IMG_/UIUX/vinted-wf-find.png"><span>Find flow<br><code>vinted-wf-find.png</code></span><figcaption>1 · Find</figcaption></figure>
+            <figure class="vt-figure"><button type="button" class="vt-figure-btn"><img src="IMG_/UIUX/vinted-wf-compare.png" alt="Compare flow" loading="lazy"></button><figcaption>2 · Compare</figcaption></figure>
+            <figure class="vt-figure"><button type="button" class="vt-figure-btn"><img src="IMG_/UIUX/vinted-wf-trust.png" alt="Trust flow" loading="lazy"></button><figcaption>3 · Trust</figcaption></figure>
+          </div>
+          <p class="cs-note">I drew Find. Compare and Trust were drafted in Claude Design to match it; I'm redrawing both in Figma so every screen is my own decision.</p>
+        </section>
+
+        <!-- 07 WHERE IT STARTED -->
+        <section class="archive-section">
+          <p class="archive-section-label">07 — Where it started</p>
+          <p>Before the evaluation, I sketched my seller frustrations: hard-to-find listings, two blurry "orders" menus, alerts hidden in the inbox. The buyer side turned out to have the deeper problems.</p>
+          <div class="vt-figures vt-figures--pair">
+            <figure class="vt-figure"><button type="button" class="vt-figure-btn"><img src="IMG_/UIUX/vinted-original-app.png" alt="The current Vinted app: home, inbox notifications, order chat, wallet, profile and profile menu" loading="lazy"></button><figcaption>Original · current app</figcaption></figure>
+            <figure class="vt-figure"><button type="button" class="vt-figure-btn"><img src="IMG_/UIUX/vinted-wf-seller.png" alt="My wireframes: search home, inbox, chat, profile, orders, wallet, pending balance, and full profile menu" loading="lazy"></button><figcaption>Mine · seller-side wireframes</figcaption></figure>
+          </div>
+        </section>
+
+        <!-- 08 LIMITS -->
+        <section class="archive-section">
+          <p class="archive-section-label">08 — Method limits</p>
+          <p>Heuristics turned my complaints into documented issues, and the strongest findings were the ones that repeated.</p>
+          <p>But they only flag likely problems. Next: give real buyers the same hoodie task, and finish the Figma redraws of Compare and Trust.</p>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="site-footer-flat">
+    <p>&copy; 2026 Solbee Lee. All rights reserved.</p>
+  </footer>
+
+  <!-- ── LIGHTBOX ── -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close image viewer">&#x2715;</button>
+    <button class="lightbox-prev" id="lightbox-prev" aria-label="Previous image">←</button>
+    <button class="lightbox-next" id="lightbox-next" aria-label="Next image">→</button>
+    <div class="lightbox-content">
+      <img src="" alt="" id="lightbox-img">
+      <p class="lightbox-title" id="lightbox-title"></p>
+    </div>
+  </div>
+
+  <script>
+    // Sketches are detailed, so each figure opens full-size in the lightbox
+    (function () {
+      var lb = document.getElementById('lightbox');
+      var img = document.getElementById('lightbox-img');
+      var title = document.getElementById('lightbox-title');
+      var closeBtn = document.getElementById('lightbox-close');
+      var prev = document.getElementById('lightbox-prev');
+      var next = document.getElementById('lightbox-next');
+      // every figure on the page, in order (built from the page itself)
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('.vt-figure-btn'));
+      var images = buttons.map(function (b) {
+        var im = b.querySelector('img'), cap = b.parentNode.querySelector('figcaption');
+        return { src: im.getAttribute('src'), title: cap ? cap.textContent : im.alt };
+      });
+      buttons.forEach(function (b, n) { b.dataset.vtIndex = n; });
+      var i = 0;
+      function show() {
+        img.src = images[i].src; img.alt = images[i].title;
+        title.textContent = images[i].title + ' (' + (i + 1) + ' / ' + images.length + ')';
+      }
+      function open(n) { i = n; show(); lb.classList.add('open'); document.body.style.overflow = 'hidden'; closeBtn.focus(); }
+      function close() { lb.classList.remove('open'); document.body.style.overflow = ''; img.src = ''; }
+      function step(d) { i = (i + d + images.length) % images.length; show(); }
+      document.querySelectorAll('.vt-figure-btn').forEach(function (b) {
+        b.addEventListener('click', function () { open(Number(b.dataset.vtIndex)); });
+      });
+      prev.addEventListener('click', function (e) { e.stopPropagation(); step(-1); });
+      next.addEventListener('click', function (e) { e.stopPropagation(); step(1); });
+      closeBtn.addEventListener('click', close);
+      lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+      document.addEventListener('keydown', function (e) {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') step(-1);
+        if (e.key === 'ArrowRight') step(1);
+      });
+    })();
+  </script>
+
+  <script>
+    // Empty frames (.cs-slot) show your image as soon as the file named in
+    // data-src exists; until then they show what belongs there.
+    document.querySelectorAll('.cs-slot[data-src]').forEach(function (slot) {
+      var im = new Image();
+      im.onload = function () { slot.classList.add('is-filled'); slot.insertBefore(im, slot.firstChild); };
+      im.alt = slot.querySelector('figcaption') ? slot.querySelector('figcaption').textContent : '';
+      im.src = slot.dataset.src;
+    });
+  </script>
+
+  <script>
+    // "Back" link reflects wherever the visitor actually came from: Projects
+    // (index.html) by default, or Archive when they arrived from there.
+    (function () {
+      var back = document.getElementById('case-back-link');
+      if (!back) return;
+      try {
+        if (document.referrer) {
+          var ref = new URL(document.referrer);
+          if (ref.origin === window.location.origin) {
+            var refFile = ref.pathname.split('/').pop() || 'index.html';
+            if (refFile === 'archive.html') { back.setAttribute('href', 'archive.html'); back.textContent = '← Back to Archive'; }
+          }
+        }
+      } catch (e) { /* leave the default Projects link in place */ }
+    })();
+  </script>
+
+  <script>
+    // Opening a case study from a link (Projects, Archive) always starts at
+    // the top. Coming back with Back/Forward or a reload keeps the browser's
+    // remembered position, so a reader returns to where they left off.
+    (function () {
+      var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || null;
+      var type = nav ? nav.type : (performance.navigation && performance.navigation.type === 2 ? 'back_forward' : 'navigate');
+      if (type === 'navigate' && !location.hash) window.scrollTo(0, 0);
+    })();
+  </script>
+
+  <script src="case-toc.js"></script>
+
+</body>
+</html>

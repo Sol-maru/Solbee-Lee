@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Solbee Lee — About</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="main.css?v=20261127a">
+</head>
+
+<body class="page-about">
+
+  <!-- NAVIGATION -->
+  <nav class="nav-topleft" aria-label="Primary">
+    <a href="index.html">Projects</a>
+    <a href="atlas.html">Atlas</a>
+    <a href="about.html" aria-current="page">About me</a>
+    <a href="IMG_/Solbee-Lee-Resume.pdf" class="nav-resume" target="_blank" rel="noopener">Resume</a>
+  </nav>
+
+  <!-- COMPACT PAGE HEADER — replaces the old photo-banner hero -->
+  <header class="page-intro">
+    <p class="page-intro-eyebrow">About</p>
+    <h1>About Me</h1>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="about-main">
+    <section class="about-grid">
+      <div class="about-left">
+        <!-- PHOTO STRIP. To add a photo: copy one <button class="photo-strip-frame">
+             block, point src at the cropped image and data-full at the full-size
+             one. The lightbox picks it up automatically. -->
+        <figure class="photo-strip" id="photo-strip">
+          <button class="photo-strip-frame" type="button" data-full="PHOTOS/profile.png" data-title="Solbee Lee — Photo 1" aria-label="Open photo 1 full size">
+            <img src="PHOTOS/strip/strip-1.jpg" alt="Solbee Lee, studio portrait" loading="lazy">
+          </button>
+          <button class="photo-strip-frame" type="button" data-full="PHOTOS/IMG_4784.jpg" data-title="Solbee Lee — Photo 2" aria-label="Open photo 2 full size">
+            <img src="PHOTOS/strip/strip-2.jpg" alt="Solbee Lee in a green cap, concentrating" loading="lazy">
+          </button>
+          <button class="photo-strip-frame" type="button" data-full="PHOTOS/profile2.jpeg" data-title="Solbee Lee — Photo 3" aria-label="Open photo 3 full size">
+            <img src="PHOTOS/strip/strip-3.jpg" alt="Solbee Lee, mirror photo with a peace sign" loading="lazy">
+          </button>
+          <figcaption>Solbee Lee · 2026</figcaption>
+        </figure>
+      </div>
+
+      <div class="about-right">
+        <div class="about-card">
+          <p>Hello I'm Solbee!<br>I am an AI-driven digital product designer and builder intersecting visual art, neurodevelopmental conditions, and emerging technology. <br> Currently studying at the University of Michigan Ann Arbor as a sophomore in UX design BSI, Art&amp;Design BA, and an entrepreneurship minor, I design intuitive, user-centered platforms that translate complex data and generative AI into accessible realities. My focus is on engineering empathetic digital environments that meet users exactly where they are, blending rigorous system architecture with rich, expressive illustration.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCRAPBOOK — a six-ring binder of personal pages: passion, travel,
+         dreams. On wide screens the leaves flip about the rings; on phones
+         the pages stack. Structure: base-left page, leaves (front = right-hand
+         page, back = the next left-hand page), base-right page, then the
+         loose photos. THE TEXT ON THESE PAGES IS A FIRST DRAFT — rewrite it
+         in your own words. -->
+    <section class="binder-wrap" aria-label="Scrapbook">
+      <p class="binder-hint" id="binder-hint">Click a page to turn it · drag the photos anywhere</p>
+
+      <div class="binder" id="binder">
+        <div class="binder-rings" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+        <!-- PAGE 1 (left) — Passion -->
+        <section class="binder-page binder-base-left is-left" aria-label="Passion">
+          <p class="bp-label">No. 01 · Passion</p>
+          <h2 class="bp-title">What I can&rsquo;t stop doing</h2>
+          <p class="bp-body">I paint. Acrylic, watercolor and mixed media, mostly about what goes on inside a person: how a mind feels from the inside.</p>
+          <p class="bp-body">I draw small pixel characters and give them jobs.</p>
+          <p class="bp-body">I bake and cook Korean food for people, usually more than anyone asked for.</p>
+          <ul class="bp-tools">
+            <li>Acrylic</li><li>Watercolor</li><li>Mixed media</li><li>Pixel art</li><li>Baking</li>
+          </ul>
+        </section>
+
+        <!-- LEAF 1 — front: thinking on paper / back: travel -->
+        <div class="binder-leaf" data-leaf>
+          <section class="binder-face binder-front is-right" aria-label="Thinking on paper">
+            <p class="bp-label">Passion · on paper</p>
+            <h2 class="bp-title">I think by hand first</h2>
+            <p class="bp-body">I keep a binder like this one for learnings, project details and brainstorming. Most projects on this site started on one of these pages.</p>
+            <div class="bp-notes" id="about-notebook-pages">
+              <button class="note-page" type="button" data-note="0">
+                <span class="note-page-frame"><img src="IMG_/notes/muztime-decisions.jpg" alt="Handwritten binder page of MuzTime product decisions" loading="lazy"></span>
+                <span class="note-page-label"><b>MuzTime</b>Decision log</span>
+              </button>
+              <button class="note-page" type="button" data-note="1">
+                <span class="note-page-frame"><img src="IMG_/notes/muztime-todo.jpg" alt="Handwritten binder page with a MuzTime to-do list and screen list" loading="lazy"></span>
+                <span class="note-page-label"><b>MuzTime</b>To-do and screen list</span>
+              </button>
+              <button class="note-page" type="button" data-note="2">
+                <span class="note-page-frame"><img src="IMG_/notes/portfolio-about.jpg" alt="Pencil wireframe of a portfolio about page on grid paper" loading="lazy"></span>
+                <span class="note-page-label"><b>Portfolio</b>About wireframe</span>
+              </button>
+            </div>
+            <p class="bp-turn" aria-hidden="true">turn the page →</p>
+          </section>
+          <section class="binder-face binder-back is-left" aria-label="Travel">
+            <p class="bp-label">No. 02 · Travel</p>
+            <h2 class="bp-title">Slow mornings, long walks</h2>
+            <p class="bp-body">I travel late-start and unhurried, with a loose plan and no early alarms.</p>
+            <p class="bp-body">My favourite trip so far was solo, through Japan and Korea.</p>
+            <ul class="bp-list">
+              <li><strong>Osaka</strong> — Dotonbori at night, vintage shops in Amerikamura</li>
+              <li><strong>Kyoto</strong> — Kiyomizudera and Gion in one long day</li>
+              <li><strong>Busan</strong> — Haeundae, the sky capsule along the coast, 흰여울문화마을</li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- LEAF 2 — front: travel notes / back: dreams -->
+        <div class="binder-leaf" data-leaf>
+          <section class="binder-face binder-front is-right" aria-label="What travel gives me">
+            <p class="bp-label">Travel · what I bring back</p>
+            <h2 class="bp-title">Looking at how places are designed</h2>
+            <p class="bp-body">Train maps, shop signs, menus, museum labels. I come home with photos of wayfinding as often as photos of views.</p>
+            <p class="bp-body">Next on the list is still open. Drag a photo here when there is one.</p>
+          </section>
+          <section class="binder-face binder-back is-left" aria-label="Dreams">
+            <p class="bp-label">No. 03 · Dreams</p>
+            <h2 class="bp-title">Design that bends to different minds</h2>
+            <p class="bp-body">I want to design learning systems for neurodivergent students: tools that meet a learner where they are and help them build understanding, not only finish the worksheet.</p>
+            <p class="bp-body">It started at home, with my younger brother&rsquo;s homework.</p>
+          </section>
+        </div>
+
+        <!-- LAST PAGE (right) — dreams, continued -->
+        <section class="binder-page binder-base-right is-right" aria-label="Dreams, continued">
+          <p class="bp-label">Dreams · the long list</p>
+          <ul class="bp-list bp-list--open">
+            <li>Study how neurodivergent learners process information, then design from that</li>
+            <li>Ship one tool a family actually uses every week</li>
+            <li>Keep painting alongside the design work</li>
+            <li>Fill the rest of this binder</li>
+          </ul>
+          <p class="bp-body"><a class="bp-link" href="index.html">See the projects →</a></p>
+        </section>
+
+        <!-- LOOSE PHOTOS — prints lying on the binder. Drag them anywhere,
+             including off the notebook; click one to open it full size.
+             --x / --y place each print as a % of the binder. -->
+        <button class="bp-snap bp-loose" type="button" data-full="PHOTOS/profile3.jpeg" data-title="Inside the painting" style="--x:90;--y:-13;--tilt:5deg" aria-label="Photo: inside the painting. Drag to move, click to open">
+          <img src="PHOTOS/profile3.jpeg" alt="Solbee in silhouette inside a projected painting" draggable="false">
+          <span>inside the painting</span>
+        </button>
+        <button class="bp-snap bp-loose" type="button" data-full="PHOTOS/IMG_4784.jpg" data-title="Mid-thought" style="--x:-13;--y:64;--tilt:-6deg" aria-label="Photo: mid-thought. Drag to move, click to open">
+          <img src="PHOTOS/strip/strip-2.jpg" alt="Solbee in a green cap, concentrating" draggable="false">
+          <span>mid-thought</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- RESUME — experience, education and skills, as before -->
+  <section class="about-extra">
+    <div class="about-extra-head"><p class="about-extra-eyebrow">Resume</p><a class="bp-link" href="IMG_/Solbee-Lee-Resume.pdf" target="_blank" rel="noopener">Download the PDF ↗</a></div>
+    <div class="extra-grid">
+
+      <div class="experience">
+        <h3>Experience</h3>
+        <ul>
+          <li>
+            <span class="exp-role">Young Adults Leader — Social Media &amp; Broadcast</span>
+            <span class="exp-org">Young Adults Group, Korean Church of Ann Arbor</span>
+            <span class="exp-date">April 2026 – Present</span>
+            <p class="exp-desc">Lead social media strategy and content creation (Instagram, KakaoTalk) for weekly events, growing engagement through posters, reels, and event graphics designed in Illustrator and Canva. Prepare and operate worship slides for Friday service, ensuring smooth transitions during live worship.</p>
+          </li>
+          <li>
+            <span class="exp-role">Designer</span>
+            <span class="exp-org">MDesign, University of Michigan</span>
+            <span class="exp-date">August 2025 – Present</span>
+            <p class="exp-desc">Collaborate with a 5-person team to design UI/UX deliverables for clients from wireframes to final visual design using Figma and Adobe Illustrator.</p>
+          </li>
+          <li>
+            <span class="exp-role">Intern</span>
+            <span class="exp-org">Jain Industry Partnership Program, University of Michigan</span>
+            <span class="exp-date">January 2026 – April 2026</span>
+            <p class="exp-desc">Collaborated with industry partners to expand professional network and improved personal skills on UX research and design through mentorship.</p>
+          </li>
+          <li>
+            <span class="exp-role">Graphic Designer</span>
+            <span class="exp-org">MAP Student Leadership, Saratoga High School</span>
+            <span class="exp-date">August 2024 – May 2025</span>
+            <p class="exp-desc">Devised posters, animations, documentaries, and short films regarding American issues, world history, and literatures.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="education-skills">
+        <div>
+          <h3>Education</h3>
+          <p><strong>University of Michigan</strong> – UX Design BSI, Art &amp; Design BA, Entrepreneurship minor (Fall 2025)</p>
+          <p>Focus: User Experience, Interdisciplinary Design</p>
+          <p><strong>Saratoga High School</strong> – Media Arts Program (2021 - 2025)</p>
+          <p>Focus: Media Arts, Adobe Suites, Interdisciplinary Projects</p>
+        </div>
+
+        <div>
+          <h3>Skills</h3>
+          <ul class="skills-list">
+            <li>UX / UI Design (Figma, Adobe Suites)</li>
+            <li>Front-End (HTML)</li>
+            <li>Illustration &amp; Digital Painting</li>
+            <li>Animation &amp; Motion Graphics</li>
+            <li>Photography/Cinematography &amp; Editing</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <footer class="site-footer-flat site-foot" id="site-foot">
+    <!-- Contact on the left; on the right, room for a signature with a wax
+         seal pressed over its corner (site-footer.js presses the seal each
+         time the footer scrolls into view). To add the signature, put an
+         <img> inside .foot-sign. -->
+    <div class="foot-card" id="foot-stamp-pad">
+      <div class="foot-contact">
+        <p class="foot-eyebrow">Get in touch</p>
+        <ul class="foot-links">
+          <li><span>Email</span><a href="mailto:sol16.rena@gmail.com">sol16.rena@gmail.com</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/solbee-lee-053358386/" target="_blank" rel="noopener">/in/solbee-lee</a></li>
+          <li><span>Instagram</span><a href="https://www.instagram.com/bee._.nus/" target="_blank" rel="noopener">@bee._.nus</a></li>
+          <li><span>Resume</span><a href="IMG_/Solbee-Lee-Resume.pdf" target="_blank" rel="noopener">PDF</a></li>
+        </ul>
+      </div>
+      <div class="foot-signed">
+        <div class="foot-sign" id="foot-sign"><!-- signature image goes here --></div>
+        <div class="foot-stamp-slot" id="foot-stamp-slot" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="foot-copy">&copy; 2026 Solbee Lee. All rights reserved.</p>
+  </footer>
+
+  <!-- ── LIGHTBOX MODAL ── -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close image viewer">&#x2715;</button>
+    <button class="lightbox-prev" id="lightbox-prev" aria-label="Previous image">←</button>
+    <button class="lightbox-next" id="lightbox-next" aria-label="Next image">→</button>
+    <div class="lightbox-content">
+      <img src="" alt="" id="lightbox-img">
+      <p class="lightbox-title" id="lightbox-title"></p>
+    </div>
+  </div>
+
+  <script>
+    // ── Lightbox (same shared pattern used on the case studies) ──
+    (function () {
+      var lightbox      = document.getElementById('lightbox');
+      var lightboxImg   = document.getElementById('lightbox-img');
+      var lightboxTitle = document.getElementById('lightbox-title');
+      var lightboxClose = document.getElementById('lightbox-close');
+      var lightboxPrev  = document.getElementById('lightbox-prev');
+      var lightboxNext  = document.getElementById('lightbox-next');
+      if (!lightbox) return;
+
+      var currentImages = [];
+      var currentIndex  = 0;
+
+      function openLightbox(images, index) {
+        currentImages = images;
+        currentIndex  = index;
+        updateLightbox();
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        lightboxClose.focus();
+        var multi = images.length > 1;
+        lightboxPrev.style.display = multi ? 'flex' : 'none';
+        lightboxNext.style.display = multi ? 'flex' : 'none';
+      }
+
+      function updateLightbox() {
+        var current = currentImages[currentIndex];
+        lightboxImg.src = current.src;
+        lightboxImg.alt = current.title;
+        lightboxTitle.textContent = currentImages.length > 1
+          ? current.title + ' (' + (currentIndex + 1) + ' / ' + currentImages.length + ')'
+          : current.title;
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+        lightboxImg.src = '';
+        currentImages = [];
+      }
+
+      lightboxPrev.addEventListener('click', function (e) {
+        e.stopPropagation();
+        currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+        updateLightbox();
+      });
+      lightboxNext.addEventListener('click', function (e) {
+        e.stopPropagation();
+        currentIndex = (currentIndex + 1) % currentImages.length;
+        updateLightbox();
+      });
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+      document.addEventListener('keydown', function (e) {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft' && currentImages.length > 1) { currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length; updateLightbox(); }
+        if (e.key === 'ArrowRight' && currentImages.length > 1) { currentIndex = (currentIndex + 1) % currentImages.length; updateLightbox(); }
+      });
+
+      window.aboutOpenLightbox = openLightbox;
+    })();
+  </script>
+
+  <script>
+    // ── Photo strip, loose prints, notebook pages and page turning.
+    (function () {
+      // Photo strip: the lightbox list is read from the frames themselves,
+      // so adding a frame in the HTML is all it takes.
+      var frames = Array.prototype.slice.call(document.querySelectorAll('.photo-strip-frame'));
+      var stripPhotos = frames.map(function (f) { return { src: f.dataset.full, title: f.dataset.title || 'Solbee Lee' }; });
+      frames.forEach(function (f, i) {
+        f.addEventListener('click', function () { if (window.aboutOpenLightbox) window.aboutOpenLightbox(stripPhotos, i); });
+      });
+
+      // Loose prints: drag anywhere; a press without movement opens the photo.
+      var freeDrag = window.matchMedia('(min-width: 901px)');
+      var zTop = 210;
+      var loose = Array.prototype.slice.call(document.querySelectorAll('.bp-loose'));
+      var loosePhotos = loose.map(function (b) { return { src: b.dataset.full, title: b.dataset.title || '' }; });
+      loose.forEach(function (btn, i) {
+        var sx, sy, bx, by, moved = false, down = false;
+        btn.addEventListener('pointerdown', function (e) {
+          if (e.button !== 0 || !freeDrag.matches) return;
+          down = true; moved = false; sx = e.clientX; sy = e.clientY;
+          bx = parseFloat(btn.style.getPropertyValue('--dx')) || 0;
+          by = parseFloat(btn.style.getPropertyValue('--dy')) || 0;
+          btn.setPointerCapture(e.pointerId); btn.style.zIndex = ++zTop;
+        });
+        btn.addEventListener('pointermove', function (e) {
+          if (!down) return;
+          var dx = e.clientX - sx, dy = e.clientY - sy;
+          if (!moved && Math.abs(dx) + Math.abs(dy) < 5) return;
+          moved = true; btn.classList.add('is-dragging');
+          btn.style.setProperty('--dx', (bx + dx) + 'px');
+          btn.style.setProperty('--dy', (by + dy) + 'px');
+        });
+        var end = function () { down = false; btn.classList.remove('is-dragging'); };
+        btn.addEventListener('pointerup', end);
+        btn.addEventListener('pointercancel', end);
+        btn.addEventListener('click', function (e) {
+          if (moved) { moved = false; e.preventDefault(); e.stopPropagation(); return; }   // that was a drag
+          if (window.aboutOpenLightbox) window.aboutOpenLightbox(loosePhotos, i);
+        });
+      });
+
+      // To add a binder page: save the scan in IMG_/notes/ and copy one
+      // .note-page button in the HTML above. This list builds itself.
+      var noteButtons = document.querySelectorAll('.note-page');
+      var notes = Array.prototype.map.call(noteButtons, function (btn) {
+        var label = btn.querySelector('.note-page-label');
+        var b = label.querySelector('b');
+        var rest = label.textContent.replace(b.textContent, '').trim();
+        return { src: btn.querySelector('img').getAttribute('src'), title: b.textContent + ' — ' + rest };
+      });
+      noteButtons.forEach(function (btn, i) {
+        btn.addEventListener('click', function () {
+          if (window.aboutOpenLightbox) window.aboutOpenLightbox(notes, i);
+        });
+      });
+
+      // Page turning. `turned` = how many leaves lie on the left.
+      var binder = document.getElementById('binder');
+      if (!binder) return;
+      var leaves = Array.prototype.slice.call(binder.querySelectorAll('[data-leaf]'));
+      var count = document.getElementById('binder-count');
+      var prev = document.getElementById('binder-prev'), next = document.getElementById('binder-next');
+      var hint = document.getElementById('binder-hint');
+      var turned = 0, N = leaves.length;
+      var wide = window.matchMedia('(min-width: 901px)');
+
+      function layout(moving) {
+        leaves.forEach(function (leaf, i) {
+          var flipped = i < turned;
+          leaf.classList.toggle('is-flipped', flipped);
+          // right-hand stack: first leaf on top; left-hand stack: last turned on top
+          leaf.style.zIndex = leaf === moving ? N + 5 : (flipped ? i + 1 : N - i);
+        });
+        if (count) count.textContent = (turned + 1) + ' / ' + (N + 1);
+        if (prev) prev.disabled = turned === 0;
+        if (next) next.disabled = turned === N;
+      }
+      function turn(dir) {
+        var target = turned + dir;
+        if (target < 0 || target > N) return;
+        var moving = leaves[dir > 0 ? turned : turned - 1];
+        turned = target;
+        layout(moving);
+        if (hint) hint.classList.add('is-used');
+        window.setTimeout(function () { layout(null); }, 520);
+      }
+      if (next) next.addEventListener('click', function () { turn(1); });
+      if (prev) prev.addEventListener('click', function () { turn(-1); });
+      // Clicking bare paper turns the page: right side forward, left side back.
+      binder.addEventListener('click', function (e) {
+        if (!wide.matches || e.target.closest('a, button')) return;
+        var r = binder.getBoundingClientRect();
+        turn(e.clientX > r.left + r.width / 2 ? 1 : -1);
+      });
+      document.addEventListener('keydown', function (e) {
+        var lb = document.getElementById('lightbox');
+        if (!wide.matches || (lb && lb.classList.contains('open'))) return;
+        if (e.key === 'ArrowRight') turn(1);
+        if (e.key === 'ArrowLeft') turn(-1);
+      });
+      layout(null);
+    })();
+  </script>
+
+  <script src="site-footer.js?v=20261127a"></script>
+
+</body>
+</html>

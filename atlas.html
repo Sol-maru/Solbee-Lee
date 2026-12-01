@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Solbee Lee — Atlas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Cormorant+Garamond:wght@500&display=swap">
+  <link rel="stylesheet" href="main.css?v=20261129a">
+  <style>
+    /* ══ ATLAS v2 (Nov 29, 2026) ════════════════════════════════
+       Monochrome digital chart after the INTERZONE reference.
+       Archive + Study with Me in one page. Stars → windows; the
+       intro is a window too (atlas.js). Right: 3D painting canvases.
+       ══════════════════════════════════════════════════════════ */
+    html, body.page-atlas { height: 100%; }
+    body.page-atlas { margin: 0; overflow: hidden; background: #081723; display: flex; flex-direction: column; }
+    .page-atlas .nav-topleft { position: relative; flex: none; display: flex; justify-content: flex-end; gap: clamp(1.2rem, 3vw, 3rem); margin: 0; padding: 1.1rem clamp(1rem, 3.6vw, 4.5rem); background: #081723; border-bottom: 1px solid rgba(216,233,241,.2); }
+    .page-atlas .nav-topleft a { font: 400 .875rem/1 ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: .11em; text-transform: uppercase; color: #f7f8f4; text-decoration: none; padding: 0; background: none; border: 0; }
+    .page-atlas .nav-topleft a:hover, .page-atlas .nav-topleft a[aria-current="page"] { color: #f7f8f4; background: none; text-decoration: underline; text-underline-offset: .35em; }
+    .at { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(200px, 17vw, 260px); }
+    .at-scroll { position: relative; min-width: 0; min-height: 0; display: flex; }
+    .at-map { flex: 1; position: relative; overflow: hidden; background: #081723; color: #e6e6e6; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+    .at-canvas { position: absolute; inset: 0; display: block; }
+    .at-stars, .at-windows { position: absolute; inset: 0; }
+    .at-stars { z-index: 2; pointer-events: none; }
+    .at-windows { z-index: 3; pointer-events: none; }
+    .at-windows.is-off { display: none; }
+
+    .at-tools { position: absolute; z-index: 4; right: 1rem; bottom: 1rem; }
+    .at-tools button { font: 400 .68rem/1 ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: #ddd; background: rgba(8,23,35,.8); border: 1px solid rgba(232,238,242,.45); border-radius: 0; padding: .6rem .85rem; min-height: 34px; cursor: pointer; }
+    .at-tools button b { font-weight: 500; color: #fff; }
+    .at-tools button:hover, .at-tools button:focus-visible { background: #fff; color: #081723; outline: none; }
+    .at-tools button:hover b, .at-tools button:focus-visible b { color: #081723; }
+    .at-readout { position: absolute; z-index: 4; left: 1.1rem; bottom: 1rem; margin: 0; font: 300 clamp(.9rem, 1.3vw, 1.15rem)/1 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: .02em; color: rgba(232,238,242,.85); pointer-events: none; white-space: pre; }
+
+    .at-centre { position: absolute; z-index: 2; transform: translate(-50%, -50%); width: clamp(150px, 13vw, 190px); height: clamp(150px, 13vw, 190px); overflow: visible; color: rgba(232,238,242,.88); pointer-events: none; }
+    .at-centre line, .at-centre path, .at-centre circle { fill: none; stroke: currentColor; stroke-width: .8; }
+    .at-centre .ac-back { fill: rgba(8,23,35,.72); stroke: none; }
+    .at-centre .ac-fill { fill: currentColor; stroke: none; }
+    .at-centre .ac-hatch { fill: url(#at-hatch); stroke-width: .6; }
+    .at-centre .ac-star path { fill: rgba(8,23,35,.6); stroke-width: .9; }
+    .at-centre .ac-star .ac-hatch { fill: url(#at-hatch); }
+    .at-centre .ac-star .ac-white path { fill: currentColor; }
+    .at-centre .ac-letters text { font: 500 13px/1 "Cormorant Garamond", Georgia, serif; fill: currentColor; stroke: none; text-anchor: middle; }
+    .at-isle { position: absolute; margin: 0; white-space: nowrap; pointer-events: none; }
+    .at-isle i { position: absolute; left: -2.1rem; top: .5em; width: 1.7rem; height: 1px; background: #fff; }
+    .at-isle i::before { content: ""; position: absolute; left: -3px; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+    .at-isle b { display: block; font: 600 clamp(.9rem, 1.15vw, 1.1rem)/1 "Outfit", "Helvetica Neue", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+    .at-isle span { display: block; margin-top: .3rem; font: 400 .6rem/1 ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; color: rgba(232,238,242,.6); }
+    .at-star { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; width: 36px; height: 36px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; display: grid; place-items: center; }
+    .at-star::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(232,238,242,0); transition: border-color .2s, inset .2s; }
+    .at-star svg { width: 18px; height: 18px; fill: currentColor; transition: transform .25s ease; }
+    .at-star span { position: absolute; left: 30px; top: 50%; transform: translateY(-50%); white-space: nowrap; font: 400 .7rem/1 ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: .04em; color: #081723; background: #fff; padding: .32rem .45rem; opacity: 0; transition: opacity .15s; pointer-events: none; }
+    .at-star:hover span, .at-star:focus-visible span { opacity: 1; }
+    .at-star:hover::before, .at-star:focus-visible::before, .at-star.is-open::before { border-color: #fff; inset: 4px; }
+    .at-star:hover svg { transform: rotate(45deg); }
+    .at-star.is-open svg { transform: scale(.8); }
+    .at-star:focus-visible { outline: none; }
+
+    .at-win { position: absolute; pointer-events: auto; width: clamp(215px, 16.5vw, 245px); background: rgba(8,23,35,.9); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); border: 1px solid rgba(232,238,242,.55); border-radius: 0; color: #e6e6e6; overflow: hidden; }
+    .at-win.is-drag { border-color: #fff; }
+    .at-bar { display: flex; align-items: center; gap: .6rem; padding: .4rem .45rem .4rem .65rem; border-bottom: 1px solid rgba(232,238,242,.3); cursor: grab; user-select: none; touch-action: none; }
+    .at-win.is-drag .at-bar { cursor: grabbing; }
+    .at-dots { display: flex; gap: 4px; }
+    .at-dots i { width: 5px; height: 5px; border-radius: 50%; background: #fff; }
+    .at-wtitle { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 .62rem/1 ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; color: rgba(232,238,242,.75); }
+    .at-x { width: 24px; height: 24px; border: 1px solid rgba(232,238,242,.4); border-radius: 0; background: none; color: #fff; font-size: .95rem; line-height: 1; cursor: pointer; }
+    .at-x:hover, .at-x:focus-visible { background: #fff; color: #081723; outline: none; }
+    .at-shot { aspect-ratio: 2.3 / 1; background: #102434; overflow: hidden; border-bottom: 1px solid rgba(232,238,242,.2); }
+    .at-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .at-shot.is-pixel img { object-fit: contain; image-rendering: pixelated; padding: .6rem; }
+    .at-gal { display: flex; gap: 4px; padding: 6px 8px 0; }
+    .at-gal button { flex: 1; aspect-ratio: 1; padding: 0; border: 1px solid rgba(232,238,242,.15); overflow: hidden; background: #102434; cursor: pointer; opacity: .55; }
+    .at-gal button.is-on, .at-gal button:hover { opacity: 1; border-color: #fff; }
+    .at-gal img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .at-wbody { padding: .6rem .8rem .75rem; }
+    .at-wbody h2 { margin: 0; font: 600 .95rem/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #fff; }
+    .at-wbody ul { margin: .45rem 0 0; padding: 0; list-style: none; counter-reset: p; }
+    .at-wbody li { counter-increment: p; display: grid; grid-template-columns: 1.6rem 1fr; font-size: .72rem; line-height: 1.4; color: rgba(230,236,240,.85); margin-top: .2rem; }
+    .at-wbody li::before { content: "0" counter(p); font: 400 .66rem/1.7 ui-monospace, "SFMono-Regular", Consolas, monospace; color: rgba(232,238,242,.5); }
+    .at-go { display: inline-block; margin-top: .55rem; font: 500 .8rem/1 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #fff; text-decoration: underline; text-underline-offset: .3em; }
+    .at-go:hover { text-decoration-thickness: 2px; }
+    .at-win--intro { width: clamp(220px, 17vw, 250px); }
+    .at-intro { padding: .7rem .8rem .8rem; }
+    .at-intro h1 { margin: 0; font: 800 clamp(1.7rem, 2.3vw, 2.2rem)/.95 "Outfit", "Helvetica Neue", sans-serif; letter-spacing: .01em; text-transform: uppercase; color: #fff; }
+    .at-intro p { margin: .5rem 0 0; font-size: .76rem; line-height: 1.5; color: rgba(230,230,230,.82); }
+    .at-intro dl { margin: .6rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .3rem .8rem; border-top: 1px solid rgba(232,238,242,.25); padding-top: .5rem; font: 400 .62rem/1.3 ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: .04em; }
+    .at-intro dt { color: rgba(232,238,242,.55); text-transform: uppercase; }
+    .at-intro dd { margin: 0; color: #fff; }
+
+    /* right strip: 3D canvases */
+    .at-strip { background: #f7f8f4; color: #111; display: flex; flex-direction: column; min-height: 0; border-left: 1px solid #000; }
+    .at-strip-head { flex: none; display: flex; justify-content: space-between; align-items: baseline; padding: .95rem 1rem .7rem; border-bottom: 1px solid rgba(0,0,0,.15); }
+    .at-strip-head b { font: 500 .7rem/1 ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: .2em; text-transform: uppercase; }
+    .at-strip-head span { font: 400 .7rem/1 ui-monospace, "SFMono-Regular", Consolas, monospace; color: rgba(0,0,0,.55); }
+    .at-strip-hint { flex: none; margin: 0; padding: .45rem 1rem; font: 400 .64rem/1.3 ui-monospace, "SFMono-Regular", Consolas, monospace; color: rgba(0,0,0,.55); border-bottom: 1px solid rgba(0,0,0,.08); }
+    .at-strip-list { list-style: none; margin: 0; padding: .6rem .5rem 1.4rem; overflow-y: auto; flex: 1; scrollbar-width: thin; }
+    .cv { margin-bottom: .8rem; }
+    .cv-stage { position: relative; perspective: 900px; display: grid; place-items: center; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    .cv-stage.is-turning { cursor: grabbing; }
+    .cv-stage:focus-visible { outline: 1.5px solid #111; outline-offset: -2px; }
+    .cv-obj { --d: 14px; position: relative; width: var(--w, 160px); height: var(--h, 200px); transform-style: preserve-3d; }
+    .cv-f { position: absolute; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .cv-front { inset: 0; transform: translateZ(calc(var(--d) / 2)); box-shadow: 0 0 0 .5px rgba(0,0,0,.25); }
+    .cv-front img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    .cv-back { inset: 0; transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); transform-style: preserve-3d;
+      background:
+        radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(70,50,25,.22)),
+        repeating-linear-gradient(0deg, rgba(110,88,58,.13) 0 1px, transparent 1px 2px),
+        repeating-linear-gradient(90deg, rgba(110,88,58,.11) 0 1px, transparent 1px 2px),
+        repeating-linear-gradient(17deg, rgba(255,255,255,.05) 0 3px, transparent 3px 9px),
+        #e2d6bf; }
+    .cv-wood, .cv-key, .cv-label { position: absolute; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .cv-wood { --e: 13px; transform: translateZ(4px);
+      box-shadow: 3px 4px 6px rgba(45,28,10,.5), 1px 1px 1px rgba(45,28,10,.4), inset 1px 1px 0 rgba(255,236,200,.55), inset -1px -1px 0 rgba(90,55,20,.55); }
+    .cv-edge--t, .cv-edge--b, .cv-wood--h { background:
+        linear-gradient(180deg, rgba(255,240,210,.35), transparent 35%, transparent 65%, rgba(70,40,10,.35)),
+        repeating-linear-gradient(0deg, #c8965c 0 1.5px, #b7834a 1.5px 2.2px, #d3a66c 2.2px 4.6px, #bf8d52 4.6px 5.3px, #cc9c62 5.3px 8px); }
+    .cv-edge--l, .cv-edge--r, .cv-wood--v { background:
+        linear-gradient(90deg, rgba(255,240,210,.35), transparent 35%, transparent 65%, rgba(70,40,10,.35)),
+        repeating-linear-gradient(90deg, #c8965c 0 1.5px, #b7834a 1.5px 2.2px, #d3a66c 2.2px 4.6px, #bf8d52 4.6px 5.3px, #cc9c62 5.3px 8px); }
+    .cv-edge--t { left: 0; right: 0; top: 0; height: var(--e); }
+    .cv-edge--b { left: 0; right: 0; bottom: 0; height: var(--e); }
+    .cv-edge--l { top: var(--e); bottom: var(--e); left: 0; width: var(--e); }
+    .cv-edge--r { top: var(--e); bottom: var(--e); right: 0; width: var(--e); }
+    .cv-wood--h { left: var(--e); right: var(--e); top: 50%; height: 10px; margin-top: -5px; transform: translateZ(3px); }
+    .cv-wood--v { top: var(--e); bottom: var(--e); left: 50%; width: 10px; margin-left: -5px; transform: translateZ(5px); }
+    /* the canvas folded over the frame, stapled */
+    .cv-edge::after { content: ""; position: absolute; background:
+        repeating-linear-gradient(var(--sd, 90deg), transparent 0 10px, #8d9298 10px 15px, transparent 15px 26px) center / 100% 2px no-repeat,
+        repeating-linear-gradient(0deg, rgba(110,88,58,.14) 0 1px, transparent 1px 2px), #ddd0b6;
+      box-shadow: 0 0 2px rgba(60,40,15,.35); }
+    .cv-edge--t::after { left: 0; right: 0; top: 0; height: 5px; }
+    .cv-edge--b::after { left: 0; right: 0; bottom: 0; height: 5px; }
+    .cv-edge--l::after, .cv-edge--r::after { --sd: 0deg; top: 0; bottom: 0; width: 5px; background-size: 2px 100%, auto, auto; }
+    .cv-edge--l::after { left: 0; }
+    .cv-edge--r::after { right: 0; }
+    .cv-key { width: 9px; height: 9px; background: linear-gradient(135deg, #d8ab72, #a8763e); transform: translateZ(5px) rotate(45deg); box-shadow: 2px 2px 3px rgba(45,28,10,.45); }
+    .cv-key--tl { left: 11px; top: 11px; } .cv-key--tr { right: 11px; top: 11px; } .cv-key--bl { left: 11px; bottom: 11px; } .cv-key--br { right: 11px; bottom: 11px; }
+    .cv-label { left: calc(50% + 10px); right: 18px; bottom: 20px; background: #fbfaf6; padding: .35rem .4rem; transform: translateZ(1px) rotate(-1.5deg); box-shadow: 0 1px 2px rgba(0,0,0,.3); font-size: .56rem; line-height: 1.3; color: #222; }
+    .cv-label b { display: block; font-weight: 600; }
+    .cv-label i { display: block; font-style: normal; color: #555; }
+    .cv-label em { display: block; margin-top: .2rem; font: italic 400 .66rem/1 Georgia, serif; color: #1a3a8a; }
+    .cv-r, .cv-l { top: 0; width: var(--d); height: var(--h); left: calc((var(--w) - var(--d)) / 2); background-image: linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.25)), var(--img); background-size: auto, var(--w) var(--h); }
+    .cv-r { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); background-position: 0 0, right 0 top 0; }
+    .cv-l { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); background-position: 0 0, left 0 top 0; }
+    .cv-t, .cv-b { left: 0; height: var(--d); width: var(--w); top: calc((var(--h) - var(--d)) / 2); background-image: linear-gradient(rgba(0,0,0,.18), rgba(0,0,0,.18)), var(--img); background-size: auto, var(--w) var(--h); }
+    .cv-t { transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); background-position: 0 0, left 0 top 0; }
+    .cv-b { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); background-position: 0 0, left 0 bottom 0; }
+    .cv-stage::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: 4px; height: 10px; background: radial-gradient(closest-side, rgba(0,0,0,.22), transparent); pointer-events: none; }
+    .cv-cap { margin: .15rem .5rem 0; text-align: center; }
+    .cv-cap b { display: block; font: 500 .78rem/1.25 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+    .cv-cap i { display: block; font: normal 400 .64rem/1.35 ui-monospace, "SFMono-Regular", Consolas, monospace; color: rgba(0,0,0,.6); }
+
+    .at-lb { position: fixed; inset: 0; z-index: 9998; display: none; align-items: center; justify-content: center; background: rgba(5,14,22,.94); padding: 3rem 4rem; }
+    .at-lb.open { display: flex; }
+    .at-lb figure { margin: 0; max-width: 100%; max-height: 100%; display: flex; flex-direction: column; align-items: center; }
+    .at-lb img { max-width: 100%; max-height: calc(100vh - 9rem); object-fit: contain; }
+    .at-lb figcaption { margin-top: .8rem; color: rgba(232,238,242,.75); font-size: .9rem; }
+    .at-lb figcaption b { color: #fff; font-weight: 500; }
+    .at-lb figcaption span { font: 400 .7rem/1 ui-monospace, "SFMono-Regular", Consolas, monospace; margin-left: .6rem; color: rgba(232,238,242,.5); }
+    .at-lb button { position: absolute; background: none; border: 1px solid rgba(232,238,242,.4); color: #fff; border-radius: 0; min-width: 44px; height: 44px; font-size: 1.1rem; cursor: pointer; }
+    .at-lb button:hover, .at-lb button:focus-visible { background: #fff; color: #000; outline: none; }
+    .at-lb-x { top: 1rem; right: 1rem; }
+    .at-lb-prev { left: 1rem; top: 50%; }
+    .at-lb-next { right: 1rem; top: 50%; }
+
+    @media (max-width: 820px) {
+      body.page-atlas { overflow: auto; height: auto; display: block; }
+      .at { display: block; }
+      .at-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .at-map { flex: none; width: 900px; height: min(100svh, 700px); min-height: 600px; }
+      .at-tools, .at-readout { display: none; }
+      .at-star span { opacity: 1; font-size: .64rem; padding: .2rem .35rem; }
+      .at-isle span { display: none; }
+      .at-win { position: fixed; left: .6rem !important; right: .6rem; bottom: .6rem; top: auto !important; width: auto; max-height: 70svh; overflow-y: auto; z-index: 50 !important; }
+      .at-strip { border-left: 0; border-top: 1px solid #000; }
+      .at-strip-list { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; overflow: visible; }
+      .at-lb { padding: 3.5rem 1rem; }
+      .at-lb-prev, .at-lb-next { top: auto; bottom: 1rem; }
+    }
+    .at-mobile-head { display: none; position: absolute; z-index: 4; left: 1rem; top: 1rem; pointer-events: none; }
+    @media (max-width: 820px) { .at-mobile-head { display: block; } }
+    .at-mobile-head h1 { margin: 0; font: 800 2.2rem/1 "Outfit", "Helvetica Neue", sans-serif; letter-spacing: .01em; text-transform: uppercase; color: #fff; }
+    .at-mobile-head p { margin: .4rem 0 0; font: 400 .7rem/1.3 ui-monospace, "SFMono-Regular", Consolas, monospace; color: rgba(232,238,242,.75); }
+
+    .cafe-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(8, 10, 12, 0.85);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: clamp(0.75rem, 3vw, 2rem);
+    }
+    .cafe-modal.open { display: flex; }
+    .cafe-modal-panel {
+      position: relative;
+      width: min(1440px, 97%);
+      height: min(920px, 96vh);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      background: none;
+    }
+    .cafe-modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0;
+      background: none;
+      flex-wrap: wrap;
+    }
+    .cafe-modal-tabs { display: flex; gap: 0.4rem; }
+    .cafe-modal-tab {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(244, 246, 243, 0.7);
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--hairline-on-dark);
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .cafe-modal-tab:hover { color: var(--porcelain); }
+    .cafe-modal-tab.active {
+      background: var(--porcelain);
+      border-color: var(--porcelain);
+      color: #111;
+    }
+    .cafe-modal-close {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--porcelain);
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--hairline-on-dark);
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .cafe-modal-close:hover { background: rgba(244, 246, 243, 0.12); }
+    .cafe-modal-body {
+      position: relative; flex: 1; background: #0d2535;
+      border-radius: 10px; overflow: hidden;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+    }
+    .cafe-modal-body iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .cafe-modal-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(244, 246, 243, 0.5);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+    @media (max-width: 600px) {
+      .cafe-modal-tab, .cafe-modal-close { font-size: 0.66rem; padding: 0.4rem 0.75rem; }
+    }
+  </style>
+</head>
+
+<body class="page-atlas">
+
+  <nav class="nav-topleft" aria-label="Primary">
+    <a href="index.html">Projects</a>
+    <a href="atlas.html" aria-current="page">Atlas</a>
+    <a href="about.html">About me</a>
+    <a href="IMG_/Solbee-Lee-Resume.pdf" class="nav-resume" target="_blank" rel="noopener">Resume</a>
+  </nav>
+
+  <!-- ATLAS — Archive and Study with Me, merged (Nov 29, 2026).
+       Map, stars and windows: atlas.js (edit ITEMS there). Paintings: the
+       CANVASES list in atlas.js. Play pieces open in the popup below. -->
+  <main class="at">
+    <div class="at-scroll">
+    <section class="at-map" aria-label="Chart of side projects and archive">
+      <canvas class="at-canvas" aria-hidden="true"></canvas>
+      <div class="at-mobile-head"><h1>Atlas</h1><p>Swipe the chart → · tap a star</p></div>
+      <svg class="at-centre" viewBox="-110 -110 220 220" style="left:33%;top:50%" aria-hidden="true">
+        <defs><pattern id="at-hatch" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2.4" stroke="currentColor" stroke-width=".7"/></pattern></defs>
+        <circle r="56" class="ac-back"/>
+        <g class="ac-frame">
+          <line x1="0" y1="-90" x2="0" y2="-46"/><line x1="0" y1="46" x2="0" y2="88"/>
+          <path d="M0 -97 L-3.2 -88 L0 -90.5 L3.2 -88 Z" class="ac-fill"/>
+          <circle cx="0" cy="-84" r="1.3"/><circle cx="0" cy="84" r="1.3"/>
+          <path d="M0 89 L-1.8 92.5 L0 96 L1.8 92.5 Z"/>
+          <line x1="44" y1="0" x2="86" y2="0"/><line x1="-46" y1="0" x2="-78" y2="0"/>
+          <line x1="-81" y1="0" x2="-84" y2="0"/><line x1="-87" y1="0" x2="-89" y2="0"/>
+          <circle cx="88" cy="0" r="1.3"/>
+          <path d="M90 -3 L93 0 L90 3 M93 -3 L96 0 L93 3 M96 -3 L99 0 L96 3"/>
+          <path d="M0 -50 A50 50 0 0 1 50 0"/>
+          <circle cx="-4" cy="-50" r=".7" class="ac-fill"/><circle cx="-7" cy="-50" r=".7" class="ac-fill"/>
+          <circle cx="50" cy="4" r=".7" class="ac-fill"/><circle cx="50" cy="7" r=".7" class="ac-fill"/>
+          <path d="M-62 0 A62 62 0 0 0 0 62"/>
+          <path d="M-62 0 m-2 0 l4 0" transform="rotate(-15)"/><path d="M-62 0 m-2 0 l4 0" transform="rotate(-30)"/><path d="M-62 0 m-2 0 l4 0" transform="rotate(-60)"/>
+          <path d="M-48 0 A48 48 0 0 0 0 48 L0 42 A42 42 0 0 1 -42 0 Z" class="ac-hatch"/>
+        </g>
+        <g class="ac-star">
+          <g transform="rotate(45)"><path class="ac-hatch" d="M0 0 L0 -24 L-5 -5 Z"/><path d="M0 0 L0 -24 L5 -5 Z"/></g>
+          <g transform="rotate(135)"><path class="ac-hatch" d="M0 0 L0 -24 L-5 -5 Z"/><path d="M0 0 L0 -24 L5 -5 Z"/></g>
+          <g transform="rotate(225)"><path class="ac-hatch" d="M0 0 L0 -24 L-5 -5 Z"/><path d="M0 0 L0 -24 L5 -5 Z"/></g>
+          <g transform="rotate(315)"><path class="ac-hatch" d="M0 0 L0 -24 L-5 -5 Z"/><path d="M0 0 L0 -24 L5 -5 Z"/></g>
+          <g class="ac-white"><path d="M0 0 L0 -52 L-7 -7 Z"/><path d="M0 0 L0 -52 L7 -7 Z"/></g>
+          <g class="ac-white" transform="rotate(90)"><path d="M0 0 L0 -52 L-7 -7 Z"/><path d="M0 0 L0 -52 L7 -7 Z"/></g>
+          <g class="ac-white" transform="rotate(180)"><path d="M0 0 L0 -52 L-7 -7 Z"/><path d="M0 0 L0 -52 L7 -7 Z"/></g>
+          <g class="ac-white" transform="rotate(270)"><path d="M0 0 L0 -52 L-7 -7 Z"/><path d="M0 0 L0 -52 L7 -7 Z"/></g>
+        </g>
+        <g class="ac-letters"><text y="-101">N</text><text x="105" y="4">E</text><text y="110">S</text><text x="-106" y="4">W</text></g>
+      </svg>
+      <div class="at-stars"></div>
+      <div class="at-windows"></div>
+      <div class="at-tools"><button type="button" id="at-toggle" aria-pressed="true">Windows <b>on</b></button></div>
+      <p class="at-readout" id="at-readout" aria-hidden="true">42° 16′ 51.0″ N  /  83° 44′ 54.0″ W</p>
+    </section>
+    </div>
+
+    <aside class="at-strip" aria-label="Paintings">
+      <div class="at-strip-head"><b>Canvases</b><span class="at-strip-count"></span></div>
+      <p class="at-strip-hint">Drag a canvas to turn it · click to view</p>
+      <ul class="at-strip-list"></ul>
+    </aside>
+  </main>
+
+  <template id="at-intro-tpl">
+    <div class="at-intro">
+      <h1>Atlas</h1>
+      <p>Side projects, play pieces and graphic work. Each star opens one. Paintings hang on the right.</p>
+      <dl><dt>Stars</dt><dd>14 projects</dd><dt>Canvases</dt><dd>17 works</dd><dt>Regions</dt><dd>Product · Play · Graphic</dd></dl>
+    </div>
+  </template>
+
+  <div class="at-lb" role="dialog" aria-modal="true" aria-label="Painting">
+    <figure><img src="" alt=""><figcaption></figcaption></figure>
+    <button type="button" class="at-lb-x" aria-label="Close">×</button>
+    <button type="button" class="at-lb-prev" aria-label="Previous painting">←</button>
+    <button type="button" class="at-lb-next" aria-label="Next painting">→</button>
+  </div>
+
+  <div class="cafe-modal" id="cafe-modal" role="dialog" aria-modal="true" aria-label="Rainy Cafe">
+    <div class="cafe-modal-panel">
+      <div class="cafe-modal-bar">
+        <div class="cafe-modal-tabs" role="tablist" aria-label="Rainy Cafe pages">
+          <button class="cafe-modal-tab" role="tab" data-page="1">Start</button>
+          <button class="cafe-modal-tab" role="tab" data-page="2">Menu</button>
+          <button class="cafe-modal-tab" role="tab" data-page="3">Study</button>
+        </div>
+        <button class="cafe-modal-close" id="cafe-modal-close" aria-label="Close Rainy Cafe">Close ✕</button>
+      </div>
+      <div class="cafe-modal-body">
+        <div class="cafe-modal-loading" id="cafe-modal-loading">Loading…</div>
+        <iframe id="cafe-modal-frame" title="Rainy Cafe" src="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Play popup (from the old Study with Me page): Rainy Cafe keeps its
+    // Start / Menu / Study tabs; single-page pieces hide them.
+    (function () {
+      var modal = document.getElementById('cafe-modal'), frame = document.getElementById('cafe-modal-frame');
+      var loading = document.getElementById('cafe-modal-loading'), closeBtn = document.getElementById('cafe-modal-close');
+      var tabs = modal.querySelectorAll('.cafe-modal-tab'), tabsWrap = modal.querySelector('.cafe-modal-tabs');
+      var opener = null;
+      function setActiveTab(page) { tabs.forEach(function (t) { t.classList.toggle('active', Number(t.dataset.page) === Number(page)); }); }
+      window.addEventListener('message', function (e) {
+        var d = e.data; if (!d || d.source !== 'rainy-cafe' || d.type !== 'page') return;
+        setActiveTab(d.page); loading.style.display = 'none';
+      });
+      frame.addEventListener('load', function () { if (frame.src && frame.src.indexOf('about:blank') < 0) loading.style.display = 'none'; });
+      window.openPlay = function (src, label, showTabs) {
+        opener = document.activeElement;
+        modal.classList.add('open'); modal.setAttribute('aria-label', label);
+        frame.title = label; closeBtn.setAttribute('aria-label', 'Close ' + label);
+        tabsWrap.style.visibility = showTabs ? 'visible' : 'hidden';
+        loading.style.display = 'flex'; if (showTabs) setActiveTab(1);
+        frame.src = src; closeBtn.focus();
+      };
+      function closeModal() { modal.classList.remove('open'); frame.src = 'about:blank'; loading.style.display = 'flex'; if (opener) opener.focus(); }
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          setActiveTab(tab.dataset.page);
+          if (frame.contentWindow) frame.contentWindow.postMessage({ source: 'study-with-me', type: 'goto', page: Number(tab.dataset.page) }, '*');
+        });
+      });
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+    })();
+  </script>
+  <script src="atlas.js?v=20261130a"></script>
+</body>
+</html>

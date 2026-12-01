@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Solbee Lee — Study with Me</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Cormorant+Garamond:wght@500;600&display=swap">
+  <link rel="stylesheet" href="main.css?v=20261124d">
+  <style>
+    /* ── Rainy Cafe popup — scoped to this page only ── */
+    .cafe-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(8, 10, 12, 0.85);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: clamp(0.75rem, 3vw, 2rem);
+    }
+    .cafe-modal.open { display: flex; }
+    .cafe-modal-panel {
+      position: relative;
+      width: min(1440px, 97%);
+      height: min(920px, 96vh);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      background: none;
+    }
+    .cafe-modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0;
+      background: none;
+      flex-wrap: wrap;
+    }
+    .cafe-modal-tabs { display: flex; gap: 0.4rem; }
+    .cafe-modal-tab {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(244, 246, 243, 0.7);
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--hairline-on-dark);
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .cafe-modal-tab:hover { color: var(--porcelain); }
+    .cafe-modal-tab.active {
+      background: var(--porcelain);
+      border-color: var(--porcelain);
+      color: #111;
+    }
+    .cafe-modal-close {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--porcelain);
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--hairline-on-dark);
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .cafe-modal-close:hover { background: rgba(244, 246, 243, 0.12); }
+    .cafe-modal-body {
+      position: relative; flex: 1; background: #0d2535;
+      border-radius: 10px; overflow: hidden;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+    }
+    .cafe-modal-body iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .cafe-modal-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(244, 246, 243, 0.5);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+    @media (max-width: 600px) {
+      .cafe-modal-tab, .cafe-modal-close { font-size: 0.66rem; padding: 0.4rem 0.75rem; }
+    }
+  </style>
+</head>
+
+<body class="page-archive page-study">
+
+  <!-- NAV -->
+  <nav class="nav-topleft" aria-label="Primary">
+    <a href="index.html">Projects</a>
+    <a href="study.html" aria-current="page">Study with Me</a>
+    <a href="about.html">About me</a>
+    <a href="archive.html">Archive</a>
+    <a href="IMG_/Solbee-Lee-Resume.pdf" class="nav-resume" target="_blank" rel="noopener">Resume</a>
+  </nav>
+
+  <!-- COMPACT PAGE HEADER -->
+  <header class="page-intro">
+    <p class="page-intro-eyebrow">Playground</p>
+    <h1>Studies</h1>
+    <p class="page-intro-desc">Small interactive experiments and mood pieces I build on the side — not case studies, just things I wanted to make. Each one is a contact on the radar.</p>
+  </header>
+
+  <!-- PLAYGROUND CHART (Nov 24) — each project is a point on a chart.
+       The anchors keep the ids the popup script below looks for
+       (card-rainy-cafe, card-still-water). Position a point with --x / --y
+       (percent of the chart). The chart itself is drawn by
+       playground-map.js; styles: main.css, "STUDY — PLAYGROUND CHART". -->
+  <!-- PLAYGROUND RADAR (Nov 24) — side projects as contacts on a radar
+       screen. A sweep turns slowly and lights each blip as it passes;
+       blips show only a code until you hover or focus one, then its name
+       appears beside it and the readout panel shows the project. Blips are
+       the real links (keep the ids: the popup script below uses
+       card-rainy-cafe and card-still-water). Place a blip with --a
+       (bearing, 0deg = north, clockwise) and --r (range, 0–1).
+       Script: playground-radar.js; styles: main.css, "STUDY — RADAR". -->
+  <main class="rd">
+    <div class="rd-console">
+      <div class="rd-screen" role="group" aria-label="Radar of playground projects">
+        <canvas class="rd-canvas" aria-hidden="true"></canvas>
+
+        <a href="rainy-cafe.html" class="rd-blip" id="card-rainy-cafe" style="--a:302deg;--r:.6"
+           data-code="RC-01" data-name="Rainy Cafe" data-tag="Interactive · Ambience" data-img="IMG_/rainy-cafe-thumb.jpg"
+           data-desc="A rainy café study room: soft rain against the window, a fireplace, and a quiet table to sit at while something else does the thinking." data-go="Step inside">
+          <span class="rd-dot" aria-hidden="true"></span>
+          <span class="rd-code" aria-hidden="true">RC-01</span>
+          <span class="rd-name">Rainy Cafe</span>
+        </a>
+
+        <a href="still-water.html" class="rd-blip" id="card-still-water" style="--a:148deg;--r:.52"
+           data-code="SW-02" data-name="Still Water" data-tag="Interactive · Ambience" data-img="IMG_/still-water-thumb.jpg"
+           data-desc="A pixel-art dusk lake: a mirror that reflects nothing, a plum branch that blooms and lets go, a breathing guide and a tunable rain, wind and water mix." data-go="Step inside">
+          <span class="rd-dot" aria-hidden="true"></span>
+          <span class="rd-code" aria-hidden="true">SW-02</span>
+          <span class="rd-name">Still Water</span>
+        </a>
+
+        <a href="case_archive.html" class="rd-blip rd-blip--gold" id="card-living-atlas" style="--a:48deg;--r:.74"
+           data-code="LA-03" data-name="Making the Living Atlas" data-tag="Making of · This site" data-img="IMG_/archive-history/s5-current-hero.jpg"
+           data-desc="Five rebuilds of this site, and three before-and-afters on navigation, hierarchy and identity." data-go="Read it">
+          <span class="rd-dot" aria-hidden="true"></span>
+          <span class="rd-code" aria-hidden="true">LA-03</span>
+          <span class="rd-name">The Living Atlas</span>
+        </a>
+      </div>
+
+      <aside class="rd-readout" aria-live="polite">
+        <p class="rd-status"><span class="rd-led" aria-hidden="true"></span><span id="rd-status-text">Scanning · 3 contacts</span></p>
+        <div class="rd-idle" id="rd-idle">
+          <p>Hover or tap a contact to identify it.</p>
+          <ul class="rd-list">
+            <li><span>RC-01</span>Rainy Cafe</li>
+            <li><span>SW-02</span>Still Water</li>
+            <li><span>LA-03</span>The Living Atlas</li>
+          </ul>
+        </div>
+        <div class="rd-detail" id="rd-detail" hidden>
+          <img id="rd-img" src="" alt="">
+          <p class="rd-meta" id="rd-meta"></p>
+          <h2 class="rd-title" id="rd-title"></h2>
+          <p class="rd-tag" id="rd-tag"></p>
+          <p class="rd-desc" id="rd-desc"></p>
+          <a class="rd-go" id="rd-go" href="#"></a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer-flat site-foot" id="site-foot">
+    <!-- Contact on the left; on the right, room for a signature with a wax
+         seal pressed over its corner (site-footer.js presses the seal each
+         time the footer scrolls into view). To add the signature, put an
+         <img> inside .foot-sign. -->
+    <div class="foot-card" id="foot-stamp-pad">
+      <div class="foot-contact">
+        <p class="foot-eyebrow">Get in touch</p>
+        <ul class="foot-links">
+          <li><span>Email</span><a href="mailto:sol16.rena@gmail.com">sol16.rena@gmail.com</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/solbee-lee-053358386/" target="_blank" rel="noopener">/in/solbee-lee</a></li>
+          <li><span>Instagram</span><a href="https://www.instagram.com/bee._.nus/" target="_blank" rel="noopener">@bee._.nus</a></li>
+          <li><span>Resume</span><a href="IMG_/Solbee-Lee-Resume.pdf" target="_blank" rel="noopener">PDF</a></li>
+        </ul>
+      </div>
+      <div class="foot-signed">
+        <div class="foot-sign" id="foot-sign"><!-- signature image goes here --></div>
+        <div class="foot-stamp-slot" id="foot-stamp-slot" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="foot-copy">&copy; 2026 Solbee Lee. All rights reserved.</p>
+  </footer>
+
+  <!-- ── RAINY CAFE POPUP ──
+       One instance of rainy-cafe.html stays loaded in the iframe for the
+       whole time the popup is open. The Start/Menu/Study tabs don't reload
+       it — they postMessage the app to jump pages, and the app posts back
+       whenever its own buttons (enter, take a seat, back, leave) change the
+       page, so the tabs stay in sync either way. -->
+  <div class="cafe-modal" id="cafe-modal" role="dialog" aria-modal="true" aria-label="Rainy Cafe">
+    <div class="cafe-modal-panel">
+      <div class="cafe-modal-bar">
+        <div class="cafe-modal-tabs" role="tablist" aria-label="Rainy Cafe pages">
+          <button class="cafe-modal-tab" role="tab" data-page="1">Start</button>
+          <button class="cafe-modal-tab" role="tab" data-page="2">Menu</button>
+          <button class="cafe-modal-tab" role="tab" data-page="3">Study</button>
+        </div>
+        <button class="cafe-modal-close" id="cafe-modal-close" aria-label="Close Rainy Cafe">Close ✕</button>
+      </div>
+      <div class="cafe-modal-body">
+        <div class="cafe-modal-loading" id="cafe-modal-loading">Loading…</div>
+        <iframe id="cafe-modal-frame" title="Rainy Cafe" src="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var card     = document.getElementById('card-rainy-cafe');
+      var modal    = document.getElementById('cafe-modal');
+      var frame    = document.getElementById('cafe-modal-frame');
+      var loading  = document.getElementById('cafe-modal-loading');
+      var closeBtn = document.getElementById('cafe-modal-close');
+      var tabs     = modal.querySelectorAll('.cafe-modal-tab');
+      var tabsWrap = modal.querySelector('.cafe-modal-tabs');
+      var CAFE_SRC = 'rainy-cafe.html';
+      var stillCard = document.getElementById('card-still-water');
+
+      function setActiveTab(page) {
+        tabs.forEach(function (t) {
+          t.classList.toggle('active', Number(t.dataset.page) === Number(page));
+        });
+      }
+
+      // Tabs drive the app forward — they ask it to jump pages rather than
+      // reloading the iframe, so the Pomodoro timer keeps running underneath
+      // even while you're looking at the Start or Menu screen.
+      function goToPage(page) {
+        setActiveTab(page);
+        if (frame.contentWindow) {
+          frame.contentWindow.postMessage({ source: 'study-with-me', type: 'goto', page: page }, '*');
+        }
+      }
+
+      // The app drives the tabs back — its own buttons (enter, take a seat,
+      // back, leave) report the page they land on.
+      window.addEventListener('message', function (e) {
+        var d = e.data;
+        if (!d || d.source !== 'rainy-cafe' || d.type !== 'page') return;
+        setActiveTab(d.page);
+        loading.style.display = 'none';
+      });
+
+      frame.addEventListener('load', function () {
+        if (frame.src && frame.src !== 'about:blank') loading.style.display = 'none';
+      });
+
+      // The popup is shared: Rainy Cafe shows its Start/Menu/Study tabs,
+      // single-page pieces (Still Water) hide them.
+      function openModal(src, label, showTabs) {
+        modal.classList.add('open');
+        modal.setAttribute('aria-label', label);
+        frame.title = label;
+        closeBtn.setAttribute('aria-label', 'Close ' + label);
+        tabsWrap.style.visibility = showTabs ? 'visible' : 'hidden';
+        document.body.style.overflow = 'hidden';
+        loading.style.display = 'flex';
+        if (showTabs) setActiveTab(1);
+        // Load fresh each time the popup opens (a clean session).
+        frame.src = src;
+        closeBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+        frame.src = 'about:blank'; // stop audio/animation/timers immediately
+        loading.style.display = 'flex';
+      }
+
+      card.addEventListener('click', function (e) {
+        e.preventDefault();
+        openModal(CAFE_SRC, 'Rainy Cafe', true);
+      });
+
+      stillCard.addEventListener('click', function (e) {
+        e.preventDefault();
+        openModal('still-water.html', 'Still Water', false);
+      });
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () { goToPage(Number(tab.dataset.page)); });
+      });
+
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      });
+    })();
+  </script>
+
+
+  <script src="playground-radar.js?v=20261124d"></script>
+  <script src="site-footer.js?v=20261124d"></script>
+
+</body>
+</html>

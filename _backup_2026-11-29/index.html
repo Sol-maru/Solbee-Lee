@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Solbee Lee — Projects</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Urbanist:wght@800;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Cormorant+Garamond:wght@500&display=swap">
+    <link rel="stylesheet" href="main.css?v=20261127a">
+</head>
+
+<body class="page-home">
+
+  <!-- HERO — the Codex prototype (solbee-header): full dark water, nav at
+       the top, role and bio bottom LEFT (flipped Nov 24), compass top RIGHT,
+       the name across the bottom (fitWordmark, script below).
+       Water and moon jellyfish: jellies.js. Cursor needle: compass.js.
+       Compass rose (top right): "HERO COMPASS" below. -->
+  <header class="hero" id="hero-panel">
+    <canvas class="water" aria-hidden="true"></canvas>
+    <nav class="navigation" aria-label="Primary">
+      <a href="index.html" aria-current="page">Projects</a>
+      <a href="study.html">Study with Me</a>
+      <a href="about.html">About me</a>
+      <a href="archive.html">Archive</a>
+      <a href="IMG_/Solbee-Lee-Resume.pdf" class="nav-resume" target="_blank" rel="noopener">Resume</a>
+    </nav>
+
+    <div class="hero-content">
+      <div class="about" id="about" tabindex="-1">
+        <p class="role">UX &amp; product designer</p>
+        <p class="bio">Studying UX Design and Art &amp; Design at the University of Michigan. Based in the Bay Area.</p>
+      </div>
+    </div>
+
+    <!-- HERO COMPASS (Nov 22) — a line-art compass rose in the top-right of
+         the water. Its four points are links: N LinkedIn, E Email, S and W
+         two projects. The star (the needle) wanders a little like a real
+         compass and swings to whichever point you hover. The labels stay
+         put so they're easy to click. Script: "Hero compass" below; styles:
+         main.css, "HOME HERO — COMPASS". It stays on screen while the bio types
+         (hero-links class). Top right since Nov 24. -->
+    <nav class="hero-links hero-compass" aria-label="Contact and featured projects">
+      <svg class="hc-rose" viewBox="-100 -100 200 200" aria-hidden="true">
+        <defs>
+          <pattern id="hc-hatch" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="2.4" stroke="currentColor" stroke-width=".7"/>
+          </pattern>
+        </defs>
+        <g class="hc-frame">
+          <!-- north–south axis: arrowhead north, ring and diamond south -->
+          <line x1="0" y1="-90" x2="0" y2="-46"/><line x1="0" y1="46" x2="0" y2="88"/>
+          <path d="M0 -97 L-3.2 -88 L0 -90.5 L3.2 -88 Z" class="hc-fill"/>
+          <circle cx="0" cy="-84" r="1.3"/><circle cx="0" cy="84" r="1.3"/>
+          <path d="M0 89 L-1.8 92.5 L0 96 L1.8 92.5 Z"/>
+          <!-- east–west axis: fletching east, dashed tail west -->
+          <line x1="44" y1="0" x2="86" y2="0"/><line x1="-46" y1="0" x2="-78" y2="0"/>
+          <line x1="-81" y1="0" x2="-84" y2="0"/><line x1="-87" y1="0" x2="-89" y2="0"/>
+          <circle cx="88" cy="0" r="1.3"/>
+          <path d="M90 -3 L93 0 L90 3 M93 -3 L96 0 L93 3 M96 -3 L99 0 L96 3"/>
+          <!-- quarter arc, north to east, with dotted ends -->
+          <path d="M0 -50 A50 50 0 0 1 50 0"/>
+          <circle cx="-4" cy="-50" r=".7" class="hc-fill"/><circle cx="-7" cy="-50" r=".7" class="hc-fill"/>
+          <circle cx="50" cy="4" r=".7" class="hc-fill"/><circle cx="50" cy="7" r=".7" class="hc-fill"/>
+          <!-- outer arc, west to south, with ticks; hatched band inside it -->
+          <path d="M-62 0 A62 62 0 0 0 0 62"/>
+          <path d="M-62 0 m-2 0 l4 0" transform="rotate(-15)"/>
+          <path d="M-62 0 m-2 0 l4 0" transform="rotate(-30)"/><path d="M-62 0 m-2 0 l4 0" transform="rotate(-60)"/>
+          <path d="M-48 0 A48 48 0 0 0 0 48 L0 42 A42 42 0 0 1 -42 0 Z" fill="url(#hc-hatch)"/>
+        </g>
+        <!-- the needle: an eight-point star, each point half hatched -->
+        <g class="hc-needle">
+          <g class="hc-star"></g>
+        </g>
+      </svg>
+      <a class="hc-point hc-n" href="https://www.linkedin.com/in/solbee-lee-053358386/" target="_blank" rel="noopener" data-angle="0"><b>N</b>LinkedIn</a>
+      <a class="hc-point hc-e" href="mailto:sol16.rena@gmail.com" data-angle="90"><b>E</b>Email</a>
+      <a class="hc-point hc-s" href="#projects-section" data-angle="180"><b>S</b>Projects</a>
+      <a class="hc-point hc-w" href="study.html" data-angle="270"><b>W</b>Playground</a>
+    </nav>
+
+    <h1 class="wordmark" aria-label="Solbee Lee"><span aria-hidden="true">SOLB<i class="e">e</i><i class="e">e</i> L<i class="e">e</i><i class="e">e</i></span></h1>
+  </header>
+
+  <a class="project-jump" href="#projects-section">
+    <span class="down" aria-hidden="true"></span>
+    View projects
+  </a>
+
+  <!-- PROJECT TICKETS (Nov 24) — replaces "Selected work". No section
+       header, no route line. Each project is a fair ticket: image large on
+       the left, a short description on the stub at the right. Clicking
+       tears the ticket along the perforation, then the case study opens.
+       Script: tickets.js; styles: main.css, "HOME — FAIR TICKETS". -->
+  <main class="tk-wrap" id="projects-section">
+
+    <!-- Project names (left, sticky). Hovering a name lifts its ticket;
+         the name of the ticket in view is marked. Clicking a name tears
+         that ticket like clicking the ticket itself. tickets.js. -->
+    <nav class="tk-index" aria-label="Projects">
+      <a class="tk-row" href="case_nd.html" data-ticket="0"><span class="tk-row-no">01</span><span class="tk-row-text"><b>Project ND</b><i>Web app · Personal project</i></span></a>
+      <a class="tk-row" href="case_vinted.html" data-ticket="1"><span class="tk-row-no">02</span><span class="tk-row-text"><b>Vinted Redesign</b><i>Heuristic evaluation</i></span></a>
+      <a class="tk-row" href="case_eunara.html" data-ticket="2"><span class="tk-row-no">03</span><span class="tk-row-text"><b>비나리 and the Jellyfish</b><i>Two macOS companions</i></span></a>
+      <a class="tk-row" href="case_sweatpass.html" data-ticket="3"><span class="tk-row-no">04</span><span class="tk-row-text"><b>Sweat Pass</b><i>Phone web app · Product design</i></span></a>
+      <a class="tk-row tk-row--play" href="study.html"><span class="tk-row-no">→</span><span class="tk-row-text"><b>Playground</b><i>Side projects, on a chart</i></span></a>
+    </nav>
+
+    <div class="tk-list">
+
+    <a class="tk" href="case_nd.html">
+      <div class="tk-main"><img class="tk-img" src="IMG_/ND/nd-cover.jpg" alt="Project ND: a homework question shown as written and in plain words, a chat with the student, and hint buttons" loading="lazy"></div>
+      <div class="tk-stub">
+        <div class="tk-top"><span>Admit one</span><span>№ 0001</span></div>
+        <h2 class="tk-name">Project ND</h2>
+        <p class="tk-role">Solo design and prototyping · Personal prototype</p>
+        <p class="tk-desc">I designed a homework companion that shows one question at a time, restated in plain words, with hints only when asked.</p>
+        <div class="tk-bottom"><span class="tk-barcode" aria-hidden="true"></span><span class="tk-go">Read case study <b aria-hidden="true">→</b></span></div>
+      </div>
+    </a>
+
+    <a class="tk" href="case_vinted.html">
+      <div class="tk-main"><img class="tk-img" src="IMG_/UIUX/vinted-cover.jpg" alt="Vinted redesign: pick two hoodie listings, then compare price, condition, reviews and shipping side by side" loading="lazy"></div>
+      <div class="tk-stub">
+        <div class="tk-top"><span>Admit one</span><span>№ 0002</span></div>
+        <h2 class="tk-name">Vinted Redesign</h2>
+        <p class="tk-role">Heuristic evaluation and interaction design · Course project</p>
+        <p class="tk-desc">I documented 23 issues in Vinted's buying flow and proposed three redesigns for finding, comparing and trusting listings.</p>
+        <div class="tk-bottom"><span class="tk-barcode" aria-hidden="true"></span><span class="tk-go">Read case study <b aria-hidden="true">→</b></span></div>
+      </div>
+    </a>
+
+    <a class="tk" href="case_eunara.html">
+      <div class="tk-main tk-main--duo">
+        <img src="IMG_/eunara/eunara-front.png" alt="비나리, a pixel-art character" loading="lazy">
+        <img class="tk-pixel" src="IMG_/eunara/idle_blink.png" alt="The jellyfish pet, a pixel-art moon jellyfish" loading="lazy">
+      </div>
+      <div class="tk-stub">
+        <div class="tk-top"><span>Admit one</span><span>№ 0003</span></div>
+        <h2 class="tk-name">비나리 and the Jellyfish</h2>
+        <p class="tk-role">Interaction and character design · Concept</p>
+        <p class="tk-desc">Two desktop companions: an AI partner for unfinished thoughts, and a hand-drawn jellyfish pet that reacts to what you're doing.</p>
+        <div class="tk-bottom"><span class="tk-barcode" aria-hidden="true"></span><span class="tk-go">Read case study <b aria-hidden="true">→</b></span></div>
+      </div>
+    </a>
+
+    <a class="tk" href="case_sweatpass.html">
+      <div class="tk-main"><img class="tk-img" src="IMG_/sweatpass/sp-cover.jpg" alt="Sweat Pass: the splash screen with a smiling coffee cup, the logging screen and the pass wallet" loading="lazy"></div>
+      <div class="tk-stub">
+        <div class="tk-top"><span>Admit one</span><span>№ 0004</span></div>
+        <h2 class="tk-name">Sweat Pass</h2>
+        <p class="tk-role">Product design and build · Phone web app</p>
+        <p class="tk-desc">A workout tracker that works like a café stamp card: each workout day fills a cup, and cups earn treats you choose.</p>
+        <div class="tk-bottom"><span class="tk-barcode" aria-hidden="true"></span><span class="tk-go">Read case study <b aria-hidden="true">→</b></span></div>
+      </div>
+    </a>
+
+    </div>
+  </main>
+
+  <footer class="site-footer-flat site-foot" id="site-foot">
+    <!-- Contact on the left; on the right, room for a signature with a wax
+         seal pressed over its corner (site-footer.js presses the seal each
+         time the footer scrolls into view). To add the signature, put an
+         <img> inside .foot-sign. -->
+    <div class="foot-card" id="foot-stamp-pad">
+      <div class="foot-contact">
+        <p class="foot-eyebrow">Get in touch</p>
+        <ul class="foot-links">
+          <li><span>Email</span><a href="mailto:sol16.rena@gmail.com">sol16.rena@gmail.com</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/solbee-lee-053358386/" target="_blank" rel="noopener">/in/solbee-lee</a></li>
+          <li><span>Instagram</span><a href="https://www.instagram.com/bee._.nus/" target="_blank" rel="noopener">@bee._.nus</a></li>
+          <li><span>Resume</span><a href="IMG_/Solbee-Lee-Resume.pdf" target="_blank" rel="noopener">PDF</a></li>
+        </ul>
+      </div>
+      <div class="foot-signed">
+        <div class="foot-sign" id="foot-sign"><!-- signature image goes here --></div>
+        <div class="foot-stamp-slot" id="foot-stamp-slot" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="foot-copy">&copy; 2026 Solbee Lee. All rights reserved.</p>
+  </footer>
+
+  <span class="compass" aria-hidden="true"><span></span></span>
+
+  <script src="jellies.js?v=20261127a"></script>
+  <script src="compass.js?v=20261127a"></script>
+  <script>
+    // Fit the live wordmark to the hero without changing its letter proportions.
+    const wordmark = document.querySelector('.wordmark');
+    const name = wordmark.firstElementChild;
+
+    function fitWordmark() {
+      const currentSize = parseFloat(getComputedStyle(wordmark).fontSize);
+      const textWidth = name.getBoundingClientRect().width;
+      if (textWidth > 0) {
+        const availableWidth = Math.floor(wordmark.getBoundingClientRect().width) - 2;
+        wordmark.style.fontSize = availableWidth / textWidth * currentSize + 'px';
+      }
+    }
+
+    fitWordmark();
+    new ResizeObserver(fitWordmark).observe(document.querySelector('.hero'));
+    document.fonts.ready.then(fitWordmark);
+  </script>
+  <script>
+    // Hero bio types itself out on arrival: role first, then the bio.
+    // The compass stays on screen the whole time. Screen readers get the
+    // full text straight away (aria-label); reduced motion skips the effect.
+    (function () {
+      const parts = [document.querySelector('.page-home .about .role'),
+                     document.querySelector('.page-home .about .bio')];
+      if (parts.some(el => !el) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const texts = parts.map(el => el.textContent);
+      parts.forEach((el, i) => {
+        el.setAttribute('aria-label', texts[i]);
+        el.innerHTML = '<span class="typed" aria-hidden="true"></span><span class="ghost" aria-hidden="true">' + el.innerHTML + '</span>';
+      });
+      let p = 0, i = 0;
+      function tick() {
+        const typed = parts[p].querySelector('.typed');
+        typed.classList.add('is-typing');
+        typed.textContent = texts[p].slice(0, ++i);
+        if (i < texts[p].length) return setTimeout(tick, p === 0 ? 45 : 22);
+        parts[p].textContent = texts[p];   // back to plain text, normal layout
+        if (++p < parts.length) { i = 0; return setTimeout(tick, 350); }
+      }
+      setTimeout(tick, 600);
+    })();
+  </script>
+  <script>
+    // Hero compass: draws the eight-point star, then animates the needle.
+    // Idle, it wanders a few degrees like a real compass settling; hovering
+    // or focusing a point swings it there with a little overshoot.
+    (function () {
+      const nav = document.querySelector('.hero-compass');
+      if (!nav) return;
+      const star = nav.querySelector('.hc-star');
+      const needle = nav.querySelector('.hc-needle');
+      const frame = nav.querySelector('.hc-frame');
+      const ns = 'http://www.w3.org/2000/svg';
+      // each point: two triangles (one hatched, one outline) from the centre
+      // the north point is longer and solid, so you can see where it points
+      [[0, 52, 7], [90, 38, 7], [180, 38, 7], [270, 38, 7], [45, 24, 5], [135, 24, 5], [225, 24, 5], [315, 24, 5]]
+        .forEach(([deg, len, w]) => {
+          const g = document.createElementNS(ns, 'g');
+          g.setAttribute('transform', 'rotate(' + deg + ')');
+          if (deg === 0) g.setAttribute('class', 'hc-north');
+          g.innerHTML = '<path class="hc-hatched" d="M0 0 L0 ' + -len + ' L' + -w + ' ' + -w + ' Z"/>' +
+                        '<path d="M0 0 L0 ' + -len + ' L' + w + ' ' + -w + ' Z"/>';
+          star.appendChild(g);
+        });
+      const calm = matchMedia('(prefers-reduced-motion: reduce)');
+      let angle = 0, speed = 0, target = null, wander = 0;
+      nav.querySelectorAll('.hc-point').forEach(point => {
+        const aim = () => { target = parseFloat(point.dataset.angle); nav.classList.add('is-aiming'); };
+        const free = () => { target = null; nav.classList.remove('is-aiming'); };
+        point.addEventListener('pointerenter', aim);
+        point.addEventListener('focus', aim);
+        point.addEventListener('pointerleave', free);
+        point.addEventListener('blur', free);
+      });
+      function step(now) {
+        requestAnimationFrame(step);
+        if (calm.matches) { needle.setAttribute('transform', 'rotate(0)'); return; }
+        const t = now / 1000;
+        // idle wander: two slow waves, a few degrees either side of north
+        wander = Math.sin(t * .7) * 5 + Math.sin(t * 1.9 + 1) * 2.2;
+        let goal = target === null ? wander : target;
+        // take the short way round
+        while (goal - angle > 180) goal -= 360;
+        while (goal - angle < -180) goal += 360;
+        speed += (goal - angle) * .06;
+        speed *= .82;
+        angle += speed;
+        needle.setAttribute('transform', 'rotate(' + angle.toFixed(2) + ')');
+        // the whole rose drifts very slightly too
+        frame.setAttribute('transform', 'rotate(' + (Math.sin(t * .4) * 1.2).toFixed(2) + ')');
+      }
+      requestAnimationFrame(step);
+    })();
+  </script>
+  <script src="tickets.js?v=20261127a"></script>
+  <script src="site-footer.js?v=20261127a"></script>
+
+</body>
+</html>

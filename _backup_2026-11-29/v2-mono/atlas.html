@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Solbee Lee — Atlas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="main.css?v=20261129a">
+  <style>
+    /* ══ ATLAS v2 (Nov 29, 2026) ════════════════════════════════
+       Monochrome digital chart after the INTERZONE reference.
+       Archive + Study with Me in one page. Stars → windows; the
+       intro is a window too (atlas.js). Right: 3D painting canvases.
+       ══════════════════════════════════════════════════════════ */
+    html, body.page-atlas { height: 100%; }
+    body.page-atlas { margin: 0; overflow: hidden; background: #0a0a0b; display: flex; flex-direction: column; }
+    .page-atlas .nav-topleft { position: relative; flex: none; background: #0a0a0b; border-bottom-color: rgba(255,255,255,.18); }
+    .at { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(200px, 17vw, 260px); }
+    .at-scroll { position: relative; min-width: 0; min-height: 0; display: flex; }
+    .at-map { flex: 1; position: relative; overflow: hidden; background: #0b0b0c; color: #e6e6e6; font-family: "Inter", sans-serif; }
+    .at-canvas { position: absolute; inset: 0; display: block; }
+    .at-stars, .at-windows { position: absolute; inset: 0; }
+    .at-stars { z-index: 2; pointer-events: none; }
+    .at-windows { z-index: 3; pointer-events: none; }
+    .at-windows.is-off { display: none; }
+
+    .at-tools { position: absolute; z-index: 4; right: 1rem; top: 1rem; }
+    .at-tools button { font: 400 .68rem/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: #ddd; background: rgba(10,10,11,.75); border: 1px solid rgba(255,255,255,.45); border-radius: 0; padding: .6rem .85rem; min-height: 34px; cursor: pointer; }
+    .at-tools button b { font-weight: 500; color: #fff; }
+    .at-tools button:hover, .at-tools button:focus-visible { background: #fff; color: #0b0b0c; outline: none; }
+    .at-tools button:hover b, .at-tools button:focus-visible b { color: #0b0b0c; }
+    .at-readout { position: absolute; z-index: 4; right: 1.1rem; bottom: 1rem; margin: 0; font: 300 clamp(.9rem, 1.3vw, 1.15rem)/1 "Inter", sans-serif; letter-spacing: .02em; color: rgba(255,255,255,.85); pointer-events: none; white-space: pre; }
+
+    .at-centre { position: absolute; z-index: 2; transform: translate(-50%, -50%); width: 34px; height: 34px; color: #fff; pointer-events: none; }
+    .at-isle { position: absolute; margin: 0; white-space: nowrap; pointer-events: none; }
+    .at-isle i { position: absolute; left: -2.6rem; top: .62em; width: 2.2rem; height: 1px; background: #fff; }
+    .at-isle i::before { content: ""; position: absolute; left: -3px; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+    .at-isle b { display: block; font: 300 clamp(1.3rem, 2vw, 1.9rem)/1 "Inter", sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #fff; }
+    .at-isle span { display: block; margin-top: .35rem; font: 400 .66rem/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+    .at-star { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; width: 36px; height: 36px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; display: grid; place-items: center; }
+    .at-star::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(255,255,255,0); transition: border-color .2s, inset .2s; }
+    .at-star svg { width: 18px; height: 18px; fill: currentColor; transition: transform .25s ease; }
+    .at-star span { position: absolute; left: 30px; top: 50%; transform: translateY(-50%); white-space: nowrap; font: 400 .7rem/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .04em; color: #0b0b0c; background: #fff; padding: .32rem .45rem; opacity: 0; transition: opacity .15s; pointer-events: none; }
+    .at-star:hover span, .at-star:focus-visible span { opacity: 1; }
+    .at-star:hover::before, .at-star:focus-visible::before, .at-star.is-open::before { border-color: #fff; inset: 4px; }
+    .at-star:hover svg { transform: rotate(45deg); }
+    .at-star.is-open svg { transform: scale(.8); }
+    .at-star:focus-visible { outline: none; }
+
+    .at-win { position: absolute; pointer-events: auto; width: clamp(240px, 19vw, 280px); background: rgba(12,12,13,.9); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,.55); border-radius: 0; color: #e6e6e6; overflow: hidden; }
+    .at-win.is-drag { border-color: #fff; }
+    .at-bar { display: flex; align-items: center; gap: .6rem; padding: .4rem .45rem .4rem .65rem; border-bottom: 1px solid rgba(255,255,255,.3); cursor: grab; user-select: none; touch-action: none; }
+    .at-win.is-drag .at-bar { cursor: grabbing; }
+    .at-dots { display: flex; gap: 4px; }
+    .at-dots i { width: 5px; height: 5px; border-radius: 50%; background: #fff; }
+    .at-wtitle { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 .62rem/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.75); }
+    .at-x { width: 24px; height: 24px; border: 1px solid rgba(255,255,255,.4); border-radius: 0; background: none; color: #fff; font-size: .95rem; line-height: 1; cursor: pointer; }
+    .at-x:hover, .at-x:focus-visible { background: #fff; color: #0b0b0c; outline: none; }
+    .at-shot { aspect-ratio: 2 / 1; background: #161617; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,.2); }
+    .at-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .at-shot.is-pixel img { object-fit: contain; image-rendering: pixelated; padding: .6rem; }
+    .at-gal { display: flex; gap: 4px; padding: 6px 8px 0; }
+    .at-gal button { flex: 1; aspect-ratio: 1; padding: 0; border: 1px solid rgba(255,255,255,.15); overflow: hidden; background: #161617; cursor: pointer; opacity: .55; }
+    .at-gal button.is-on, .at-gal button:hover { opacity: 1; border-color: #fff; }
+    .at-gal img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .at-wbody { padding: .6rem .8rem .75rem; }
+    .at-wbody h2 { margin: 0; font: 500 1rem/1.2 "Inter", sans-serif; color: #fff; }
+    .at-wbody ul { margin: .45rem 0 0; padding: 0; list-style: none; counter-reset: p; }
+    .at-wbody li { counter-increment: p; display: grid; grid-template-columns: 1.6rem 1fr; font-size: .78rem; line-height: 1.4; color: rgba(230,230,230,.85); margin-top: .2rem; }
+    .at-wbody li::before { content: "0" counter(p); font: 400 .66rem/1.7 "IBM Plex Mono", ui-monospace, monospace; color: rgba(255,255,255,.5); }
+    .at-go { display: inline-block; margin-top: .55rem; font: 500 .8rem/1 "Inter", sans-serif; color: #fff; text-decoration: underline; text-underline-offset: .3em; }
+    .at-go:hover { text-decoration-thickness: 2px; }
+    .at-win--intro { width: clamp(280px, 26vw, 360px); }
+    .at-intro { padding: .9rem 1rem 1rem; }
+    .at-intro h1 { margin: 0; font: 300 clamp(2.6rem, 4.4vw, 3.8rem)/.95 "Inter", sans-serif; letter-spacing: .03em; text-transform: uppercase; color: #fff; }
+    .at-intro p { margin: .7rem 0 0; font-size: .86rem; line-height: 1.5; color: rgba(230,230,230,.82); }
+    .at-intro dl { margin: .9rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .3rem .8rem; border-top: 1px solid rgba(255,255,255,.25); padding-top: .7rem; font: 400 .68rem/1.3 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .04em; }
+    .at-intro dt { color: rgba(255,255,255,.55); text-transform: uppercase; }
+    .at-intro dd { margin: 0; color: #fff; }
+
+    /* right strip: 3D canvases */
+    .at-strip { background: #FAFAF7; color: #111; display: flex; flex-direction: column; min-height: 0; border-left: 1px solid #000; }
+    .at-strip-head { flex: none; display: flex; justify-content: space-between; align-items: baseline; padding: .95rem 1rem .7rem; border-bottom: 1px solid rgba(0,0,0,.15); }
+    .at-strip-head b { font: 500 .7rem/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .2em; text-transform: uppercase; }
+    .at-strip-head span { font: 400 .7rem/1 "IBM Plex Mono", ui-monospace, monospace; color: rgba(0,0,0,.55); }
+    .at-strip-hint { flex: none; margin: 0; padding: .45rem 1rem; font: 400 .64rem/1.3 "IBM Plex Mono", ui-monospace, monospace; color: rgba(0,0,0,.55); border-bottom: 1px solid rgba(0,0,0,.08); }
+    .at-strip-list { list-style: none; margin: 0; padding: .6rem .5rem 1.4rem; overflow-y: auto; flex: 1; scrollbar-width: thin; }
+    .cv { margin-bottom: .8rem; }
+    .cv-stage { position: relative; perspective: 900px; display: grid; place-items: center; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    .cv-stage.is-turning { cursor: grabbing; }
+    .cv-stage:focus-visible { outline: 1.5px solid #111; outline-offset: -2px; }
+    .cv-obj { --d: 14px; position: relative; width: var(--w, 160px); height: var(--h, 200px); transform-style: preserve-3d; }
+    .cv-f { position: absolute; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .cv-front { inset: 0; transform: translateZ(calc(var(--d) / 2)); box-shadow: 0 0 0 .5px rgba(0,0,0,.25); }
+    .cv-front img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    .cv-back { inset: 0; transform: rotateY(180deg) translateZ(calc(var(--d) / 2));
+      background:
+        repeating-linear-gradient(0deg, rgba(120,100,70,.08) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(90deg, rgba(120,100,70,.08) 0 1px, transparent 1px 3px),
+        #d8ccb5;
+      box-shadow: inset 0 0 0 9px #b48f5c, inset 0 0 0 10px rgba(80,55,25,.5), inset 0 0 14px 10px rgba(60,40,15,.25); }
+    .cv-bar { position: absolute; background: #b48f5c; box-shadow: 0 0 0 1px rgba(80,55,25,.45); }
+    .cv-bar--h { left: 9px; right: 9px; top: 50%; height: 8px; margin-top: -4px; }
+    .cv-bar--v { top: 9px; bottom: 9px; left: 50%; width: 8px; margin-left: -4px; }
+    .cv-label { position: absolute; left: 18%; right: 18%; bottom: 14%; background: #fff; padding: .4rem .5rem; box-shadow: 0 1px 2px rgba(0,0,0,.25); transform: rotate(-2deg); font-size: .62rem; line-height: 1.3; color: #222; }
+    .cv-label b { display: block; font-weight: 600; }
+    .cv-label i { display: block; font-style: normal; color: #555; }
+    .cv-label em { display: block; margin-top: .25rem; font: italic 400 .7rem/1 Georgia, serif; color: #1a3a8a; }
+    .cv-r, .cv-l { top: 0; width: var(--d); height: var(--h); left: calc((var(--w) - var(--d)) / 2); background-image: linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.25)), var(--img); background-size: auto, var(--w) var(--h); }
+    .cv-r { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); background-position: 0 0, right 0 top 0; }
+    .cv-l { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); background-position: 0 0, left 0 top 0; }
+    .cv-t, .cv-b { left: 0; height: var(--d); width: var(--w); top: calc((var(--h) - var(--d)) / 2); background-image: linear-gradient(rgba(0,0,0,.18), rgba(0,0,0,.18)), var(--img); background-size: auto, var(--w) var(--h); }
+    .cv-t { transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); background-position: 0 0, left 0 top 0; }
+    .cv-b { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); background-position: 0 0, left 0 bottom 0; }
+    .cv-stage::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: 4px; height: 10px; background: radial-gradient(closest-side, rgba(0,0,0,.22), transparent); pointer-events: none; }
+    .cv-cap { margin: .15rem .5rem 0; text-align: center; }
+    .cv-cap b { display: block; font: 500 .78rem/1.25 "Inter", sans-serif; }
+    .cv-cap i { display: block; font: normal 400 .64rem/1.35 "IBM Plex Mono", ui-monospace, monospace; color: rgba(0,0,0,.6); }
+
+    .at-lb { position: fixed; inset: 0; z-index: 9998; display: none; align-items: center; justify-content: center; background: rgba(8,8,9,.92); padding: 3rem 4rem; }
+    .at-lb.open { display: flex; }
+    .at-lb figure { margin: 0; max-width: 100%; max-height: 100%; display: flex; flex-direction: column; align-items: center; }
+    .at-lb img { max-width: 100%; max-height: calc(100vh - 9rem); object-fit: contain; }
+    .at-lb figcaption { margin-top: .8rem; color: rgba(255,255,255,.75); font-size: .9rem; }
+    .at-lb figcaption b { color: #fff; font-weight: 500; }
+    .at-lb figcaption span { font: 400 .7rem/1 "IBM Plex Mono", ui-monospace, monospace; margin-left: .6rem; color: rgba(255,255,255,.5); }
+    .at-lb button { position: absolute; background: none; border: 1px solid rgba(255,255,255,.4); color: #fff; border-radius: 0; min-width: 44px; height: 44px; font-size: 1.1rem; cursor: pointer; }
+    .at-lb button:hover, .at-lb button:focus-visible { background: #fff; color: #000; outline: none; }
+    .at-lb-x { top: 1rem; right: 1rem; }
+    .at-lb-prev { left: 1rem; top: 50%; }
+    .at-lb-next { right: 1rem; top: 50%; }
+
+    @media (max-width: 820px) {
+      body.page-atlas { overflow: auto; height: auto; display: block; }
+      .at { display: block; }
+      .at-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .at-map { flex: none; width: 900px; height: min(100svh, 700px); min-height: 600px; }
+      .at-tools, .at-readout { display: none; }
+      .at-star span { opacity: 1; font-size: .64rem; padding: .2rem .35rem; }
+      .at-isle span { display: none; }
+      .at-win { position: fixed; left: .6rem !important; right: .6rem; bottom: .6rem; top: auto !important; width: auto; max-height: 70svh; overflow-y: auto; z-index: 50 !important; }
+      .at-strip { border-left: 0; border-top: 1px solid #000; }
+      .at-strip-list { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; overflow: visible; }
+      .at-lb { padding: 3.5rem 1rem; }
+      .at-lb-prev, .at-lb-next { top: auto; bottom: 1rem; }
+    }
+    .at-mobile-head { display: none; position: absolute; z-index: 4; left: 1rem; top: 1rem; pointer-events: none; }
+    @media (max-width: 820px) { .at-mobile-head { display: block; } }
+    .at-mobile-head h1 { margin: 0; font: 300 2.6rem/1 "Inter", sans-serif; letter-spacing: .03em; text-transform: uppercase; color: #fff; }
+    .at-mobile-head p { margin: .4rem 0 0; font: 400 .7rem/1.3 "IBM Plex Mono", monospace; color: rgba(255,255,255,.75); }
+
+    .cafe-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(8, 10, 12, 0.85);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: clamp(0.75rem, 3vw, 2rem);
+    }
+    .cafe-modal.open { display: flex; }
+    .cafe-modal-panel {
+      position: relative;
+      width: min(1440px, 97%);
+      height: min(920px, 96vh);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      background: none;
+    }
+    .cafe-modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0;
+      background: none;
+      flex-wrap: wrap;
+    }
+    .cafe-modal-tabs { display: flex; gap: 0.4rem; }
+    .cafe-modal-tab {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(244, 246, 243, 0.7);
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--hairline-on-dark);
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .cafe-modal-tab:hover { color: var(--porcelain); }
+    .cafe-modal-tab.active {
+      background: var(--porcelain);
+      border-color: var(--porcelain);
+      color: #111;
+    }
+    .cafe-modal-close {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--porcelain);
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--hairline-on-dark);
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .cafe-modal-close:hover { background: rgba(244, 246, 243, 0.12); }
+    .cafe-modal-body {
+      position: relative; flex: 1; background: #0d2535;
+      border-radius: 10px; overflow: hidden;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+    }
+    .cafe-modal-body iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .cafe-modal-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(244, 246, 243, 0.5);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+    @media (max-width: 600px) {
+      .cafe-modal-tab, .cafe-modal-close { font-size: 0.66rem; padding: 0.4rem 0.75rem; }
+    }
+  </style>
+</head>
+
+<body class="page-atlas">
+
+  <nav class="nav-topleft" aria-label="Primary">
+    <a href="index.html">Projects</a>
+    <a href="atlas.html" aria-current="page">Atlas</a>
+    <a href="about.html">About me</a>
+    <a href="IMG_/Solbee-Lee-Resume.pdf" class="nav-resume" target="_blank" rel="noopener">Resume</a>
+  </nav>
+
+  <!-- ATLAS — Archive and Study with Me, merged (Nov 29, 2026).
+       Map, stars and windows: atlas.js (edit ITEMS there). Paintings: the
+       CANVASES list in atlas.js. Play pieces open in the popup below. -->
+  <main class="at">
+    <div class="at-scroll">
+    <section class="at-map" aria-label="Chart of side projects and archive">
+      <canvas class="at-canvas" aria-hidden="true"></canvas>
+      <div class="at-mobile-head"><h1>Atlas</h1><p>Swipe the chart → · tap a star</p></div>
+      <svg class="at-centre" viewBox="-12 -12 24 24" style="left:33%;top:50%" aria-hidden="true"><path d="M0 -12 L1.6 -1.6 L12 0 L1.6 1.6 L0 12 L-1.6 1.6 L-12 0 L-1.6 -1.6 Z" fill="currentColor"/><circle r="4.2" fill="none" stroke="currentColor" stroke-width=".7"/></svg>
+      <div class="at-stars"></div>
+      <div class="at-windows"></div>
+      <div class="at-tools"><button type="button" id="at-toggle" aria-pressed="true">Windows <b>on</b></button></div>
+      <p class="at-readout" id="at-readout" aria-hidden="true">42° 16′ 51.0″ N  /  83° 44′ 54.0″ W</p>
+    </section>
+    </div>
+
+    <aside class="at-strip" aria-label="Paintings">
+      <div class="at-strip-head"><b>Canvases</b><span class="at-strip-count"></span></div>
+      <p class="at-strip-hint">Drag a canvas to turn it · click to view</p>
+      <ul class="at-strip-list"></ul>
+    </aside>
+  </main>
+
+  <template id="at-intro-tpl">
+    <div class="at-intro">
+      <h1>Atlas</h1>
+      <p>Everything off the main route: side projects, play pieces and graphic work. Each star is a project; click one to open it. Paintings hang on the right.</p>
+      <dl><dt>Stars</dt><dd>13 projects</dd><dt>Canvases</dt><dd>17 works</dd><dt>Regions</dt><dd>Product · Play · Graphic</dd></dl>
+    </div>
+  </template>
+
+  <div class="at-lb" role="dialog" aria-modal="true" aria-label="Painting">
+    <figure><img src="" alt=""><figcaption></figcaption></figure>
+    <button type="button" class="at-lb-x" aria-label="Close">×</button>
+    <button type="button" class="at-lb-prev" aria-label="Previous painting">←</button>
+    <button type="button" class="at-lb-next" aria-label="Next painting">→</button>
+  </div>
+
+  <div class="cafe-modal" id="cafe-modal" role="dialog" aria-modal="true" aria-label="Rainy Cafe">
+    <div class="cafe-modal-panel">
+      <div class="cafe-modal-bar">
+        <div class="cafe-modal-tabs" role="tablist" aria-label="Rainy Cafe pages">
+          <button class="cafe-modal-tab" role="tab" data-page="1">Start</button>
+          <button class="cafe-modal-tab" role="tab" data-page="2">Menu</button>
+          <button class="cafe-modal-tab" role="tab" data-page="3">Study</button>
+        </div>
+        <button class="cafe-modal-close" id="cafe-modal-close" aria-label="Close Rainy Cafe">Close ✕</button>
+      </div>
+      <div class="cafe-modal-body">
+        <div class="cafe-modal-loading" id="cafe-modal-loading">Loading…</div>
+        <iframe id="cafe-modal-frame" title="Rainy Cafe" src="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Play popup (from the old Study with Me page): Rainy Cafe keeps its
+    // Start / Menu / Study tabs; single-page pieces hide them.
+    (function () {
+      var modal = document.getElementById('cafe-modal'), frame = document.getElementById('cafe-modal-frame');
+      var loading = document.getElementById('cafe-modal-loading'), closeBtn = document.getElementById('cafe-modal-close');
+      var tabs = modal.querySelectorAll('.cafe-modal-tab'), tabsWrap = modal.querySelector('.cafe-modal-tabs');
+      var opener = null;
+      function setActiveTab(page) { tabs.forEach(function (t) { t.classList.toggle('active', Number(t.dataset.page) === Number(page)); }); }
+      window.addEventListener('message', function (e) {
+        var d = e.data; if (!d || d.source !== 'rainy-cafe' || d.type !== 'page') return;
+        setActiveTab(d.page); loading.style.display = 'none';
+      });
+      frame.addEventListener('load', function () { if (frame.src && frame.src.indexOf('about:blank') < 0) loading.style.display = 'none'; });
+      window.openPlay = function (src, label, showTabs) {
+        opener = document.activeElement;
+        modal.classList.add('open'); modal.setAttribute('aria-label', label);
+        frame.title = label; closeBtn.setAttribute('aria-label', 'Close ' + label);
+        tabsWrap.style.visibility = showTabs ? 'visible' : 'hidden';
+        loading.style.display = 'flex'; if (showTabs) setActiveTab(1);
+        frame.src = src; closeBtn.focus();
+      };
+      function closeModal() { modal.classList.remove('open'); frame.src = 'about:blank'; loading.style.display = 'flex'; if (opener) opener.focus(); }
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          setActiveTab(tab.dataset.page);
+          if (frame.contentWindow) frame.contentWindow.postMessage({ source: 'study-with-me', type: 'goto', page: Number(tab.dataset.page) }, '*');
+        });
+      });
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+    })();
+  </script>
+  <script src="atlas.js?v=20261129b"></script>
+</body>
+</html>

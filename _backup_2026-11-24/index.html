@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Solbee Lee — Projects</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Urbanist:wght@800;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Cormorant+Garamond:wght@500&display=swap">
+    <link rel="stylesheet" href="main.css">
+</head>
+
+<body class="page-home">
+
+  <!-- HERO — the Codex prototype (solbee-header): full dark water, nav at
+       the top, "diving deep into the waters" top left, role and bio bottom
+       right, the name across the bottom (fitWordmark, script below).
+       Water and moon jellyfish: jellies.js. Cursor needle: compass.js.
+       Compass rose (top right): "HERO COMPASS" below. -->
+  <header class="hero" id="hero-panel">
+    <canvas class="water" aria-hidden="true"></canvas>
+    <nav class="navigation" aria-label="Primary">
+      <a href="index.html" aria-current="page">Projects</a>
+      <a href="study.html">Study with Me</a>
+      <a href="about.html">About me</a>
+      <a href="archive.html">Archive</a>
+      <a href="IMG_/Solbee-Lee-Resume.pdf" class="nav-resume" target="_blank" rel="noopener">Resume</a>
+    </nav>
+
+    <div class="hero-content">
+      <div class="about" id="about" tabindex="-1">
+        <p class="role">UX &amp; product designer</p>
+        <p class="bio">Studying UX Design and Art &amp; Design at the University of Michigan. Based in the Bay Area.</p>
+      </div>
+    </div>
+
+    <!-- HERO COMPASS (Nov 22) — a line-art compass rose in the top-right of
+         the water. Its four points are links: N LinkedIn, E Email, S and W
+         two projects. The star (the needle) wanders a little like a real
+         compass and swings to whichever point you hover. The labels stay
+         put so they're easy to click. Script: "Hero compass" below; styles:
+         main.css, "HOME HERO — COMPASS". It fades in after the bio types
+         (hero-links class). -->
+    <nav class="hero-links hero-compass" aria-label="Contact and featured projects">
+      <svg class="hc-rose" viewBox="-100 -100 200 200" aria-hidden="true">
+        <defs>
+          <pattern id="hc-hatch" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="2.4" stroke="currentColor" stroke-width=".7"/>
+          </pattern>
+        </defs>
+        <g class="hc-frame">
+          <!-- north–south axis: arrowhead north, ring and diamond south -->
+          <line x1="0" y1="-90" x2="0" y2="-46"/><line x1="0" y1="46" x2="0" y2="88"/>
+          <path d="M0 -97 L-3.2 -88 L0 -90.5 L3.2 -88 Z" class="hc-fill"/>
+          <circle cx="0" cy="-84" r="1.3"/><circle cx="0" cy="84" r="1.3"/>
+          <path d="M0 89 L-1.8 92.5 L0 96 L1.8 92.5 Z"/>
+          <!-- east–west axis: fletching east, dashed tail west -->
+          <line x1="44" y1="0" x2="86" y2="0"/><line x1="-46" y1="0" x2="-78" y2="0"/>
+          <line x1="-81" y1="0" x2="-84" y2="0"/><line x1="-87" y1="0" x2="-89" y2="0"/>
+          <circle cx="88" cy="0" r="1.3"/>
+          <path d="M90 -3 L93 0 L90 3 M93 -3 L96 0 L93 3 M96 -3 L99 0 L96 3"/>
+          <!-- quarter arc, north to east, with dotted ends -->
+          <path d="M0 -50 A50 50 0 0 1 50 0"/>
+          <circle cx="-4" cy="-50" r=".7" class="hc-fill"/><circle cx="-7" cy="-50" r=".7" class="hc-fill"/>
+          <circle cx="50" cy="4" r=".7" class="hc-fill"/><circle cx="50" cy="7" r=".7" class="hc-fill"/>
+          <!-- outer arc, west to south, with ticks; hatched band inside it -->
+          <path d="M-62 0 A62 62 0 0 0 0 62"/>
+          <path d="M-62 0 m-2 0 l4 0" transform="rotate(-15)"/>
+          <path d="M-62 0 m-2 0 l4 0" transform="rotate(-30)"/><path d="M-62 0 m-2 0 l4 0" transform="rotate(-60)"/>
+          <path d="M-48 0 A48 48 0 0 0 0 48 L0 42 A42 42 0 0 1 -42 0 Z" fill="url(#hc-hatch)"/>
+        </g>
+        <!-- the needle: an eight-point star, each point half hatched -->
+        <g class="hc-needle">
+          <g class="hc-star"></g>
+        </g>
+      </svg>
+      <a class="hc-point hc-n" href="https://www.linkedin.com/in/solbee-lee-053358386/" target="_blank" rel="noopener" data-angle="0"><b>N</b>LinkedIn</a>
+      <a class="hc-point hc-e" href="mailto:sol16.rena@gmail.com" data-angle="90"><b>E</b>Email</a>
+      <a class="hc-point hc-s" href="case_nd.html" data-angle="180"><b>S</b>01 ND</a>
+      <a class="hc-point hc-w" href="case_eunara.html" data-angle="270"><b>W</b>02 비나리</a>
+    </nav>
+
+    <h1 class="wordmark" aria-label="Solbee Lee"><span aria-hidden="true">SOLB<i class="e">e</i><i class="e">e</i> L<i class="e">e</i><i class="e">e</i></span></h1>
+  </header>
+
+  <a class="project-jump" href="#projects-section">
+    <span class="down" aria-hidden="true"></span>
+    View projects
+  </a>
+
+  <!-- SELECTED WORK (Nov 22, late) — replaces the ship's-log list. Every
+       project shows its image straight away. Project ND gets a full-width
+       spread with numbered notes on its cover; Vinted and MuzTime sit side
+       by side; 비나리 and the Jellyfish is a shorter entry; the Playground
+       link ends the section. A blue route runs down the left margin with a
+       dot at each title that fills as the project comes into view or its
+       link gets focus. Script: "Selected work" below; styles: main.css,
+       "HOME — SELECTED WORK". -->
+  <main class="sw" id="projects-section">
+    <div class="sw-head">
+      <h2 class="sw-title">Selected work</h2>
+      <svg class="sw-rose" viewBox="-40 -40 80 80" aria-hidden="true">
+        <circle r="18"/><line x1="0" y1="-34" x2="0" y2="34"/><line x1="-34" y1="0" x2="34" y2="0"/>
+        <path d="M0 -28 L5 -5 L0 0 Z" class="sw-fill"/><path d="M0 -28 L-5 -5 L0 0 Z"/><path d="M0 28 L5 5 L0 0 Z"/><path d="M0 28 L-5 5 L0 0 Z" class="sw-fill"/>
+        <text y="-36">N</text>
+      </svg>
+    </div>
+
+    <div class="sw-list">
+      <div class="sw-route" aria-hidden="true"><span class="sw-route-line"></span></div>
+
+      <!-- 01 ND — the big spread -->
+      <article class="sw-entry sw-entry--lead" id="work-nd">
+        <span class="sw-dot" aria-hidden="true"></span>
+        <div class="sw-text">
+          <p class="sw-no">01</p>
+          <h3 class="sw-name">Project ND</h3>
+          <p class="sw-role">Solo design and prototyping · Personal prototype</p>
+          <p class="sw-desc">I designed a homework companion that shows one question at a time, restated in plain words, with hints only when asked.</p>
+          <ol class="sw-notes">
+            <li>The worksheet's original wording stays visible.</li>
+            <li>A plain-language version, always free.</li>
+            <li>Hints on request, in four steps.</li>
+          </ol>
+          <p class="sw-proof">Working prototype · paused by choice</p>
+          <a class="sw-link" href="case_nd.html">Read the Project ND case study<span aria-hidden="true"> →</span></a>
+        </div>
+        <figure class="sw-cover sw-cover--nd">
+          <img src="IMG_/ND/nd-cover.jpg" alt="Project ND: a homework question shown as written and in plain words, a chat with the student, and hint buttons" loading="lazy">
+          <i class="sw-pin" style="left:93%;top:14%">1</i>
+          <i class="sw-pin" style="left:93%;top:29%">2</i>
+          <i class="sw-pin" style="left:76%;top:87%">3</i>
+        </figure>
+      </article>
+
+      <!-- 02 + 03 — a pair -->
+      <div class="sw-pair">
+        <article class="sw-entry" id="work-vinted">
+          <span class="sw-dot" aria-hidden="true"></span>
+          <figure class="sw-cover sw-cover--vinted">
+            <img src="IMG_/UIUX/vinted-cover.jpg" alt="Vinted redesign: pick two hoodie listings, then compare price, condition, reviews and shipping side by side" loading="lazy">
+            <span class="sw-ring" style="left:68.5%;top:62.5%" aria-hidden="true"></span>
+            <figcaption>Reviews and shipping, side by side: teal marks the stronger listing.</figcaption>
+          </figure>
+          <div class="sw-text">
+            <p class="sw-no">02</p>
+            <h3 class="sw-name">Vinted Redesign</h3>
+            <p class="sw-role">Heuristic evaluation and interaction design · Course project</p>
+            <p class="sw-desc">I documented 23 issues in Vinted's buying flow and proposed three redesigns for finding, comparing and trusting listings.</p>
+            <p class="sw-proof">23 issues · 3 proposals</p>
+            <a class="sw-link" href="case_vinted.html">Read the Vinted case study<span aria-hidden="true"> →</span></a>
+          </div>
+        </article>
+
+        <article class="sw-entry" id="work-muztime">
+          <span class="sw-dot" aria-hidden="true"></span>
+          <figure class="sw-cover sw-cover--muz" data-step="work">
+            <div class="sw-phones">
+              <img class="sw-work" src="IMG_/muztime/my-04-active-work.png" alt="MuzTime work screen: red WORK label, 45 seconds, music at 80%" loading="lazy">
+              <img class="sw-rest" src="IMG_/muztime/my-05-rest.png" alt="MuzTime rest screen: green REST label, 5 seconds, music at 35%" loading="lazy">
+            </div>
+            <svg class="sw-wave" viewBox="0 0 300 54" preserveAspectRatio="none" aria-hidden="true">
+              <path class="sw-wave-vol" d="M0 10 H120 L135 36 H215 L230 10 H300"/>
+              <line class="sw-playhead" x1="0" y1="0" x2="0" y2="54"/>
+            </svg>
+            <figcaption><span>Work · 80%</span><span>Rest · 35%</span><button type="button" class="sw-play" aria-pressed="false">Play the switch</button></figcaption>
+          </figure>
+          <div class="sw-text">
+            <p class="sw-no">03</p>
+            <h3 class="sw-name">MuzTime</h3>
+            <p class="sw-role">Product design · Browser prototype and mobile design</p>
+            <p class="sw-desc">I designed an interval timer around the link between workout states and music: the song pauses the timer, and rest turns the music down.</p>
+            <p class="sw-proof">Simulated prototype · 8 mobile screens</p>
+            <a class="sw-link" href="case_muztime.html">Read the MuzTime case study<span aria-hidden="true"> →</span></a>
+          </div>
+        </article>
+      </div>
+
+      <!-- 04 — shorter entry -->
+      <article class="sw-entry sw-entry--short" id="work-binari">
+        <span class="sw-dot" aria-hidden="true"></span>
+        <figure class="sw-cover sw-cover--duo">
+          <img src="IMG_/eunara/eunara-front.png" alt="비나리, a pixel-art character" loading="lazy">
+          <img class="sw-pixel" src="IMG_/eunara/idle_blink.png" alt="The jellyfish pet, a pixel-art moon jellyfish" loading="lazy">
+        </figure>
+        <div class="sw-text">
+          <p class="sw-no">04</p>
+          <h3 class="sw-name">비나리 and the Jellyfish</h3>
+          <p class="sw-role">Interaction and character design · Concept</p>
+          <p class="sw-desc">Two desktop companions: an AI partner for unfinished thoughts, and a hand-drawn jellyfish pet that reacts to what you're doing.</p>
+          <a class="sw-link" href="case_eunara.html">Read the case study<span aria-hidden="true"> →</span></a>
+        </div>
+      </article>
+
+      <a class="sw-more" href="study.html">
+        <span class="sw-more-label">Playground</span>
+        <b>Making the Living Atlas, Rainy Cafe, Still Water</b>
+        <span>Side projects and the making of this site<span aria-hidden="true"> →</span></span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer-flat site-foot" id="site-foot">
+    <!-- Contact on the left; on the right, room for a signature with a wax
+         seal pressed over its corner (site-footer.js presses the seal each
+         time the footer scrolls into view). To add the signature, put an
+         <img> inside .foot-sign. -->
+    <div class="foot-card" id="foot-stamp-pad">
+      <div class="foot-contact">
+        <p class="foot-eyebrow">Get in touch</p>
+        <ul class="foot-links">
+          <li><span>Email</span><a href="mailto:sol16.rena@gmail.com">sol16.rena@gmail.com</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/solbee-lee-053358386/" target="_blank" rel="noopener">/in/solbee-lee</a></li>
+          <li><span>Instagram</span><a href="https://www.instagram.com/bee._.nus/" target="_blank" rel="noopener">@bee._.nus</a></li>
+          <li><span>Resume</span><a href="IMG_/Solbee-Lee-Resume.pdf" target="_blank" rel="noopener">PDF</a></li>
+        </ul>
+      </div>
+      <div class="foot-signed">
+        <div class="foot-sign" id="foot-sign"><!-- signature image goes here --></div>
+        <div class="foot-stamp-slot" id="foot-stamp-slot" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="foot-copy">&copy; 2026 Solbee Lee. All rights reserved.</p>
+  </footer>
+
+  <span class="compass" aria-hidden="true"><span></span></span>
+
+  <script src="jellies.js"></script>
+  <script src="compass.js"></script>
+  <script>
+    // Fit the live wordmark to the hero without changing its letter proportions.
+    const wordmark = document.querySelector('.wordmark');
+    const name = wordmark.firstElementChild;
+
+    function fitWordmark() {
+      const currentSize = parseFloat(getComputedStyle(wordmark).fontSize);
+      const textWidth = name.getBoundingClientRect().width;
+      if (textWidth > 0) {
+        const availableWidth = Math.floor(wordmark.getBoundingClientRect().width) - 2;
+        wordmark.style.fontSize = availableWidth / textWidth * currentSize + 'px';
+      }
+    }
+
+    fitWordmark();
+    new ResizeObserver(fitWordmark).observe(document.querySelector('.hero'));
+    document.fonts.ready.then(fitWordmark);
+  </script>
+  <script>
+    // Hero bio types itself out on arrival: role first, then the bio,
+    // then the compass fades in. Screen readers get the
+    // full text straight away (aria-label); reduced motion skips the effect.
+    (function () {
+      const parts = [document.querySelector('.page-home .about .role'),
+                     document.querySelector('.page-home .about .bio')];
+      const links = document.querySelector('.page-home .hero-links');
+      if (parts.some(el => !el) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const texts = parts.map(el => el.textContent);
+      parts.forEach((el, i) => {
+        el.setAttribute('aria-label', texts[i]);
+        el.innerHTML = '<span class="typed" aria-hidden="true"></span><span class="ghost" aria-hidden="true">' + el.innerHTML + '</span>';
+      });
+      links.classList.add('is-waiting');
+      let p = 0, i = 0;
+      function tick() {
+        const typed = parts[p].querySelector('.typed');
+        typed.classList.add('is-typing');
+        typed.textContent = texts[p].slice(0, ++i);
+        if (i < texts[p].length) return setTimeout(tick, p === 0 ? 45 : 22);
+        parts[p].textContent = texts[p];   // back to plain text, normal layout
+        if (++p < parts.length) { i = 0; return setTimeout(tick, 350); }
+        links.classList.remove('is-waiting');
+      }
+      setTimeout(tick, 600);
+    })();
+  </script>
+  <script>
+    // Hero compass: draws the eight-point star, then animates the needle.
+    // Idle, it wanders a few degrees like a real compass settling; hovering
+    // or focusing a point swings it there with a little overshoot.
+    (function () {
+      const nav = document.querySelector('.hero-compass');
+      if (!nav) return;
+      const star = nav.querySelector('.hc-star');
+      const needle = nav.querySelector('.hc-needle');
+      const frame = nav.querySelector('.hc-frame');
+      const ns = 'http://www.w3.org/2000/svg';
+      // each point: two triangles (one hatched, one outline) from the centre
+      // the north point is longer and solid, so you can see where it points
+      [[0, 52, 7], [90, 38, 7], [180, 38, 7], [270, 38, 7], [45, 24, 5], [135, 24, 5], [225, 24, 5], [315, 24, 5]]
+        .forEach(([deg, len, w]) => {
+          const g = document.createElementNS(ns, 'g');
+          g.setAttribute('transform', 'rotate(' + deg + ')');
+          if (deg === 0) g.setAttribute('class', 'hc-north');
+          g.innerHTML = '<path class="hc-hatched" d="M0 0 L0 ' + -len + ' L' + -w + ' ' + -w + ' Z"/>' +
+                        '<path d="M0 0 L0 ' + -len + ' L' + w + ' ' + -w + ' Z"/>';
+          star.appendChild(g);
+        });
+      const calm = matchMedia('(prefers-reduced-motion: reduce)');
+      let angle = 0, speed = 0, target = null, wander = 0;
+      nav.querySelectorAll('.hc-point').forEach(point => {
+        const aim = () => { target = parseFloat(point.dataset.angle); nav.classList.add('is-aiming'); };
+        const free = () => { target = null; nav.classList.remove('is-aiming'); };
+        point.addEventListener('pointerenter', aim);
+        point.addEventListener('focus', aim);
+        point.addEventListener('pointerleave', free);
+        point.addEventListener('blur', free);
+      });
+      function step(now) {
+        requestAnimationFrame(step);
+        if (calm.matches) { needle.setAttribute('transform', 'rotate(0)'); return; }
+        const t = now / 1000;
+        // idle wander: two slow waves, a few degrees either side of north
+        wander = Math.sin(t * .7) * 5 + Math.sin(t * 1.9 + 1) * 2.2;
+        let goal = target === null ? wander : target;
+        // take the short way round
+        while (goal - angle > 180) goal -= 360;
+        while (goal - angle < -180) goal += 360;
+        speed += (goal - angle) * .06;
+        speed *= .82;
+        angle += speed;
+        needle.setAttribute('transform', 'rotate(' + angle.toFixed(2) + ')');
+        // the whole rose drifts very slightly too
+        frame.setAttribute('transform', 'rotate(' + (Math.sin(t * .4) * 1.2).toFixed(2) + ')');
+      }
+      requestAnimationFrame(step);
+    })();
+  </script>
+  <script>
+    // Selected work: the route's dots fill as each project comes into view
+    // (or its link gets focus), and MuzTime's cover can play the work → rest
+    // switch on request.
+    (function () {
+      const entries = [...document.querySelectorAll('.sw-entry')];
+      if (!entries.length) return;
+      if ('IntersectionObserver' in window) {
+        const seen = new IntersectionObserver(list => list.forEach(e => {
+          if (e.isIntersecting) e.target.classList.add('is-reached');
+        }), { rootMargin: '0px 0px -35% 0px' });
+        entries.forEach(el => seen.observe(el));
+      } else entries.forEach(el => el.classList.add('is-reached'));
+      entries.forEach(el => {
+        const link = el.querySelector('.sw-link');
+        if (!link) return;
+        link.addEventListener('focus', () => el.classList.add('is-reached', 'is-focus'));
+        link.addEventListener('blur', () => el.classList.remove('is-focus'));
+      });
+
+      const cover = document.querySelector('.sw-cover--muz');
+      const play = cover && cover.querySelector('.sw-play');
+      if (!play) return;
+      const head = cover.querySelector('.sw-playhead');
+      let raf = null;
+      function stop() {
+        cancelAnimationFrame(raf); raf = null;
+        cover.dataset.step = 'work'; head.setAttribute('x1', 0); head.setAttribute('x2', 0);
+        play.setAttribute('aria-pressed', 'false'); play.textContent = 'Play the switch';
+      }
+      play.addEventListener('click', () => {
+        if (raf) return stop();
+        play.setAttribute('aria-pressed', 'true'); play.textContent = 'Stop';
+        const start = performance.now(), dur = 6000;
+        (function step(now) {
+          const p = ((now - start) % dur) / dur, x = p * 300;
+          head.setAttribute('x1', x); head.setAttribute('x2', x);
+          cover.dataset.step = x > 127 && x < 222 ? 'rest' : 'work';
+          raf = requestAnimationFrame(step);
+        })(start);
+      });
+    })();
+  </script>
+  <script src="site-footer.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Solbee Lee — Project ND Case Study</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="main.css?v=20261127a">
+</head>
+
+<body class="page-case page-nd">
+
+  <!-- NAV -->
+  <nav class="nav-topleft" aria-label="Primary">
+    <a href="index.html">Projects</a>
+    <a href="study.html">Study with Me</a>
+    <a href="about.html">About me</a>
+    <a href="archive.html">Archive</a>
+    <a href="IMG_/Solbee-Lee-Resume.pdf" class="nav-resume" target="_blank" rel="noopener">Resume</a>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <header class="archive-hero">
+    <div class="archive-hero-text">
+      <a href="index.html" class="archive-hero-back" id="case-back-link">← Back to Projects</a>
+      <p class="archive-hero-eyebrow">Personal / Family Project · UX/UI Design</p>
+      <h1>Project ND</h1>
+      <p class="archive-hero-desc">An AI-assisted homework app that helps students reason instead of just finishing, built around my younger brother.</p>
+      <div class="archive-meta">
+        <span class="archive-pill"><strong>Role</strong> Designer · Builder</span>
+        <span class="archive-pill"><strong>Timeline</strong> Sept 24, 2026 – Present</span>
+        <span class="archive-pill"><strong>Stack</strong> Claude, Gemini</span>
+        <span class="archive-pill"><strong>Skills</strong> Interaction Design · AI-Assisted Development · Prototyping</span>
+        <span class="archive-pill"><strong>Status</strong> Paused by choice</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── MAIN CONTAINER ── -->
+  <main class="archive-main">
+    <div class="archive-container">
+      <div class="archive-body">
+
+        <!-- 01 WHY I BUILT THIS -->
+        <section class="archive-section">
+          <p class="archive-section-label">01 — Homework gap</p>
+
+          <div class="archive-section-desc">
+            <p>ND supports reasoning, sentence formation and independent learning for neurodivergent students. It started as a homework helper and became a study of how guided questions can build understanding instead of just finished work. It breaks real assignments into small steps, then uses plain language, hints and redirection so students form their own answers.</p>
+            <p>I built it around my younger brother's needs, so it's also an exercise in designing for one person's way of thinking.</p>
+          </div>
+
+          <div class="archive-two-col">
+            <div class="archive-card">
+              <h3>Answers or dependence</h3>
+              <p>When my brother asks for help, he either gets the answer or ends up leaning on long guidance. Neither builds understanding, homework turns into finishing for a grade, and daily one-on-one help wears out both of us. The question: can technology help without doing the thinking for him?</p>
+            </div>
+            <div class="archive-card">
+              <h3>Support, not answers</h3>
+              <p>A tool that breaks assignments into small steps and nudges reasoning with prompts, tiered hints and redirection, never answers. Goals: stronger reasoning and sentences, less overload, less parent supervision.</p>
+            </div>
+          </div>
+
+          <figure class="nd-motion">
+            <video id="nd-motion-video" class="nd-motion-video" src="IMG_/ND/nd-motion.mp4" poster="IMG_/ND/nd-motion-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Screen recording of the Project ND prototype in use"></video>
+            <figcaption class="nd-pages-strip-caption">The prototype in use, at 1.5x speed.</figcaption>
+          </figure>
+        </section>
+
+        <!-- 02 HOW IT WORKS -->
+        <section class="archive-section">
+          <p class="archive-section-label">02 — One at a time</p>
+          <div class="nd-how-grid">
+            <div class="nd-how-text">
+              <p>Paste the homework in. The app's job is pacing: one question, restated plainly, with help only as needed.</p>
+              <div class="nd-how-steps">
+                <div class="archive-card">
+                  <h3>Step 01 — Paste It In</h3>
+                  <p>The whole assignment goes in as is.</p>
+                </div>
+                <div class="archive-card">
+                  <h3>Step 02 — One at a Time</h3>
+                  <p>It splits the set and shows one question in plain language.</p>
+                </div>
+                <div class="archive-card">
+                  <h3>Step 03 — A Hint If He's Stuck</h3>
+                  <p>Hints appear only when he asks, each giving a little more, never just the answer.</p>
+                </div>
+                <div class="archive-card">
+                  <h3>Step 04 — His Part</h3>
+                  <p>He answers in his own words. The app checks that every part is covered, not the exact wording.</p>
+                </div>
+              </div>
+            </div>
+            <figure class="nd-how-shot nd-chat-mock" aria-hidden="true">
+              <div class="nd-chat-topbar">
+                <span class="nd-chat-app">Homework Companion</span>
+                <span class="nd-chat-meta">US History · Reconstruction sources · Sep 8</span>
+                <span class="nd-chat-tokens">12 tokens</span>
+              </div>
+              <div class="nd-chat-body">
+                <p class="nd-chat-qlabel">Question 3</p>
+                <div class="nd-chat-ascard">
+                  <span class="nd-chat-card-label">As written on your worksheet</span>
+                  <p>Drawing on the primary source excerpt, evaluate the extent to which Freedmen's Bureau schools altered educational access in the postbellum South, and account for the resistance such institutions encountered.</p>
+                </div>
+                <div class="nd-chat-plaincard">
+                  <span class="nd-chat-card-label">In plain words · always shown, never costs a hint</span>
+                  <p>Using the excerpt, say how much the Freedmen's Bureau schools changed who could get an education. Then say why some people pushed back against them.</p>
+                </div>
+                <div class="nd-chat-thread">
+                  <div class="nd-chat-msg nd-chat-msg-assistant nd-chat-anim-1">Start with the first part only. In the excerpt, what does the writer say about who was able to attend the schools?</div>
+                  <div class="nd-chat-msg nd-chat-msg-user nd-chat-anim-2">it says adults came at night after work and kids in the day so basically everyone could go which wasnt possible before because it was illegal to teach them</div>
+                  <div class="nd-chat-msg nd-chat-msg-assistant nd-chat-anim-3">You have the first part covered — adults at night, children in the day, and it was against the law before. The second part is still open: why some people in the South pushed back.</div>
+                  <div class="nd-chat-typing nd-chat-typing-1"><span></span><span></span><span></span></div>
+                </div>
+                <div class="nd-chat-hintbar">
+                  <span class="nd-chat-hint-chip">1 Where to look</span>
+                  <span class="nd-chat-hint-chip">2 Narrow it down</span>
+                  <span class="nd-chat-hint-chip">3 Walk me through it</span>
+                  <span class="nd-chat-hint-chip">4 Answer + explain</span>
+                </div>
+              </div>
+              <div class="nd-chat-inputbar">
+                <span class="nd-chat-input-fake">Type your answer, or ask me anything about this question.</span>
+                <span class="nd-chat-send">&#10148;</span>
+              </div>
+            </figure>
+          </div>
+
+          <!-- Guardian View (inside 02) -->
+          <p class="nd-session-summary-label" style="margin-top: 2.5rem;">Guardian View · what a parent sees</p>
+          <div class="nd-session-summary" aria-hidden="true">
+            <p class="nd-session-summary-label">Tonight, Question by Question</p>
+            <div class="nd-session-grid">
+              <div class="nd-session-q nd-level-0"><span class="nd-session-q-num">Q1</span><span class="nd-session-q-level">Level 0</span><span class="nd-session-q-tier">No hints</span></div>
+              <div class="nd-session-q nd-level-1"><span class="nd-session-q-num">Q2</span><span class="nd-session-q-level">Level 1</span><span class="nd-session-q-tier">Where to look</span></div>
+              <div class="nd-session-q nd-level-0"><span class="nd-session-q-num">Q3</span><span class="nd-session-q-level">Level 0</span><span class="nd-session-q-tier">No hints</span></div>
+              <div class="nd-session-q nd-level-2"><span class="nd-session-q-num">Q4</span><span class="nd-session-q-level">Level 2</span><span class="nd-session-q-tier">Narrow it down</span></div>
+              <div class="nd-session-q nd-level-3"><span class="nd-session-q-num">Q5</span><span class="nd-session-q-level">Level 3</span><span class="nd-session-q-tier">Walked through</span></div>
+              <div class="nd-session-q nd-level-1"><span class="nd-session-q-num">Q6</span><span class="nd-session-q-level">Level 1</span><span class="nd-session-q-tier">Where to look</span></div>
+              <div class="nd-session-q nd-level-4"><span class="nd-session-q-num">Q7</span><span class="nd-session-q-level">Level 4</span><span class="nd-session-q-tier">Answer + explain</span></div>
+              <div class="nd-session-q nd-level-0"><span class="nd-session-q-num">Q8</span><span class="nd-session-q-level">Level 0</span><span class="nd-session-q-tier">No hints</span></div>
+            </div>
+            <p class="nd-session-summary-note">Darker means he stopped earlier on the ladder. Level 4 is a fine place to stop.</p>
+          </div>
+          <p>A parent view of weekly progress, sticking points and how much help each question took, so parents step in where needed instead of supervising everything.</p>
+          <div class="archive-card nd-parent-note">
+            <h3>What It Shows</h3>
+            <p>Trends, not a play-by-play.</p>
+          </div>
+        </section>
+
+        <!-- 03 IDEATION -->
+        <section class="archive-section">
+          <p class="archive-section-label">03 — Three rethinks</p>
+          <div class="nd-how-steps">
+            <div class="archive-card">
+              <h3>Phase 01 — Homework helper</h3>
+              <p>Split pasted homework into single questions, done one at a time.</p>
+            </div>
+            <div class="archive-card">
+              <h3>Phase 02 — Reasoning</h3>
+              <p>Splitting alone didn't teach anything. The focus moved to explaining reasoning and building answers, with mistakes redirected toward the concept instead of revealed.</p>
+            </div>
+            <div class="archive-card">
+              <h3>Phase 03 — Scaffolding and language</h3>
+              <p>Beyond homework: supporting language and working memory during overload. The bigger question: how can AI give personal support without replacing the student's own thinking?</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 DESIGN & PROTOTYPING -->
+        <section class="archive-section">
+          <p class="archive-section-label">04 — Hint ladder</p>
+          <p>I prototyped directly in Claude, iterating through prompts on layout, interactions and what was technically possible, instead of a design-then-build handoff.</p>
+          <div class="archive-card">
+            <h3>Design Principles</h3>
+            <ul class="archive-bullets">
+              <li><strong>Progressive disclosure:</strong> one question at a time.</li>
+              <li><strong>Language simplification:</strong> plainer wording, same meaning.</li>
+              <li><strong>Scaffolded reasoning:</strong> small hints toward their own answer.</li>
+              <li><strong>Constructive redirection:</strong> rethink, rather than "wrong."</li>
+              <li><strong>Contextual learning:</strong> real homework from real classes.</li>
+            </ul>
+          </div>
+          <p class="nd-after-card">I tested it with material from different subjects:</p>
+          <ul class="archive-bullets">
+            <li><strong>English / ELA</strong></li>
+          </ul>
+
+          <!-- TODO (Bee): the "why" and trade-off lines below are written from what the mockup shows.
+               Replace with your own reasoning where it differs. -->
+          <div class="archive-two-col">
+            <div class="archive-card">
+              <h3>Plain Language, Original Kept</h3>
+              <p>Each question shows as written and in plain words, free. A restatement can drift from the teacher's meaning, so the original stays beside it.</p>
+            </div>
+            <div class="archive-card">
+              <h3>Hints on Request, in Four Tiers</h3>
+              <p>Help escalates only on request: where to look, narrow it down, walk through, then the answer with why. A stuck student may not ask, so even the last tier is framed as normal.</p>
+            </div>
+            <div class="archive-card">
+              <h3>A Chat-Style Thread</h3>
+              <p>A chat responds to his actual words, but invites endless back-and-forth, the dependency I wanted to avoid. So every reply points back to what's still open.</p>
+            </div>
+            <div class="archive-card">
+              <h3>Coverage Over Wording</h3>
+              <p>Answers are checked for coverage, not phrasing. Judging coverage takes real interpretation, and I couldn't properly evaluate it.</p>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- 05 GOING FORWARD -->
+        <section class="archive-section">
+          <p class="archive-section-label">05 — On pause</p>
+          <p>ND showed me the gap between a working AI interface and a learning experience that actually builds understanding. AI let me prototype past my coding skills, but not implement or evaluate the adaptive behavior I wanted.</p>
+          <p>I also couldn't tell whether it improved comprehension or just made homework easier. So I paused ND rather than grow it without a way to measure that. I'll return with stronger coding and research skills, and real user testing.</p>
+          <div class="archive-card">
+            <h3>What's Next</h3>
+            <ul class="archive-bullets">
+              <li>How neurodivergent learners process multi-step tasks.</li>
+              <li>Whether the hint ladder matches how they solve problems.</li>
+              <li>Restructuring questions, not just tuning hints.</li>
+            </ul>
+          </div>
+          <div class="archive-card">
+            <h3>Key Takeaway</h3>
+            <p>Accessibility isn't making tasks easier. It's the right support, so people can do them on their own.</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="site-footer-flat">
+    <p>&copy; 2026 Solbee Lee. All rights reserved.</p>
+  </footer>
+
+  <!-- ── LIGHTBOX MODAL ── -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close image viewer">&#x2715;</button>
+    <button class="lightbox-prev" id="lightbox-prev" aria-label="Previous image">←</button>
+    <button class="lightbox-next" id="lightbox-next" aria-label="Next image">→</button>
+    <div class="lightbox-content">
+      <img src="" alt="" id="lightbox-img">
+      <p class="lightbox-title" id="lightbox-title"></p>
+    </div>
+  </div>
+
+  <script>
+    // ── Lightbox state ──
+    const lightbox      = document.getElementById('lightbox');
+    const lightboxImg   = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxClose = document.getElementById('lightbox-close');
+    const lightboxPrev  = document.getElementById('lightbox-prev');
+    const lightboxNext  = document.getElementById('lightbox-next');
+
+    let currentImages = [];
+    let currentIndex  = 0;
+
+    function openLightbox(images, index) {
+      currentImages = images;
+      currentIndex  = index;
+      updateLightbox();
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      lightboxClose.focus();
+      const multi = images.length > 1;
+      lightboxPrev.style.display = multi ? 'flex' : 'none';
+      lightboxNext.style.display = multi ? 'flex' : 'none';
+    }
+
+    function updateLightbox() {
+      const { src, title } = currentImages[currentIndex];
+      lightboxImg.src = src;
+      lightboxImg.alt = title;
+      lightboxTitle.textContent = currentImages.length > 1
+        ? `${title} (${currentIndex + 1} / ${currentImages.length})`
+        : title;
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+      lightboxImg.src = '';
+      currentImages = [];
+    }
+
+    lightboxPrev.addEventListener('click', (e) => {
+      e.stopPropagation();
+      currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+      updateLightbox();
+    });
+
+    lightboxNext.addEventListener('click', (e) => {
+      e.stopPropagation();
+      currentIndex = (currentIndex + 1) % currentImages.length;
+      updateLightbox();
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft'  && currentImages.length > 1) { currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length; updateLightbox(); }
+      if (e.key === 'ArrowRight' && currentImages.length > 1) { currentIndex = (currentIndex + 1) % currentImages.length; updateLightbox(); }
+    });
+
+    // ── Project ND screen recording: plays at 1.5x ──
+    (function () {
+      var v = document.getElementById('nd-motion-video');
+      if (!v) return;
+      function speed() { v.playbackRate = 1.5; }
+      speed();
+      v.addEventListener('loadedmetadata', speed);
+      v.addEventListener('play', speed);
+      // Some browsers reset the rate on loop; re-apply it.
+      v.addEventListener('seeked', speed);
+    })();
+  </script>
+
+  <script>
+    // "Back" link reflects wherever the visitor actually came from — Projects
+    // (index.html) or Archive (archive.html) — rather than a single hardcoded
+    // page, since every case study is reachable from both.
+    (function () {
+      var back = document.getElementById('case-back-link');
+      if (!back) return;
+      try {
+        if (document.referrer) {
+          var ref = new URL(document.referrer);
+          if (ref.origin === window.location.origin) {
+            var refFile = ref.pathname.split('/').pop() || 'index.html';
+            if (refFile === 'archive.html') {
+              back.setAttribute('href', 'archive.html');
+              back.textContent = '← Back to Archive';
+            }
+          }
+        }
+      } catch (e) { /* leave the default Projects link in place */ }
+    })();
+  </script>
+
+  <script>
+    // Opening a case study from a link (Projects, Archive) always starts at
+    // the top. Coming back with Back/Forward or a reload keeps the browser's
+    // remembered position, so a reader returns to where they left off.
+    (function () {
+      var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || null;
+      var type = nav ? nav.type : (performance.navigation && performance.navigation.type === 2 ? 'back_forward' : 'navigate');
+      if (type === 'navigate' && !location.hash) window.scrollTo(0, 0);
+    })();
+  </script>
+
+  <script src="case-toc.js?v=20261127a"></script>
+
+</body>
+</html>
