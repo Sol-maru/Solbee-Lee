@@ -12,3 +12,9 @@ HISTORY/
 Claude outputs/
 
 .DS_Store
+
+# Full-size source art for the Atlas; the site uses the compressed copies in IMG_/atlas/.
+IMG_/atlas/source/
+
+# Backups, retired files and old Claude outputs: kept on this Mac, never published.
+_archive/

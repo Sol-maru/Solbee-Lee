@@ -1,70 +1,121 @@
-// Atlas (v2, Nov 29): a monochrome digital chart after the "INTERZONE"
-// reference — cloudy grey terrain, a ruled panel grid with a few panels lit,
-// thin coastlines and rivers, crosshairs and coordinates. Rays leave the
-// centre star at equal angles, like meridians from a pole.
-// Each star is a mini project: click it for a window (drag the bar, ×
-// to close). The "Atlas" intro is a window too. "Windows" hides them all.
-// Paintings: 3D canvases in the right strip — drag to turn, click to view.
-// Edit ITEMS / CANVASES to add work. Styles: inline in atlas.html.
+// ATLAS (Dec 2, 2026) — a full-page chart, tilted in 3D, that you can drag
+// around and zoom. Everything sits on one big "world" plane:
+//   · islands for Product, Play and Graphic work, plus an archipelago of
+//     painting islands by medium (Acrylic, Watercolor, Drawing, Ink, Mixed)
+//   · stars = projects (open a window); frames = paintings (open the 3D
+//     canvas viewer, where works from the same project are grouped)
+// Edit ISLANDS / ITEMS / WORKS below. Styles: inline in atlas.html.
 (function () {
   const map = document.querySelector('.at-map');
   if (!map) return;
+  const view = map.querySelector('.at-view');
+  const world = map.querySelector('.at-world');
   const canvas = map.querySelector('.at-canvas');
   const ctx = canvas.getContext('2d');
   const layer = map.querySelector('.at-windows');
   const starsEl = map.querySelector('.at-stars');
   const mobile = matchMedia('(max-width: 820px)');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // the world plane, in pixels
+  const WW = 3600, WH = 2250;          // the drawn chart is 2560 × 1600
+  const TILT = 0, TURN = 0;             // flat 2D chart (set TILT to lean it back)
+
+  // Bee's drawn chart (IMG_/atlas/atlas-chart.jpg). Each island is a box on
+  // it, in % of the chart: [left, top, right, bottom]. The clock sits in the
+  // hollow of the crescent in the middle.
   const ISLANDS = {
-    product: { name: 'Product', sub: 'UX · apps · case studies', x: 75, y: 24, rx: 15, ry: 13, seed: 3, lab: [62, 6] },
-    play:    { name: 'Play', sub: 'interactive pieces', x: 17, y: 83, rx: 12, ry: 10, seed: 8, lab: [5, 67] },
-    graphic: { name: 'Graphic', sub: 'illustration · posters · type', x: 78, y: 74, rx: 12, ry: 13, seed: 5, lab: [70, 93] }
+    product:    { name: 'Product', sub: 'UX · case studies', box: [33.8, 26.6, 59.8, 67.9], seed: 3, lab: [46.64, 27.12], side: 'above' },   // the crescent
+    play:       { name: 'Play', sub: 'interactive pieces', box: [15, 24, 33, 54], seed: 8, lab: [24, 27.5], side: 'above' },
+    graphic:    { name: 'Graphic', sub: 'illustration · posters · type', box: [63, 5, 94, 32], seed: 5, lab: [86, 31], side: 'below' },
+    acrylic:    { name: 'Acrylic', sub: 'paintings', box: [51, 70, 96, 96], seed: 21, art: true, lab: [82.5, 58.56], side: 'above' },
+    mixed:      { name: 'Mixed media', sub: 'paintings', box: [64, 37, 80, 58], seed: 26, art: true, lab: [71.88, 37.31], side: 'above' },
+    drawing:    { name: 'Drawing', sub: 'observational studio', box: [3, 61, 36, 95], seed: 24, art: true, lab: [11, 64], side: 'above' },
+    watercolor: { name: 'Watercolor', sub: 'paintings', box: [53.5, 20.5, 59.5, 27.5], seed: 22, art: true, lab: [56.37, 18.81], side: 'above' },
+    ink:        { name: 'Ink', sub: 'calligraphy ink', box: [1, 1, 14, 48], seed: 23, art: true, lab: [5, 46], side: 'below' }   // the long island, top left
   };
-  const CENTRE = { x: 33, y: 50 };
+  Object.values(ISLANDS).forEach(isl => { isl.x = (isl.box[0] + isl.box[2]) / 2; isl.y = (isl.box[1] + isl.box[3]) / 2; });
+  const CENTRE = { x: 1355 / 2560 * 100, y: 825 / 1600 * 100 };   // the clock: centre of the largest empty circle inside the crescent's hollow (Bee's pick)
+  const CX = CENTRE.x / 100 * WW, CY = CENTRE.y / 100 * WH;
+  const PIECES = {}, BOX = {};
+  Object.entries(ISLANDS).forEach(([k, isl]) => {
+    const [a, b, c, d] = isl.box.map((v, i) => v / 100 * (i % 2 ? WH : WW));
+    BOX[k] = [a, b, c, d];
+    PIECES[k] = [[[a, b], [c, b], [c, d], [a, d]]];
+  });
+  const onIsle = (k, x, y) => inside(PIECES[k][0], x, y);
 
-  // stars can sit on an island or out in the water (no island needed)
+  // projects: stars that open a window. Stars can also sit in open water.
   const ITEMS = [
-    { id: 'nd', group: 'product', x: 67, y: 19, title: 'Project ND', tag: 'Web app · Case study', img: 'IMG_/ND/nd-cover.jpg',
+    { id: 'nd', main: true, group: 'product', x: 47.46, y: 66.5, title: 'Project ND', tag: 'Web app · Case study', img: 'IMG_/ND/nd-cover.jpg',
       points: ['One homework question at a time, restated in plain words', 'Four-step hints, only when asked', 'Built around my brother; paused by choice'],
-      href: 'case_nd.html', go: 'Read the case study', open: 'page', start: { left: 38, top: 3 } },
-    { id: 'vinted', group: 'product', x: 81, y: 15, title: 'Vinted Redesign', tag: 'Heuristic evaluation · Case study', img: 'IMG_/UIUX/vinted-cover.jpg',
+      href: 'case_nd.html', go: 'Read the case study', open: 'page', start: { left: 64, top: 4 } },
+    { id: 'vinted', main: true, group: 'product', x: 39.26, y: 34.62, title: 'Vinted Redesign', tag: 'Heuristic evaluation · Case study', img: 'IMG_/UIUX/vinted-cover.jpg',
       points: ['23 usability issues across all ten heuristics', 'Find → Compare → Trust redesigns', 'New sellers described neutrally, never flagged'],
-      href: 'case_vinted.html', go: 'Read the case study', open: 'page', start: { left: 77, top: 2 } },
-    { id: 'binari', group: 'product', x: 85, y: 30, title: '비나리 and the Jellyfish', tag: 'macOS companions · Case study', img: 'IMG_/eunara/eunara-front.png', pixel: true,
+      href: 'case_vinted.html', go: 'Read the case study', open: 'page', start: { left: 64, top: 50 } },
+    { id: 'binari', main: true, group: 'product', x: 39.18, y: 62.31, title: '비나리 and the Jellyfish', tag: 'macOS companions · Case study', img: 'IMG_/eunara/eunara-front.png', pixel: true,
       points: ['An AI partner for catching unfinished thoughts', 'A jellyfish pet with hand-drawn states, no AI', 'Opens from the Dock and never nudges'],
       href: 'case_eunara.html', go: 'Read the case study', open: 'page' },
-    { id: 'sweat', group: 'product', x: 73, y: 31, title: 'Sweat Pass', tag: 'Phone web app · Case study', img: 'IMG_/sweatpass/sp-cover.jpg',
+    { id: 'sweat', main: true, group: 'product', x: 38.01, y: 50.25, title: 'Sweat Pass', tag: 'Phone web app · Case study', img: 'IMG_/sweatpass/sp-cover.jpg',
       points: ['Every workout day fills a coffee cup', '3 cups earn a coffee, 6 a month a bubble tea', 'Goals and rewards you set yourself'],
       href: 'case_sweatpass.html', go: 'Read the case study', open: 'page' },
-    { id: 'atlas', group: 'product', x: 57, y: 43, title: 'Making the Living Atlas', tag: 'Making of · This site', img: 'IMG_/archive-history/s5-current-hero.jpg',
+    { id: 'atlas', group: 'product', x: 54.18, y: 65.25, title: 'Making the Living Atlas', tag: 'Making of · This site', img: 'IMG_/archive-history/s5-current-hero.jpg',
       points: ['Five rebuilds of this portfolio', 'Before-and-afters on navigation, hierarchy and identity', 'A one-minute skim test for the next one'],
       href: 'case_archive.html', go: 'Read it', open: 'page' },
 
-    { id: 'rainy', group: 'play', x: 10, y: 81, title: 'Rainy Cafe', tag: 'Interactive · Ambience', img: 'IMG_/rainy-cafe-thumb.jpg',
+    { id: 'rainy', main: true, group: 'play', x: 17.5, y: 43, title: 'Rainy Cafe', tag: 'Interactive · Ambience', img: 'IMG_/rainy-cafe-thumb.jpg',
       points: ['A rainy study café to sit in', 'Pomodoro timer keeps running between pages', 'Rain on the window, a fireplace, a quiet table'],
       href: 'rainy-cafe.html', go: 'Step inside', open: 'modal', tabs: true },
-    { id: 'still', group: 'play', x: 20, y: 90, title: 'Still Water', tag: 'Interactive · Ambience', img: 'IMG_/still-water-thumb.jpg',
+    { id: 'still', group: 'play', x: 15.2, y: 51, title: 'Still Water', tag: 'Interactive · Ambience', img: 'IMG_/still-water-thumb.jpg',
       points: ['A pixel-art lake at dusk', 'A plum branch that blooms and lets go', 'Breathing guide and a tunable rain, wind and water mix'],
       href: 'still-water.html', go: 'Step inside', open: 'modal' },
-    { id: 'ramen', group: 'play', x: 27, y: 85, title: '심해라면 Deep Sea Ramen', tag: 'Game · Pixel art', img: 'IMG_/deep-sea-ramen-thumb.jpg',
+    { id: 'muz', group: 'play', x: 22, y: 50.5, title: 'MuzTime', tag: 'Web app · Interval timer', img: 'IMG_/muztime/muztime-app.jpg',
+      points: ['My interval timer, playable here', 'Sound cues and a moving figure for work and rest', 'Workouts kept in a history calendar'],
+      href: 'muztime.html', go: 'Step inside', open: 'modal' },
+    { id: 'ramen', group: 'play', x: 24.5, y: 36, title: '심해라면 Deep Sea Ramen', tag: 'Game · Pixel art', img: 'IMG_/deep-sea-ramen-thumb.jpg',
       points: ['A ramen stall at the bottom of the sea', 'Boil, time and serve sea-creature customers', 'Shop for toppings and prep them on the board'],
       href: 'deep-sea-ramen/index.html', go: 'Play', open: 'modal' },
-    { id: 'muz', group: 'play', x: 35, y: 73, title: 'MuzTime', tag: 'Web app · Interval timer', img: 'IMG_/muztime/muztime-app.jpg',
-      points: ['My interval timer, playable here', 'Sound cues and a moving figure for work and rest', 'Workouts kept in a history calendar'],
-      href: 'muztime.html', go: 'Step inside', open: 'modal', start: { left: 40, top: 58 } },
 
-    { id: 'book', group: 'graphic', x: 70, y: 70, title: 'Children’s Book', tag: 'Illustration', img: 'IMG_/GRAPHIC/childrens-book-cover.jpg',
+    { id: 'book', group: 'graphic', x: 85.27, y: 15.44, title: 'Children’s Book', tag: 'Illustration', img: 'IMG_/GRAPHIC/childrens-book-cover.jpg',
       gallery: ['IMG_/storybook/page-01.jpg', 'IMG_/storybook/page-04.jpg', 'IMG_/storybook/page-07.jpg', 'IMG_/storybook/page-10.jpg'],
       points: ['Illustrated storybook, 12 pages'], href: 'IMG_/childrens-book-storybook-mock-up.pdf', go: 'Open the book', open: 'tab' },
-    { id: 'manga', group: 'graphic', x: 81, y: 66, title: 'Manga Cover Poster', tag: 'Graphic design', img: 'IMG_/GRAPHIC/Cover.jpg',
+    { id: 'manga', group: 'graphic', x: 82.54, y: 26.06, title: 'Manga Cover Poster', tag: 'Graphic design', img: 'IMG_/GRAPHIC/Cover.jpg',
       points: ['A study in digital drawing'] },
-    { id: 'bauhaus', group: 'graphic', x: 86, y: 79, title: 'Color Theory & Bauhaus', tag: 'Graphic design', img: 'IMG_/GRAPHIC/poster1.png',
+    { id: 'bauhaus', group: 'graphic', x: 75.27, y: 23.88, title: 'Color Theory & Bauhaus', tag: 'Graphic design', img: 'IMG_/GRAPHIC/poster1.png',
       gallery: ['IMG_/GRAPHIC/poster1.png', 'IMG_/GRAPHIC/poster2.png', 'IMG_/GRAPHIC/mood1.jpg', 'IMG_/GRAPHIC/mood2.jpg', 'IMG_/GRAPHIC/mood3.jpg'],
-      points: ['Practices in color, after the Bauhaus'], start: { left: 77, top: 41 } },
-    { id: 'letters', group: 'graphic', x: 62, y: 91, title: 'Letters', tag: 'Typography', img: 'IMG_/GRAPHIC/letter1.png',
+      points: ['Practices in color, after the Bauhaus'] },
+    { id: 'letters', group: 'graphic', x: 92.42, y: 15.62, title: 'Letters', tag: 'Typography', img: 'IMG_/GRAPHIC/letter1.png',
       gallery: ['IMG_/GRAPHIC/letter1.png', 'IMG_/GRAPHIC/letter2.png'], points: ['Two design sheets built from the alphabet'] },
-    { id: 'water', group: 'graphic', x: 94, y: 55, title: 'Water', tag: 'Movie poster', img: 'IMG_/GRAPHIC/water.jpg',
+    { id: 'water', group: 'graphic', x: 76.52, y: 10.56, title: 'Water', tag: 'Movie poster', img: 'IMG_/GRAPHIC/water.jpg',
       points: ['Poster for my senior-year capstone animation'] }
+  ];
+
+  // paintings and drawings. Works from the same project are one entry with
+  // several pieces; the viewer lets you flip between them. A piece with
+  // `back` is double-sided: turn the canvas around to see the other side.
+  // TODO(Bee): the islands are my best guess at each medium; move a work by
+  // changing its `isle`.
+  const F = 'IMG_/FINE/';
+  const WORKS = [
+    { id: 'w0736', isle: 'acrylic', x: 88.87, y: 59.5, title: '0736', pieces: [{ src: F + '0736.jpg', title: '0736' }] },
+    { id: 'wday', isle: 'acrylic', x: 62.34, y: 84.44, title: 'Day Series', note: 'The quiet rhythms of one day: light, stillness and time passing.',
+      pieces: [{ src: F + 'Hind-Light.jpg', title: 'Hind Light' }, { src: F + '@_Noon.jpg', title: '@_Noon' }, { src: F + 'Midnight-Blooms.jpg', title: 'Midnight Blooms' }] },
+    { id: 'wflower', isle: 'acrylic', x: 79.57, y: 68.44, title: 'until the last flower', note: 'Nature’s perseverance amid the monochrome of everyday life.',
+      pieces: [{ src: F + 'Until-the-last-Flower.jpg', title: 'until the last flower' }] },
+    { id: 'wgarden', isle: 'acrylic', x: 72.81, y: 86.0, title: 'gardening', note: 'Personal freedom against conformity, told with butterflies and flowers.',
+      pieces: [{ src: F + 'Gardening.jpg', title: 'gardening' }, { src: F + 'gardening_inverted.jpg', title: 'gardening (inverted)' }] },
+    { id: 'wstop', isle: 'acrylic', x: 93.28, y: 70.5, title: 'for it to stop', note: 'Pausing the relentless march of time.',
+      pieces: [{ src: F + 'for-it-to-stop.jpg', title: 'for it to stop' }] },
+    { id: 'wsansu', isle: 'watercolor', x: 54.65, y: 26.94, title: 'sansuhwa', note: 'A homage to Korean sansuhwa, mountain-water painting.',
+      pieces: [{ src: F + 'Sansuhwa.jpg', title: 'sansuhwa' }] },
+    { id: 'wsat', isle: 'ink', x: 11.68, y: 22.88, title: 'SATURATION 0:100', note: 'Calligraphy ink: life and death, with corals as the symbol.',
+      pieces: [{ src: F + 'SATURATION.jpg', title: 'SATURATION 0:100' }] },
+    { id: 'wobs', isle: 'drawing', x: 18.55, y: 85.94, title: 'Observational drawing', note: 'Practices from my observational drawing studio.',
+      pieces: [8, 9, 10, 11].map(n => ({ src: F + n + '.jpg', title: 'Observational drawing ' + (n - 7) })) },
+    { id: 'wneuro', isle: 'mixed', x: 67.19, y: 46.44, title: 'neuro_', note: 'Double-sided: the inner mind map of my neurodivergent brother. Turn it around.',
+      pieces: [{ src: F + 'neuro_typical.jpg', back: F + 'neuro_divergent.jpg', title: 'neuro_ (typical / divergent)' }] },
+    { id: 'wchoice', isle: 'mixed', x: 78.79, y: 52.62, title: 'choice', note: 'Two hands, a shared choice: Genesis and the forbidden fruit.',
+      pieces: [{ src: F + 'Choice.jpg', title: 'choice' }] }
   ];
 
   // ── terrain helpers ──────────────────────────────────────────
@@ -87,12 +138,23 @@
       return a + (b - a) * xf + (c - a) * yf + (a - b - c + d) * xf * yf;
     };
   }
-  function coast(isl, W, H, grow) {
-    const r = seeded(isl.seed), n = 120, pts = [], k = [r() * 6, r() * 6, r() * 6, r() * 6];
+  // island radii are in world pixels, centres in % of the world
+  // coastlines: many harmonics + bays + a little hand jitter, so they read
+  // as surveyed, crooked shores rather than blobs
+  function coast(isl, grow, n) {
+    const r = seeded(isl.seed); n = n || 460;
+    const H = [2, 3, 5, 7, 11, 17, 23, 31, 47, 67, 97].map(h => [h, r() * 6.283, .2 / Math.pow(h, .78) * (.6 + r() * .8)]);
+    const bays = Array.from({ length: 3 + (r() * 4 | 0) }, () => [r() * 6.283, .04 + r() * .07, .1 + r() * .22]);
+    const capes = Array.from({ length: 2 + (r() * 3 | 0) }, () => [r() * 6.283, .03 + r() * .05, .08 + r() * .14]);
+    const jit = Array.from({ length: n }, () => r() - .5), pts = [];
     for (let i = 0; i < n; i++) {
       const a = i / n * Math.PI * 2;
-      const w = 1 + .18 * Math.sin(a * 3 + k[0]) + .1 * Math.sin(a * 5 + k[1]) + .06 * Math.sin(a * 11 + k[2]) + .035 * Math.sin(a * 23 + k[3]);
-      pts.push([(isl.x + Math.cos(a) * isl.rx * w * grow) / 100 * W, (isl.y + Math.sin(a) * isl.ry * w * grow) / 100 * H]);
+      let w = 1;
+      H.forEach(([h, p, amp]) => { w += amp * Math.sin(a * h + p); });
+      bays.forEach(([a0, wd, dp]) => { const d = Math.atan2(Math.sin(a - a0), Math.cos(a - a0)); w -= dp * Math.exp(-(d / wd) * (d / wd)); });
+      capes.forEach(([a0, wd, dp]) => { const d = Math.atan2(Math.sin(a - a0), Math.cos(a - a0)); w += dp * Math.exp(-(d / wd) * (d / wd)); });
+      w += (jit[i] * .4 + jit[(i + 1) % n] * .3 + jit[(i + n - 1) % n] * .3) * .032;
+      pts.push([isl.x / 100 * WW + Math.cos(a) * isl.rx * w * grow, isl.y / 100 * WH + Math.sin(a) * isl.ry * w * grow]);
     }
     return pts;
   }
@@ -106,117 +168,239 @@
     return c;
   }
 
+
+  const isles = Object.values(ISLANDS);
+  // every star stands on its island: nudge any that fall in the water
+  const taken = [];
+  function settle(it, k) {
+    if (!PIECES[k]) return;
+    const ok = (x, y) => onIsle(k, x, y) && [0, 1, 2, 3, 4, 5].every(j => onIsle(k, x + Math.cos(j * 1.047) * 26, y + Math.sin(j * 1.047) * 26)) && taken.every(([a, b]) => Math.hypot(a - x, b - y) > 110);
+    let x = it.x / 100 * WW, y = it.y / 100 * WH;
+    if (ok(x, y)) { taken.push([x, y]); return; }
+    const [a, b, c, d] = BOX[k];
+    x = Math.max(a, Math.min(c, x)); y = Math.max(b, Math.min(d, y));
+    for (let r = 10; r < 900; r += 10) for (let t = 0; t < 24; t++) {
+      const X = x + Math.cos(t / 24 * 6.283) * r, Y = y + Math.sin(t / 24 * 6.283) * r;
+      if (ok(X, Y)) { it.x = X / WW * 100; it.y = Y / WH * 100; taken.push([X, Y]); return; }
+    }
+  }
+  const px = (it) => [it.x / 100 * WW, it.y / 100 * WH];
+
   function draw() {
-    const dpr = Math.min(2, devicePixelRatio || 1), W = map.clientWidth, H = map.clientHeight;
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-
-    // 1. cloudy terrain, drawn small and scaled up so it stays soft
-    const coasts = Object.values(ISLANDS).map(isl => coast(isl, W, H, 1));
-    const q = 4, tw = Math.ceil(W / q), th = Math.ceil(H / q);
-    const n1 = noiseField(11, 10, 8), n2 = noiseField(12, 26, 20), n3 = noiseField(13, 70, 52);
-    const tex = ctx.createImageData(tw, th);
-    for (let y = 0; y < th; y++) for (let x = 0; x < tw; x++) {
-      const u = x / tw, v = y / th;
-      const c = n1(u * 10, v * 8) * .55 + n2(u * 26, v * 20) * .3 + n3(u * 70, v * 52) * .15;
-      const land = coasts.some(p => inside(p, x * q, y * q));
-      const i = (y * tw + x) * 4;
-      // dark navy sea, slate-blue land
-      if (land) { tex.data[i] = 30 + c * 46; tex.data[i + 1] = 48 + c * 64; tex.data[i + 2] = 66 + c * 80; }
-      else { tex.data[i] = 5 + c * 12; tex.data[i + 1] = 15 + c * 26; tex.data[i + 2] = 24 + c * 36; }
-      tex.data[i + 3] = 255;
-    }
-    const off = document.createElement('canvas'); off.width = tw; off.height = th;
-    off.getContext('2d').putImageData(tex, 0, 0);
-    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(off, 0, 0, canvas.width, canvas.height);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    // 2. rays from the centre star at equal angles, and range circles
-    const cx = CENTRE.x / 100 * W, cy = CENTRE.y / 100 * H, far = Math.hypot(W, H);
-    for (let i = 0; i < 36; i++) {
-      const a = i / 36 * Math.PI * 2;
-      ctx.strokeStyle = i % 3 ? 'rgba(216,233,241,.08)' : 'rgba(216,233,241,.2)'; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * 30, cy + Math.sin(a) * 30); ctx.lineTo(cx + Math.cos(a) * far, cy + Math.sin(a) * far); ctx.stroke();
-    }
-    ctx.setLineDash([3, 6]); ctx.strokeStyle = 'rgba(216,233,241,.16)';
-    for (let r = 160; r < far; r += 160) { ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke(); }
-    ctx.setLineDash([]);
-
-    // 3. ruled panels: full-span rules, a few panels lit, one dotted
-    const XS = [.17, .46, .78], YS = [.19, .36, .58, .66, .87];
-    ctx.strokeStyle = 'rgba(216,233,241,.34)'; ctx.lineWidth = 1;
-    XS.forEach(f => { const x = Math.round(f * W) + .5; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); });
-    YS.forEach(f => { const y = Math.round(f * H) + .5; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); });
-    [[.46, .19, .78, .36, .1], [.78, .36, 1, .58, .07], [.17, .66, .46, .87, .05]].forEach(([x0, y0, x1, y1, a]) => {
-      ctx.fillStyle = 'rgba(216,233,241,' + a + ')'; ctx.fillRect(x0 * W, y0 * H, (x1 - x0) * W, (y1 - y0) * H);
-    });
-    ctx.fillStyle = 'rgba(216,233,241,.22)';
-    for (let x = .78 * W + 8; x < W - 4; x += 9) for (let y = .66 * H + 8; y < .87 * H - 4; y += 9) ctx.fillRect(x, y, 1, 1);
-    ctx.strokeStyle = 'rgba(216,233,241,.2)';
-    for (let i = 1; i < 4; i++) {
-      const x = (i / 4 * .17) * W + .5, y = (.66 + i / 4 * .21) * H + .5;
-      ctx.beginPath(); ctx.moveTo(x, .66 * H); ctx.lineTo(x, .87 * H); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(.17 * W, y); ctx.stroke();
-    }
-
-    // 4. coastlines and rivers
-    Object.values(ISLANDS).forEach((isl, k) => {
-      const pts = coasts[k];
-      path(coast(isl, W, H, 1.08)); ctx.strokeStyle = 'rgba(216,233,241,.18)'; ctx.stroke();
-      path(pts); ctx.strokeStyle = 'rgba(216,233,241,.85)'; ctx.lineWidth = 1.2; ctx.stroke(); ctx.lineWidth = 1;
-      const r = seeded(isl.seed * 7);
-      ctx.save(); path(pts); ctx.clip();
-      ctx.strokeStyle = 'rgba(216,233,241,.4)'; ctx.lineWidth = .8;
-      for (let n = 0; n < 9; n++) {
-        let x = (isl.x + (r() - .5) * isl.rx * 1.6) / 100 * W, y = (isl.y + (r() - .5) * isl.ry * 1.6) / 100 * H, a = r() * Math.PI * 2;
-        ctx.beginPath(); ctx.moveTo(x, y);
-        for (let s = 0; s < 40; s++) { a += (r() - .5) * .9; x += Math.cos(a) * 5; y += Math.sin(a) * 5; ctx.lineTo(x, y); }
-        ctx.stroke();
-      }
-      ctx.restore();
-    });
-
-    // 5. thin dotted lines joining each group's stars
-    ctx.strokeStyle = 'rgba(216,233,241,.4)'; ctx.setLineDash([1, 4]);
-    Object.keys(ISLANDS).forEach(k => {
-      ctx.beginPath();
-      ITEMS.filter(it => it.group === k).forEach((it, i) => { const x = it.x / 100 * W, y = it.y / 100 * H; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
-      ctx.stroke();
-    });
-    ctx.setLineDash([]);
-
-    // 6. crosshairs and small numbers
-    ctx.strokeStyle = 'rgba(216,233,241,.75)'; ctx.fillStyle = 'rgba(216,233,241,.6)';
-    ctx.font = '400 10px "IBM Plex Mono", ui-monospace, monospace';
-    [[.46, .58, '318, 87.8'], [.78, .19, ''], [.17, .36, '204, 12.4'], [.78, .87, '']].forEach(([fx, fy, t]) => {
-      const x = Math.round(fx * W) + .5, y = Math.round(fy * H) + .5;
-      ctx.beginPath(); ctx.moveTo(x - 8, y); ctx.lineTo(x + 8, y); ctx.moveTo(x, y - 8); ctx.lineTo(x, y + 8); ctx.stroke();
-      if (t) ctx.fillText(t, x + 10, y + 18);
-    });
+    const img = new Image();
+    img.onload = () => {
+      canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+      ctx.drawImage(img, 0, 0);
+      map.classList.add('is-ready');
+    };
+    img.src = 'IMG_/atlas/atlas-chart-paper.jpg';   // Bee's clean chart (source/atlas-chart-clean.jpeg) with the crescent enlarged 1.2×
   }
 
-  // ── island callouts and stars ─────────────────────────────────
-  Object.values(ISLANDS).forEach(isl => {
-    const el = document.createElement('p');
-    el.className = 'at-isle';
-    el.style.left = isl.lab[0] + '%'; el.style.top = isl.lab[1] + '%';
-    el.innerHTML = '<i aria-hidden="true"></i><b>' + isl.name + '</b><span>' + isl.sub + '</span>';
-    starsEl.appendChild(el);
+  // ── camera: the plane leans back, and you drag it around ────────
+  const cam = { x: WW * .47, y: WH * .52, s: 1 };
+  let SMIN = .6; const SMAX = 2;
+  // the chart is always bigger than the screen: even zoomed out you still pan
+  const minS = () => Math.max(map.clientWidth / WW, map.clientHeight / WH);       // locked: zoomed all the way out, the chart still fills the screen edge to edge
+  // start fully zoomed out; on a phone, fill the screen's height instead
+  // the whole chart can be seen when zoomed out; the first view is close up on the crescent and its clock
+  const fit = () => { SMIN = minS(); return Math.min(SMAX, Math.max(SMIN * 1.2, mobile.matches ? map.clientHeight / 1500 : map.clientWidth / 2490)); };
+  const home = () => ({ x: CX, y: CY, s: fit() });
+  function clamp() {
+    cam.s = Math.max(SMIN, Math.min(SMAX, cam.s));
+    // keep the chart under the whole screen: the edges never show
+    const hw = map.clientWidth / 2 / cam.s, hh = map.clientHeight / 2 / (cam.s * Math.cos(TILT * RAD));
+    cam.x = Math.max(Math.min(hw, WW / 2), Math.min(WW - Math.min(hw, WW / 2), cam.x));
+    cam.y = Math.max(Math.min(hh, WH / 2), Math.min(WH - Math.min(hh, WH / 2), cam.y));
+  }
+  function apply() {
+    clamp();
+    world.style.transform = 'rotateX(' + TILT + 'deg) rotateZ(' + TURN + 'deg) scale(' + cam.s.toFixed(4) + ') translate(' + (-cam.x).toFixed(1) + 'px,' + (-cam.y).toFixed(1) + 'px)';
+    // labels and stars stay a readable size as you zoom
+    world.style.setProperty('--inv', (1 / Math.pow(cam.s, .75)).toFixed(3));
+    world.style.setProperty('--untilt', -TILT + 'deg');
+    world.style.setProperty('--unturn', -TURN + 'deg');
+  }
+  const RAD = Math.PI / 180;
+  function toWorld(dx, dy) {
+    const x = dx / cam.s, y = dy / (cam.s * Math.cos(TILT * RAD)), t = -TURN * RAD;
+    return [x * Math.cos(t) - y * Math.sin(t), x * Math.sin(t) + y * Math.cos(t)];
+  }
+  let flight = 0;
+  function flyTo(tx, ty, ts, ms, ease) {
+    cancelAnimationFrame(flight);
+    const from = { ...cam }, t0 = performance.now(), dur = reduce ? 0 : (ms || 520);
+    const step = now => {
+      const k = dur ? Math.min(1, (now - t0) / dur) : 1, e = ease ? ease(k) : 1 - Math.pow(1 - k, 3);
+      cam.x = from.x + (tx - from.x) * e; cam.y = from.y + (ty - from.y) * e;
+      if (ts) cam.s = from.s + (ts - from.s) * e;
+      apply();
+      if (k < 1) flight = requestAnimationFrame(step);
+    };
+    flight = requestAnimationFrame(step);
+    return new Promise(res => setTimeout(res, dur + 30));
+  }
+
+  // drag to pan (with a little glide), wheel or pinch to zoom
+  const pts = new Map();
+  let pan = null, vel = [0, 0], glideRaf = 0, pinch = null;
+  view.addEventListener('pointerdown', e => {
+    if (e.target.closest('button, a')) return;
+    cancelAnimationFrame(glideRaf); cancelAnimationFrame(flight);
+    pts.set(e.pointerId, [e.clientX, e.clientY]);
+    view.setPointerCapture(e.pointerId);
+    if (pts.size === 2) {
+      const [a, b] = [...pts.values()];
+      pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), s: cam.s }; pan = null;
+    } else { pan = { x: e.clientX, y: e.clientY, t: performance.now() }; vel = [0, 0]; }
+    map.classList.add('is-panning');
   });
-  const starSVG = '<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -11 L1.8 -1.8 L11 0 L1.8 1.8 L0 11 L-1.8 1.8 L-11 0 L-1.8 -1.8 Z"/></svg>';
+  view.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pinch && pts.size === 2) {
+      const [a, b] = [...pts.values()];
+      cam.s = pinch.s * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d; apply(); return;
+    }
+    if (!pan) return;
+    const now = performance.now(), [wx, wy] = toWorld(e.clientX - pan.x, e.clientY - pan.y), dt = Math.max(1, now - pan.t);
+    cam.x -= wx; cam.y -= wy; apply();
+    vel = [wx / dt * 16, wy / dt * 16];
+    pan = { x: e.clientX, y: e.clientY, t: now };
+  });
+  const endPan = e => {
+    pts.delete(e.pointerId);
+    if (pts.size < 2) pinch = null;
+    if (pts.size) return;
+    map.classList.remove('is-panning');
+    if (pan && !reduce && Math.hypot(vel[0], vel[1]) > 1) {
+      const glide = () => { vel = [vel[0] * .92, vel[1] * .92]; cam.x -= vel[0]; cam.y -= vel[1]; apply(); if (Math.hypot(vel[0], vel[1]) > .3) glideRaf = requestAnimationFrame(glide); };
+      glideRaf = requestAnimationFrame(glide);
+    }
+    pan = null;
+  };
+  view.addEventListener('pointerup', endPan);
+  view.addEventListener('pointercancel', endPan);
+  view.addEventListener('wheel', e => {
+    e.preventDefault();
+    cancelAnimationFrame(glideRaf);
+    if (e.ctrlKey || Math.abs(e.deltaY) > Math.abs(e.deltaX) * 1.5 && e.deltaMode === 0 && Math.abs(e.deltaY) >= 40 || e.deltaMode === 1) {
+      cam.s *= Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0015));
+    } else {
+      const [wx, wy] = toWorld(e.deltaX, e.deltaY); cam.x += wx; cam.y += wy;
+    }
+    apply();
+  }, { passive: false });
+  view.addEventListener('keydown', e => {
+    const step = 60, map2 = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+    if (map2[e.key] && e.target === view) { e.preventDefault(); const [wx, wy] = toWorld(...map2[e.key]); cam.x += wx; cam.y += wy; apply(); }
+    if ((e.key === '+' || e.key === '=') && e.target === view) { cam.s *= 1.2; apply(); }
+    if (e.key === '-' && e.target === view) { cam.s /= 1.2; apply(); }
+  });
+  document.getElementById('at-zoom-in').addEventListener('click', () => flyTo(cam.x, cam.y, Math.min(SMAX, cam.s * 1.3), 260));
+  document.getElementById('at-zoom-out').addEventListener('click', () => flyTo(cam.x, cam.y, Math.max(SMIN, cam.s / 1.3), 260));
+  document.getElementById('at-home').addEventListener('click', () => { const h = home(); flyTo(h.x, h.y, h.s, 600); });
+
+  // ── things standing on the map ─────────────────────────────────
+  function stand(el, x, y) {          // x, y in % of the world
+    el.style.left = (x / 100 * WW) + 'px'; el.style.top = (y / 100 * WH) + 'px';
+    el.classList.add('at-bb');
+    starsEl.appendChild(el);
+    return el;
+  }
+
+  // ── the clock: antique hands, no rim, keeping Eastern time ─────
+  const clockEl = map.querySelector('.at-clock');
+  clockEl.style.left = CX + 'px'; clockEl.style.top = CY + 'px';
+  const timeEl = map.querySelector('.at-time');
+  const hands = { h: clockEl.querySelector('.ck-h'), m: clockEl.querySelector('.ck-m'), s: clockEl.querySelector('.ck-s') };
+  const est = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: false });
+  const handA = { h: 0, m: 0, s: 0 }, cur = { h: null, m: null, s: null }, spin = { h: 0, m: 0, s: 0 };
+  function readTime() {
+    const p = Object.fromEntries(est.formatToParts(new Date()).filter(x => x.type !== 'literal').map(x => [x.type, +x.value]));
+    const t = { h: (p.hour % 12) * 30 + p.minute * .5 + p.second / 120, m: p.minute * 6 + p.second * .1, s: p.second * 6 };
+    // always turn forwards, even across 12 and 60
+    ['h', 'm', 's'].forEach(k => { if (cur[k] === null) { handA[k] = cur[k] = t[k]; return; } let d = ((t[k] - handA[k]) % 360 + 360) % 360; if (d > 300) d -= 360; handA[k] += d; });
+    const hm = String(p.hour % 24).padStart(2, '0') + ':' + String(p.minute).padStart(2, '0');
+    clockEl.setAttribute('aria-label', 'Eastern time ' + hm);
+    timeEl.textContent = hm + ' ET';
+  }
+  readTime(); setInterval(readTime, 1000);
+  (function tick() {
+    ['h', 'm', 's'].forEach(k => {
+      if (reduce) cur[k] = handA[k];
+      else { spin[k] += (handA[k] - cur[k]) * .28; spin[k] *= .5; cur[k] += spin[k]; }   // a small spring: the tick
+      hands[k].style.transform = 'rotate(' + cur[k].toFixed(2) + 'deg)';
+    });
+    requestAnimationFrame(tick);
+  })();
+
+  Object.entries(ISLANDS).forEach(([key, isl]) => {
+    const el = document.createElement('p');
+    el.className = 'at-isle' + (isl.art ? ' at-isle--art' : '') + (isl.side === 'below' ? ' at-isle--below' : '');
+    const n = isl.art ? WORKS.filter(w => w.isle === key).reduce((t, w) => t + w.pieces.length, 0) : 0;
+    el.innerHTML = '<i aria-hidden="true"></i><b>' + isl.name + '</b><span>' + (isl.art ? n + (n === 1 ? ' work' : ' works') : isl.sub) + '</span>';
+    stand(el, isl.lab[0], isl.lab[1]);   // lab: a point on the island's coast; the dot sits there and the name rises above it (or hangs below)
+  });
+
+  const starSVG = '<img class="st" src="IMG_/atlas/star-four.webp" alt="" draggable="false">';
+  const sixSVG = '<img class="st" src="IMG_/atlas/star-six.webp" alt="" draggable="false">';
   const stars = {};
   ITEMS.forEach(it => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'at-star'; b.dataset.id = it.id;
-    b.style.left = it.x + '%'; b.style.top = it.y + '%';
+    b.type = 'button'; b.dataset.id = it.id;
+    b.className = 'at-star' + (it.main ? ' is-main' : '') + (it.group === 'product' ? ' lab-left' : '');   // crescent labels point away from the clock
     b.setAttribute('aria-label', it.title + ', open window');
-    b.innerHTML = starSVG + '<span>' + it.title + '</span>';
-    b.addEventListener('click', () => openWin(it, true));
-    starsEl.appendChild(b);
+    b.innerHTML = (it.main ? sixSVG : starSVG) + '<span>' + it.title + '</span>';
+    b.addEventListener('click', () => { if (b.classList.contains('is-open') && wins[it.id] && !wins[it.id].hidden) { wins[it.id].style.zIndex = ++z; return; } focusOn(it).then(() => snap(b, it)).then(() => openWin(it, true)); });
+    stand(b, it.x, it.y);
     stars[it.id] = b;
   });
+  async function focusOn(it) {
+    if (mobile.matches) return;
+    const [x, y] = px(it), mr = map.getBoundingClientRect(), sr = stars[it.id].getBoundingClientRect();
+    const sx = sr.left + sr.width / 2 - mr.left, sy = sr.top + sr.height / 2 - mr.top;
+    // bring the star to the middle-left, leaving room for its window
+    if (sx > mr.width * .3 && sx < mr.width * .6 && sy > mr.height * .3 && sy < mr.height * .72) return;
+    return flyTo(x + mr.width * .06 / cam.s, y, null, 460);
+  }
+
+  // paintings: small stars too; hovering shows the work (a stack if it's a group)
+  const frames = {};
+  WORKS.forEach(w => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'at-star is-art' + (w.pieces.length > 1 ? ' is-group' : ''); b.dataset.id = w.id;
+    b.setAttribute('aria-label', w.title + (w.pieces.length > 1 ? ', ' + w.pieces.length + ' works' : '') + ', open the canvas');
+    b.innerHTML = starSVG + '<span class="at-art-tip"><img src="' + w.pieces[0].src + '" alt="" loading="lazy" draggable="false"><b>' + w.title + (w.pieces.length > 1 ? ' <em>× ' + w.pieces.length + '</em>' : '') + '</b></span>';
+    b.addEventListener('click', () => focusOn(w).then(() => snap(b, w)).then(() => openViewer(w, 0)));
+    stand(b, w.x, w.y);
+    frames[w.id] = b; stars[w.id] = b;
+  });
+
+  // ── the snapshot: a targeting reticle locks onto the star, the shutter
+  // fires, then the window opens. Readouts are made up from the position.
+  const snapEl = map.querySelector('.at-snap');
+  const clock = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return p(d.getDate()) + ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getMonth()] + String(d.getFullYear()).slice(2) + '  ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); };
+  const ddm = (v, pos, neg) => { const a = Math.abs(v), d = Math.floor(a); return (v >= 0 ? pos : neg) + ' ' + String(d).padStart(3, '0') + '° ' + ((a - d) * 60).toFixed(3).padStart(6, '0') + '′'; };
+  function fix(it) {
+    const lat = 48 - it.y / 100 * 14, lon = -96 + it.x / 100 * 30;
+    const dx = it.x - CENTRE.x, dy = it.y - CENTRE.y, brg = (Math.atan2(dx, -dy) / RAD + 360) % 360;
+    return { lat: ddm(lat, 'N', 'S'), lon: ddm(lon, 'E', 'W'), rng: (Math.hypot(dx * WW, dy * WH) / 100 / 160).toFixed(1), brg: String(Math.round(brg)).padStart(3, '0') };
+  }
+  function snap(el, it) {
+    if (reduce) return Promise.resolve();
+    const mr = map.getBoundingClientRect(), r = (el.querySelector('.st') || el).getBoundingClientRect(), f = fix(it);
+    snapEl.style.left = (r.left + r.width / 2 - mr.left) + 'px'; snapEl.style.top = (r.top + r.height / 2 - mr.top) + 'px';
+    snapEl.querySelector('.at-snap-tgt').innerHTML = 'TGT  ' + it.title + '<br>' + f.lat + '<br>' + f.lon + '<br>RNG ' + f.rng + ' NM   BRG ' + f.brg + '°T';
+    snapEl.querySelector('.at-snap-time').textContent = clock();
+    snapEl.className = 'at-snap';
+    void snapEl.offsetWidth;
+    snapEl.classList.add('is-on');
+    return new Promise(res => {
+      setTimeout(() => { snapEl.classList.add('is-lock'); }, 380);
+      setTimeout(res, 620);
+      setTimeout(() => { snapEl.classList.add('is-out'); }, 1200);
+    });
+  }
 
   // ── windows ──────────────────────────────────────────────────
   const wins = {};
@@ -239,7 +423,7 @@
     const link = it.href ? '<a class="at-go" href="' + it.href + '"' + (it.open === 'tab' ? ' target="_blank" rel="noopener"' : '') + '>' + it.go + (it.open === 'tab' ? ' ↗' : ' →') + '</a>' : '';
     const w = frame(it.tag,
       '<div class="at-shot' + (it.pixel ? ' is-pixel' : '') + '"><img src="' + (it.gallery ? it.gallery[0] : it.img) + '" alt="' + it.title + '" loading="lazy"></div>' + gallery +
-      '<div class="at-wbody"><h2>' + it.title + '</h2><ul>' + it.points.map(p => '<li>' + p + '</li>').join('') + '</ul>' + link + '</div>', it.title);
+      '<p class="at-meta"></p><div class="at-wbody"><h2>' + it.title + '</h2><ul>' + it.points.map(p => '<li>' + p + '</li>').join('') + '</ul>' + link + '</div>', it.title);
     w.setAttribute('aria-label', it.title);
     w.querySelector('.at-x').addEventListener('click', () => closeWin(it.id));
     w.querySelectorAll('.at-gal button').forEach(g => g.addEventListener('click', () => {
@@ -256,8 +440,10 @@
     let left, top;
     if (!nearStar && it.start) { left = it.start.left / 100 * W; top = it.start.top / 100 * H; }
     else {
-      const sx = it.x / 100 * W, sy = it.y / 100 * H;
-      left = sx + 26 + ww > W - 8 ? sx - ww - 26 : sx + 26;
+      const mr = map.getBoundingClientRect(), sr = stars[it.id].getBoundingClientRect();
+      const lab = stars[it.id].querySelector('span'), lr = lab && getComputedStyle(lab).opacity !== '0' ? lab.getBoundingClientRect() : sr;
+      const sx = sr.left + sr.width / 2 - mr.left, sy = sr.top + sr.height / 2 - mr.top, rx = Math.max(sr.right, lr.right) - mr.left;
+      left = rx + 20 + ww > W - 8 ? sr.left - mr.left - ww - 20 : rx + 20;
       top = sy - wh / 2;
     }
     w.style.left = Math.max(8, Math.min(W - ww - 8, left)) + 'px';
@@ -270,6 +456,9 @@
     if (!w) w = wins[it.id] = build(it);
     w.hidden = false; w.style.zIndex = ++z;
     if (fresh || nearStar) place(w, it, nearStar);
+    const f = fix(it), m = w.querySelector('.at-meta');
+    if (m) m.innerHTML = '<span>' + f.lat + ' ' + f.lon + '</span><span>' + clock().slice(-8) + '</span>';
+    if (nearStar && !reduce) { w.classList.remove('is-snap'); void w.offsetWidth; w.classList.add('is-snap'); }
     stars[it.id].classList.add('is-open');
     setOn(true);
     if (nearStar) w.querySelector('.at-x').focus({ preventScroll: true });
@@ -294,6 +483,7 @@
     });
   }
 
+
   // the "Atlas" intro is a window of its own
   const introWin = frame('Atlas — index', document.getElementById('at-intro-tpl').innerHTML, 'the Atlas introduction');
   introWin.classList.add('at-win--intro');
@@ -308,7 +498,7 @@
     setOn(turningOn);
   });
   document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape' || document.querySelector('.cafe-modal.open, .at-lb.open')) return;
+    if (e.key !== 'Escape' || document.querySelector('.cafe-modal.open, .at-viewer.open')) return;
     const top = Object.values(wins).filter(w => !w.hidden).sort((a, b) => b.style.zIndex - a.style.zIndex)[0];
     if (top) top.querySelector('.at-x').click();
   });
@@ -317,115 +507,118 @@
   const readout = document.getElementById('at-readout');
   const dms = (v, pos, neg) => { const d = Math.abs(v), deg = Math.floor(d), m = Math.floor((d - deg) * 60), s = ((d - deg) * 3600 % 60).toFixed(1); return deg + '° ' + String(m).padStart(2, '0') + '′ ' + s.padStart(4, '0') + '″ ' + (v >= 0 ? pos : neg); };
   map.addEventListener('pointermove', e => {
-    const r = map.getBoundingClientRect(), u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
+    const r = map.getBoundingClientRect(), [wx, wy] = toWorld(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height * .55);
+    const u = (cam.x + wx) / WW, v = (cam.y + wy) / WH;
     readout.textContent = dms(48 - v * 14, 'N', 'S') + '  /  ' + dms(-96 + u * 30, 'E', 'W');
   });
 
-  let pending = 0;
-  new ResizeObserver(() => { cancelAnimationFrame(pending); pending = requestAnimationFrame(draw); }).observe(map);
-  if (!mobile.matches) ITEMS.filter(it => it.start).forEach(it => openWin(it, false));
+  draw();
+  // opening: start close on the clock, then ease in and out to the first view
+  const easeInOut = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  { const h = home(); Object.assign(cam, h); if (!reduce && !mobile.matches) { cam.s = Math.min(SMAX, h.s * 1.6); apply(); setTimeout(() => flyTo(h.x, h.y, h.s, 2200, easeInOut), 300); } else apply(); }
+  let lastW = map.clientWidth;
+  new ResizeObserver(() => { if (Math.abs(map.clientWidth - lastW) > 40) { lastW = map.clientWidth; cam.s = Math.min(cam.s, SMAX); apply(); } }).observe(map);
+  mobile.addEventListener('change', () => { draw(); Object.assign(cam, home()); apply(); });
+  if (!mobile.matches) setTimeout(() => ITEMS.filter(it => it.start).forEach((it, i) => setTimeout(() => openWin(it, false), i * 260)), reduce ? 0 : 2300);
   else introWin.hidden = true;
   introWin.style.zIndex = ++z;
-})();
 
-// ── canvas strip: paintings as 3D stretched canvases ─────────────
-// Drag sideways to turn one around (the back shows linen, stretcher bars
-// and a label); a plain click opens it large; arrow keys turn it.
-(function () {
-  const strip = document.querySelector('.at-strip-list');
-  if (!strip) return;
-  const CANVASES = [
-    { src: 'IMG_/FINE/0736.jpg', title: '0736', note: 'Painting' },
-    { src: 'IMG_/FINE/Hind-Light.jpg', title: 'Hind Light', note: 'Day Series' },
-    { src: 'IMG_/FINE/@_Noon.jpg', title: '@_Noon', note: 'Day Series' },
-    { src: 'IMG_/FINE/Midnight-Blooms.jpg', title: 'Midnight Blooms', note: 'Day Series' },
-    { src: 'IMG_/FINE/Sansuhwa.jpg', title: 'sansuhwa', note: 'After Korean mountain-water painting' },
-    { src: 'IMG_/FINE/Until-the-last-Flower.jpg', title: 'until the last flower', note: 'Painting' },
-    { src: 'IMG_/FINE/Gardening.jpg', title: 'gardening', note: 'Freedom and conformity, in butterflies' },
-    { src: 'IMG_/FINE/gardening_inverted.jpg', title: 'gardening (inverted)', note: 'Painting' },
-    { src: 'IMG_/FINE/neuro_typical.jpg', title: 'neuro_ (typical)', note: 'Double-sided, for my brother' },
-    { src: 'IMG_/FINE/neuro_divergent.jpg', title: 'neuro_ (divergent)', note: 'The other side' },
-    { src: 'IMG_/FINE/SATURATION.jpg', title: 'SATURATION 0:100', note: 'Calligraphy ink, corals' },
-    { src: 'IMG_/FINE/for-it-to-stop.jpg', title: 'for it to stop', note: 'Pausing time' },
-    { src: 'IMG_/FINE/Choice.jpg', title: 'choice', note: 'Mixed media, Genesis' },
-    { src: 'IMG_/FINE/8.jpg', title: 'Observational drawing', note: 'Drawing studio' },
-    { src: 'IMG_/FINE/9.jpg', title: 'Observational drawing', note: 'Drawing studio' },
-    { src: 'IMG_/FINE/10.jpg', title: 'Observational drawing', note: 'Drawing studio' },
-    { src: 'IMG_/FINE/11.jpg', title: 'Observational drawing', note: 'Drawing studio' }
-  ];
-  document.querySelector('.at-strip-count').textContent = String(CANVASES.length).padStart(2, '0');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // ── the canvas viewer: one painting at a time as a real stretched
+  // canvas you can turn all the way round. Works from the same project are
+  // grouped; flip between them with the thumbnails or ← →.
+  const viewer = document.querySelector('.at-viewer');
+  const vStage = viewer.querySelector('.av-stage');
+  const vInfo = viewer.querySelector('.av-info');
+  let vWork = null, vAt = 0, vLast = null, ry = 0, rx = 0, vy = 0, vx = 0, vRaf = 0, vDown = null;
 
-  strip.innerHTML = CANVASES.map((c, i) =>
-    '<li class="cv">' +
-      '<div class="cv-stage" role="button" tabindex="0" aria-label="' + c.title + '. Drag or use arrow keys to turn it around; press Enter to view it large.">' +
-        '<div class="cv-obj" style="--img:url(\'' + c.src + '\')">' +
-          '<div class="cv-f cv-front"><img src="' + c.src + '" alt="" loading="lazy" draggable="false"></div>' +
-          '<div class="cv-f cv-back"><i class="cv-wood cv-wood--h"></i><i class="cv-wood cv-wood--v"></i>' +
-            '<i class="cv-wood cv-edge cv-edge--t"></i><i class="cv-wood cv-edge cv-edge--b"></i><i class="cv-wood cv-edge cv-edge--l"></i><i class="cv-wood cv-edge cv-edge--r"></i>' +
-            '<i class="cv-key cv-key--tl"></i><i class="cv-key cv-key--tr"></i><i class="cv-key cv-key--bl"></i><i class="cv-key cv-key--br"></i>' +
-            '<span class="cv-label"><b>' + c.title + '</b><i>' + c.note + '</i><em>Solbee Lee</em></span></div>' +
-          '<div class="cv-f cv-r"></div><div class="cv-f cv-l"></div><div class="cv-f cv-t"></div><div class="cv-f cv-b"></div>' +
-        '</div>' +
-      '</div>' +
-      '<p class="cv-cap"><b>' + c.title + '</b><i>' + c.note + '</i></p>' +
-    '</li>').join('');
-
-  strip.querySelectorAll('.cv').forEach((li, n) => {
-    const stage = li.querySelector('.cv-stage'), obj = li.querySelector('.cv-obj'), img = li.querySelector('img');
-    const size = () => {
-      const w = stage.clientWidth * .8, ar = img.naturalWidth && img.naturalHeight ? img.naturalHeight / img.naturalWidth : 1.25;
-      const h = Math.min(w * ar, w * 1.6);
-      obj.style.setProperty('--w', Math.round(w) + 'px');
-      obj.style.setProperty('--h', Math.round(h) + 'px');
-      stage.style.height = Math.round(h + 30) + 'px';
-    };
-    if (img.complete) size(); else img.addEventListener('load', size);
-    new ResizeObserver(size).observe(stage);
-
-    let ry = n % 2 ? 16 : -18, rx = -5, vy = 0, raf = 0, down = null, moved = 0;
-    const set = () => { obj.style.transform = 'rotateX(' + rx.toFixed(1) + 'deg) rotateY(' + ry.toFixed(1) + 'deg)'; };
-    set();
-    const glide = () => { vy *= .93; ry += vy; set(); if (Math.abs(vy) > .05) raf = requestAnimationFrame(glide); };
-    stage.addEventListener('pointerdown', e => {
-      cancelAnimationFrame(raf);
-      down = { x: e.clientX, y: e.clientY, ry, rx, lx: e.clientX }; moved = 0;
-      stage.setPointerCapture(e.pointerId); stage.classList.add('is-turning');
-    });
-    stage.addEventListener('pointermove', e => {
-      if (!down) return;
-      const dx = e.clientX - down.x, dy = e.clientY - down.y;
-      moved = Math.max(moved, Math.abs(dx) + Math.abs(dy));
-      ry = down.ry + dx * .7; rx = Math.max(-25, Math.min(25, down.rx - dy * .25));
-      vy = (e.clientX - down.lx) * .7; down.lx = e.clientX;
-      set();
-    });
-    stage.addEventListener('pointerup', () => {
-      if (!down) return;
-      down = null; stage.classList.remove('is-turning');
-      if (moved < 5) open(n); else if (!reduce) raf = requestAnimationFrame(glide);
-    });
-    stage.addEventListener('pointercancel', () => { down = null; stage.classList.remove('is-turning'); });
-    stage.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(n); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); ry -= 30; set(); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); ry += 30; set(); }
-    });
+  function canvasHTML(p, work) {
+    const back = p.back
+      ? '<div class="cv-f cv-back cv-back--art"><img src="' + p.back + '" alt="" draggable="false"></div>'
+      : '<div class="cv-f cv-back"><i class="cv-wood cv-wood--h"></i><i class="cv-wood cv-wood--v"></i>' +
+        '<i class="cv-wood cv-edge cv-edge--t"></i><i class="cv-wood cv-edge cv-edge--b"></i><i class="cv-wood cv-edge cv-edge--l"></i><i class="cv-wood cv-edge cv-edge--r"></i>' +
+        '<i class="cv-key cv-key--tl"></i><i class="cv-key cv-key--tr"></i><i class="cv-key cv-key--bl"></i><i class="cv-key cv-key--br"></i>' +
+        '<span class="cv-label"><b>' + p.title + '</b><i>' + ISLANDS[work.isle].name + '</i><em>Solbee Lee</em></span></div>';
+    return '<div class="cv-obj" style="--img:url(\'' + p.src + '\')">' +
+      '<div class="cv-f cv-front"><img src="' + p.src + '" alt="' + p.title + '" draggable="false"></div>' + back +
+      '<div class="cv-f cv-r"></div><div class="cv-f cv-l"></div><div class="cv-f cv-t"></div><div class="cv-f cv-b"></div></div>';
+  }
+  const setTurn = () => { const o = vStage.querySelector('.cv-obj'); if (o) o.style.transform = 'rotateX(' + rx.toFixed(1) + 'deg) rotateY(' + ry.toFixed(1) + 'deg)'; };
+  function sizeCanvas() {
+    const o = vStage.querySelector('.cv-obj'), img = o && o.querySelector('.cv-front img');
+    if (!img) return;
+    const ar = img.naturalWidth ? img.naturalHeight / img.naturalWidth : 1.25;
+    const maxW = vStage.clientWidth * .6, maxH = vStage.clientHeight * .66;
+    let w = maxW, h = w * ar;
+    if (h > maxH) { h = maxH; w = h / ar; }
+    o.style.setProperty('--w', Math.round(w) + 'px'); o.style.setProperty('--h', Math.round(h) + 'px');
+    o.style.setProperty('--d', Math.round(Math.max(14, Math.min(w, h) * .045)) + 'px');
+  }
+  function showPiece(i, spin) {
+    vAt = (i + vWork.pieces.length) % vWork.pieces.length;
+    const p = vWork.pieces[vAt];
+    vStage.innerHTML = canvasHTML(p, vWork);
+    const img = vStage.querySelector('.cv-front img');
+    if (img.complete) sizeCanvas(); else img.addEventListener('load', sizeCanvas);
+    vInfo.querySelector('.av-piece').textContent = p.title + (vWork.pieces.length > 1 ? '  ·  ' + (vAt + 1) + ' / ' + vWork.pieces.length : '');
+    vInfo.querySelectorAll('.av-thumbs button').forEach((b, k) => b.classList.toggle('is-on', k === vAt));
+    // it arrives turned away and settles facing you
+    cancelAnimationFrame(vRaf);
+    rx = -6; ry = spin && !reduce ? -70 : -14; vy = 0; vx = 0; setTurn();
+    if (spin && !reduce) {
+      const t0 = performance.now();
+      const settle = now => { const k = Math.min(1, (now - t0) / 700), e = 1 - Math.pow(1 - k, 3); ry = -70 + 56 * e; setTurn(); if (k < 1) vRaf = requestAnimationFrame(settle); };
+      vRaf = requestAnimationFrame(settle);
+    }
+  }
+  function openViewer(work, i) {
+    vWork = work; vLast = document.activeElement;
+    vInfo.querySelector('.av-medium').textContent = ISLANDS[work.isle].name + (work.pieces.length > 1 ? ' · ' + work.pieces.length + ' works' : '');
+    vInfo.querySelector('h2').textContent = work.title;
+    vInfo.querySelector('.av-note').textContent = work.note || '';
+    vInfo.querySelector('.av-note').hidden = !work.note;
+    const thumbs = vInfo.querySelector('.av-thumbs');
+    thumbs.innerHTML = work.pieces.length > 1 ? work.pieces.map((p, k) => '<button type="button" aria-label="Show ' + p.title + '"><img src="' + p.src + '" alt=""></button>').join('') : '';
+    thumbs.querySelectorAll('button').forEach((b, k) => b.addEventListener('click', () => showPiece(k, true)));
+    viewer.querySelectorAll('.av-prev, .av-next').forEach(b => { b.hidden = work.pieces.length < 2; });
+    viewer.classList.add('open'); document.body.classList.add('av-lock');
+    showPiece(i || 0, true);
+    viewer.querySelector('.av-x').focus();
+  }
+  function closeViewer() { viewer.classList.remove('open'); document.body.classList.remove('av-lock'); cancelAnimationFrame(vRaf); vStage.innerHTML = ''; if (vLast) vLast.focus({ preventScroll: true }); }
+  viewer.querySelector('.av-x').addEventListener('click', closeViewer);
+  viewer.querySelector('.av-prev').addEventListener('click', () => showPiece(vAt - 1, true));
+  viewer.querySelector('.av-next').addEventListener('click', () => showPiece(vAt + 1, true));
+  new ResizeObserver(sizeCanvas).observe(vStage);
+  vStage.addEventListener('pointerdown', e => {
+    cancelAnimationFrame(vRaf);
+    vDown = { x: e.clientX, y: e.clientY, ry, rx, lx: e.clientX, ly: e.clientY };
+    vStage.setPointerCapture(e.pointerId); vStage.classList.add('is-turning');
   });
-
-  const lb = document.querySelector('.at-lb'), img = lb.querySelector('img'), cap = lb.querySelector('figcaption');
-  let at = 0, last = null;
-  function show() { img.src = CANVASES[at].src; img.alt = CANVASES[at].title; cap.innerHTML = '<b>' + CANVASES[at].title + '</b> ' + CANVASES[at].note + ' <span>' + (at + 1) + ' / ' + CANVASES.length + '</span>'; }
-  function open(i) { at = i; last = document.activeElement; show(); lb.classList.add('open'); lb.querySelector('.at-lb-x').focus(); }
-  function close() { lb.classList.remove('open'); if (last) last.focus(); }
-  lb.querySelector('.at-lb-x').addEventListener('click', close);
-  lb.querySelector('.at-lb-prev').addEventListener('click', () => { at = (at - 1 + CANVASES.length) % CANVASES.length; show(); });
-  lb.querySelector('.at-lb-next').addEventListener('click', () => { at = (at + 1) % CANVASES.length; show(); });
-  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  vStage.addEventListener('pointermove', e => {
+    if (!vDown) return;
+    ry = vDown.ry + (e.clientX - vDown.x) * .6;
+    rx = Math.max(-65, Math.min(65, vDown.rx - (e.clientY - vDown.y) * .4));
+    vy = (e.clientX - vDown.lx) * .6; vx = -(e.clientY - vDown.ly) * .4; vDown.lx = e.clientX; vDown.ly = e.clientY;
+    setTurn();
+  });
+  const vUp = () => {
+    if (!vDown) return;
+    vDown = null; vStage.classList.remove('is-turning');
+    if (reduce) return;
+    const glide = () => { vy *= .94; vx *= .88; ry += vy; rx = Math.max(-65, Math.min(65, rx + vx)); setTurn(); if (Math.abs(vy) + Math.abs(vx) > .05) vRaf = requestAnimationFrame(glide); };
+    vRaf = requestAnimationFrame(glide);
+  };
+  vStage.addEventListener('pointerup', vUp);
+  vStage.addEventListener('pointercancel', vUp);
   document.addEventListener('keydown', e => {
-    if (!lb.classList.contains('open')) return;
-    if (e.key === 'Escape') close();
-    if (e.key === 'ArrowLeft') lb.querySelector('.at-lb-prev').click();
-    if (e.key === 'ArrowRight') lb.querySelector('.at-lb-next').click();
+    if (!viewer.classList.contains('open')) return;
+    if (e.key === 'Escape') closeViewer();
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); ry -= 30; setTurn(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); ry += 30; setTurn(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); rx = Math.max(-65, rx - 15); setTurn(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); rx = Math.min(65, rx + 15); setTurn(); }
+    else if (e.key === 'PageDown' || e.key === ']') showPiece(vAt + 1, true);
+    else if (e.key === 'PageUp' || e.key === '[') showPiece(vAt - 1, true);
   });
+  viewer.addEventListener('click', e => { if (e.target === viewer) closeViewer(); });
 })();
