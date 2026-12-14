@@ -27,11 +27,11 @@
       background: radial-gradient(120% 80% at 50% 30%, #0b1d2c 0%, #050f18 70%); }
     .at-map.is-panning .at-view { cursor: grabbing; }
     .at-view:focus-visible { box-shadow: inset 0 0 0 2px rgba(232,238,242,.6); }
-    .at-world { position: absolute; left: 50%; top: 50%; width: 3600px; height: 2250px; transform-origin: 0 0; transform-style: preserve-3d; will-change: transform; --inv: 1; }
+    .at-world { position: absolute; left: 50%; top: 50%; width: 3600px; height: 2250px; transform-origin: 0 0; will-change: transform; --inv: 1; }
     .at-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     /* depth: the far edge of the chart fades into haze, like the land reference */
     .at-haze { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to bottom, rgba(5,15,24,.5) 0%, rgba(5,15,24,0) 12%), radial-gradient(130% 110% at 50% 50%, transparent 60%, rgba(3,9,15,.6) 100%); }
-    .at-stars { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+    .at-stars { position: absolute; inset: 0; pointer-events: none; }
     .at-windows { position: absolute; inset: 0; }
     /* billboards: things on the map stand up and face you */
     .at-bb { position: absolute; transform-origin: 50% 100%; transform: translate(-50%, -100%) rotateZ(var(--unturn, 0deg)) rotateX(var(--untilt, -34deg)) scale(var(--inv)); }
@@ -59,7 +59,7 @@
     .at-star.is-open svg { transform: scale(.8); }
     .at-star:focus-visible { outline: none; }
 
-    .at-win { position: absolute; pointer-events: auto; width: clamp(215px, 16.5vw, 245px); background: rgba(8,23,35,.9); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); border: 1px solid rgba(232,238,242,.55); border-radius: 0; color: #e6e6e6; overflow: hidden; }
+    .at-win { position: absolute; pointer-events: auto; width: clamp(215px, 16.5vw, 245px); background: rgba(8,23,35,.95); border: 1px solid rgba(232,238,242,.55); border-radius: 0; color: #e6e6e6; overflow: hidden; }
     .at-win.is-drag { border-color: #fff; }
     .at-bar { display: flex; align-items: center; gap: .6rem; padding: .4rem .45rem .4rem .65rem; border-bottom: 1px solid rgba(232,238,242,.3); cursor: grab; user-select: none; touch-action: none; }
     .at-win.is-drag .at-bar { cursor: grabbing; }
@@ -159,11 +159,11 @@
     .at-isle--art b { font-size: 1.05rem; }
 
     /* main projects get big stars with a label that's always on */
-    .at-star.is-main { width: 120px; height: 120px; }
-    .at-star.is-main span { opacity: 1; left: 100px; font-size: .92rem; font-weight: 500; padding: .38rem .55rem; }
+    .at-star.is-main { width: 80px; height: 80px; }
+    .at-star.is-main span { opacity: 1; left: 70px; font-size: .92rem; font-weight: 500; padding: .38rem .55rem; }
     .at-star.is-main::before { inset: 14px; border-color: rgba(232,238,242,.35); }
     /* paintings: small stars; the work shows on hover */
-    .at-star.is-art { width: 60px; height: 60px; }
+    .at-star.is-art { width: 64px; height: 64px; }
     .at-star.is-art.is-group svg { filter: drop-shadow(3px -3px 0 rgba(242,217,166,.45)); }
     .at-star .at-art-tip { left: 50%; top: auto; bottom: 46px; transform: translate(-50%, 6px); padding: 4px 4px 6px; background: #f4f1ea; display: grid; gap: 5px; justify-items: center; box-shadow: 0 8px 18px rgba(0,0,0,.45); transition: opacity .15s, transform .15s; }
     .at-star .at-art-tip img { width: 92px; height: 112px; object-fit: cover; display: block; }
@@ -221,21 +221,21 @@
        face 480, hands sized so hour ≈ 190, minute ≈ 270, second ≈ 300 px long */
     .at-clock { position: absolute; width: 640px; height: 640px; transform: translate(-50%, -50%); scale: 1.24; pointer-events: none; }   /* 1.24: the hour dashes reach onto the crescent's inner shore */
     .at-clock img { position: absolute; user-select: none; }
-    .at-clock .ck-face { width: 480px; height: 480px; left: 80px; top: 80px; opacity: .55; filter: saturate(.75); }
+    .at-clock .ck-face { width: 480px; height: 480px; left: 80px; top: 80px; opacity: .55; }
     .at-clock .ck-ticks { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
     .at-clock .ck-ticks line { stroke: #0b2236; stroke-width: 4; stroke-linecap: round; }
     .at-clock .ck-ticks line.big { stroke-width: 7; }
-    .at-clock .ck-hand { transform-origin: 50% 50%; filter: drop-shadow(0 0 .8px #0b2236) drop-shadow(0 0 .8px #0b2236) drop-shadow(0 5px 6px rgba(11,34,54,.35)); }
+    .at-clock .ck-hand { transform-origin: 50% 50%; will-change: transform; }
     .at-clock .ck-h { width: 700px; height: 700px; left: -30px; top: -30px; }
     .at-clock .ck-m { width: 740px; height: 740px; left: -50px; top: -50px; }
     .at-clock .ck-s { width: 625px; height: 625px; left: 7.5px; top: 7.5px; }
     /* stars (IMG_/atlas/star-*.webp) */
-    .at-star .st { width: 52px; height: 52px; display: block; transition: transform .25s ease; filter: drop-shadow(0 0 .6px #0b2236) drop-shadow(0 0 .6px #0b2236) drop-shadow(0 3px 4px rgba(11,34,54,.35)); }
+    .at-star .st { width: 74px; height: 74px; display: block; transition: transform .25s ease; }
     .at-star:hover .st { transform: rotate(45deg) scale(1.1); }
     .at-star.is-open .st { transform: scale(.85); }
-    .at-star.is-main .st { width: 92px; height: 92px; }
+    .at-star.is-main .st { width: 87px; height: 87px; }
     .at-star.is-main:hover .st { transform: rotate(30deg) scale(1.08); }
-    .at-star.is-art .st { width: 34px; height: 34px; filter: sepia(.6) saturate(1.8) hue-rotate(-12deg) drop-shadow(0 0 .6px #0b2236) drop-shadow(0 2px 3px rgba(11,34,54,.35)); }
+    .at-star.is-art .st { width: 74px; height: 74px; }
     /* the ramen pot (IMG_/atlas/ramen-pot.webp) floats where the boat was */
     .at-boat { width: 120px; height: 120px; }
     .at-boat::before { display: none; }
@@ -260,7 +260,7 @@
     .at-tools button:hover b, .at-tools button:focus-visible b { color: #f7f8f4; }
 
     .at-star.lab-left span { left: auto; right: 62px; }
-    .at-star.is-main.lab-left span { right: 100px; }
+    .at-star.is-main.lab-left span { right: 70px; }
     .at-star.is-main::before, .at-star::before { display: none; }   /* no box around the drawn stars */
     /* the digital time: bottom centre, on the same line as the zoom keys */
     .at-hint { display: none; }
@@ -544,6 +544,6 @@
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
     })();
   </script>
-  <script src="atlas.js?v=20261209d"></script>
+  <script src="atlas.js?v=20261209g"></script>
 </body>
 </html>

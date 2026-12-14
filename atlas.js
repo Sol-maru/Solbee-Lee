@@ -49,13 +49,13 @@
   const ITEMS = [
     { id: 'nd', main: true, group: 'product', x: 47.46, y: 66.5, title: 'Project ND', tag: 'Web app · Case study', img: 'IMG_/ND/nd-cover.jpg',
       points: ['One homework question at a time, restated in plain words', 'Four-step hints, only when asked', 'Built around my brother; paused by choice'],
-      href: 'case_nd.html', go: 'Read the case study', open: 'page', start: { left: 64, top: 4 } },
+      href: 'case_nd.html', go: 'Read the case study', open: 'page' },
     { id: 'vinted', main: true, group: 'product', x: 39.26, y: 34.62, title: 'Vinted Redesign', tag: 'Heuristic evaluation · Case study', img: 'IMG_/UIUX/vinted-cover.jpg',
       points: ['23 usability issues across all ten heuristics', 'Find → Compare → Trust redesigns', 'New sellers described neutrally, never flagged'],
-      href: 'case_vinted.html', go: 'Read the case study', open: 'page', start: { left: 64, top: 50 } },
+      href: 'case_vinted.html', go: 'Read the case study', open: 'page' },
     { id: 'binari', main: true, group: 'product', x: 39.18, y: 62.31, title: '비나리 and the Jellyfish', tag: 'macOS companions · Case study', img: 'IMG_/eunara/eunara-front.png', pixel: true,
       points: ['An AI partner for catching unfinished thoughts', 'A jellyfish pet with hand-drawn states, no AI', 'Opens from the Dock and never nudges'],
-      href: 'case_eunara.html', go: 'Read the case study', open: 'page' },
+      href: 'case_eunara.html', go: 'Read the case study', open: 'page', onLoad: true },
     { id: 'sweat', main: true, group: 'product', x: 38.01, y: 50.25, title: 'Sweat Pass', tag: 'Phone web app · Case study', img: 'IMG_/sweatpass/sp-cover.jpg',
       points: ['Every workout day fills a coffee cup', '3 cups earn a coffee, 6 a month a bubble tea', 'Goals and rewards you set yourself'],
       href: 'case_sweatpass.html', go: 'Read the case study', open: 'page' },
@@ -63,16 +63,16 @@
       points: ['Five rebuilds of this portfolio', 'Before-and-afters on navigation, hierarchy and identity', 'A one-minute skim test for the next one'],
       href: 'case_archive.html', go: 'Read it', open: 'page' },
 
-    { id: 'rainy', main: true, group: 'play', x: 17.5, y: 43, title: 'Rainy Cafe', tag: 'Interactive · Ambience', img: 'IMG_/rainy-cafe-thumb.jpg',
+    { id: 'rainy', main: true, group: 'play', x: 24.5, y: 36, title: 'Rainy Cafe', tag: 'Interactive · Ambience', img: 'IMG_/rainy-cafe-thumb.jpg',
       points: ['A rainy study café to sit in', 'Pomodoro timer keeps running between pages', 'Rain on the window, a fireplace, a quiet table'],
-      href: 'rainy-cafe.html', go: 'Step inside', open: 'modal', tabs: true },
+      href: 'rainy-cafe.html', go: 'Step inside', open: 'modal', tabs: true, onLoad: true },
     { id: 'still', group: 'play', x: 15.2, y: 51, title: 'Still Water', tag: 'Interactive · Ambience', img: 'IMG_/still-water-thumb.jpg',
       points: ['A pixel-art lake at dusk', 'A plum branch that blooms and lets go', 'Breathing guide and a tunable rain, wind and water mix'],
       href: 'still-water.html', go: 'Step inside', open: 'modal' },
     { id: 'muz', group: 'play', x: 22, y: 50.5, title: 'MuzTime', tag: 'Web app · Interval timer', img: 'IMG_/muztime/muztime-app.jpg',
       points: ['My interval timer, playable here', 'Sound cues and a moving figure for work and rest', 'Workouts kept in a history calendar'],
       href: 'muztime.html', go: 'Step inside', open: 'modal' },
-    { id: 'ramen', group: 'play', x: 24.5, y: 36, title: '심해라면 Deep Sea Ramen', tag: 'Game · Pixel art', img: 'IMG_/deep-sea-ramen-thumb.jpg',
+    { id: 'ramen', group: 'play', x: 17.5, y: 43, title: '심해라면 Deep Sea Ramen', tag: 'Game · Pixel art', img: 'IMG_/deep-sea-ramen-thumb.jpg',
       points: ['A ramen stall at the bottom of the sea', 'Boil, time and serve sea-creature customers', 'Shop for toppings and prep them on the board'],
       href: 'deep-sea-ramen/index.html', go: 'Play', open: 'modal' },
 
@@ -212,13 +212,16 @@
     cam.x = Math.max(Math.min(hw, WW / 2), Math.min(WW - Math.min(hw, WW / 2), cam.x));
     cam.y = Math.max(Math.min(hh, WH / 2), Math.min(WH - Math.min(hh, WH / 2), cam.y));
   }
+  let lastInv = null;
+  world.style.setProperty('--untilt', -TILT + 'deg');
+  world.style.setProperty('--unturn', -TURN + 'deg');
   function apply() {
     clamp();
-    world.style.transform = 'rotateX(' + TILT + 'deg) rotateZ(' + TURN + 'deg) scale(' + cam.s.toFixed(4) + ') translate(' + (-cam.x).toFixed(1) + 'px,' + (-cam.y).toFixed(1) + 'px)';
+    world.style.transform = 'translateZ(0) scale(' + cam.s.toFixed(4) + ') translate(' + (-cam.x).toFixed(1) + 'px,' + (-cam.y).toFixed(1) + 'px)';
     // labels and stars stay a readable size as you zoom
-    world.style.setProperty('--inv', (1 / Math.pow(cam.s, .75)).toFixed(3));
-    world.style.setProperty('--untilt', -TILT + 'deg');
-    world.style.setProperty('--unturn', -TURN + 'deg');
+    // labels and stars stay a readable size: only update when the zoom changes (not on every pan frame)
+    const inv = (1 / Math.pow(cam.s, .75)).toFixed(3);
+    if (inv !== lastInv) { lastInv = inv; world.style.setProperty('--inv', inv); }
   }
   const RAD = Math.PI / 180;
   function toWorld(dx, dy) {
@@ -324,15 +327,21 @@
     clockEl.setAttribute('aria-label', 'Eastern time ' + hm);
     timeEl.textContent = hm + ' ET';
   }
-  readTime(); setInterval(readTime, 1000);
-  (function tick() {
+  // the hands only animate for a moment after each tick, then the loop sleeps
+  let ticking = false;
+  function tick() {
+    let moving = false;
     ['h', 'm', 's'].forEach(k => {
       if (reduce) cur[k] = handA[k];
       else { spin[k] += (handA[k] - cur[k]) * .28; spin[k] *= .5; cur[k] += spin[k]; }   // a small spring: the tick
+      if (Math.abs(handA[k] - cur[k]) < .02 && Math.abs(spin[k]) < .02) { cur[k] = handA[k]; spin[k] = 0; } else moving = true;
       hands[k].style.transform = 'rotate(' + cur[k].toFixed(2) + 'deg)';
     });
-    requestAnimationFrame(tick);
-  })();
+    if (moving) requestAnimationFrame(tick); else ticking = false;
+  }
+  const kick = () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } };
+  readTime(); kick();
+  setInterval(() => { if (document.hidden) return; readTime(); kick(); }, 1000);
 
   Object.entries(ISLANDS).forEach(([key, isl]) => {
     const el = document.createElement('p');
@@ -342,8 +351,9 @@
     stand(el, isl.lab[0], isl.lab[1]);   // lab: a point on the island's coast; the dot sits there and the name rises above it (or hangs below)
   });
 
-  const starSVG = '<img class="st" src="IMG_/atlas/star-four.webp" alt="" draggable="false">';
+  const starSVG = '<img class="st" src="IMG_/atlas/star-four-navy.webp" alt="" draggable="false">';
   const sixSVG = '<img class="st" src="IMG_/atlas/star-six.webp" alt="" draggable="false">';
+  const artSVG = '<img class="st" src="IMG_/atlas/star-four-navy.webp" alt="" draggable="false">';
   const stars = {};
   ITEMS.forEach(it => {
     const b = document.createElement('button');
@@ -370,7 +380,7 @@
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'at-star is-art' + (w.pieces.length > 1 ? ' is-group' : ''); b.dataset.id = w.id;
     b.setAttribute('aria-label', w.title + (w.pieces.length > 1 ? ', ' + w.pieces.length + ' works' : '') + ', open the canvas');
-    b.innerHTML = starSVG + '<span class="at-art-tip"><img src="' + w.pieces[0].src + '" alt="" loading="lazy" draggable="false"><b>' + w.title + (w.pieces.length > 1 ? ' <em>× ' + w.pieces.length + '</em>' : '') + '</b></span>';
+    b.innerHTML = artSVG + '<span class="at-art-tip"><img src="' + w.pieces[0].src + '" alt="" loading="lazy" draggable="false"><b>' + w.title + (w.pieces.length > 1 ? ' <em>× ' + w.pieces.length + '</em>' : '') + '</b></span>';
     b.addEventListener('click', () => focusOn(w).then(() => snap(b, w)).then(() => openViewer(w, 0)));
     stand(b, w.x, w.y);
     frames[w.id] = b; stars[w.id] = b;
@@ -442,9 +452,29 @@
     else {
       const mr = map.getBoundingClientRect(), sr = stars[it.id].getBoundingClientRect();
       const lab = stars[it.id].querySelector('span'), lr = lab && getComputedStyle(lab).opacity !== '0' ? lab.getBoundingClientRect() : sr;
-      const sx = sr.left + sr.width / 2 - mr.left, sy = sr.top + sr.height / 2 - mr.top, rx = Math.max(sr.right, lr.right) - mr.left;
-      left = rx + 20 + ww > W - 8 ? sr.left - mr.left - ww - 20 : rx + 20;
-      top = sy - wh / 2;
+      const sy = sr.top + sr.height / 2 - mr.top, rx = Math.max(sr.right, lr.right) - mr.left, lx = Math.min(sr.left, lr.left) - mr.left;
+      const cx = sr.left + sr.width / 2 - mr.left, top0 = sr.top - mr.top, bot0 = sr.bottom - mr.top;
+      // keep clear of the clock, the index and any window already open
+      const labs = Object.values(stars).map(b => b.querySelector('span')).filter(sp => sp && getComputedStyle(sp).opacity !== '0');
+      const avoid = [clockEl.getBoundingClientRect(), stars[it.id].getBoundingClientRect()].concat(Object.values(wins).filter(o => o !== w && !o.hidden).map(o => o.getBoundingClientRect()))
+        .concat(Object.values(stars).filter(b => b.classList.contains('is-main')).map(b => b.getBoundingClientRect()), labs.map(sp => sp.getBoundingClientRect()))
+        .map(r => [r.left - mr.left, r.top - mr.top, r.right - mr.left, r.bottom - mr.top]);
+      const hits = (l, t) => avoid.reduce((n, [a, b, c, d]) => n + Math.max(0, Math.min(l + ww, c) - Math.max(l, a)) * Math.max(0, Math.min(t + wh, d) - Math.max(t, b)), 0);
+      const away = stars[it.id].classList.contains('lab-left') ? [lx - ww - 20, sy - wh / 2] : [rx + 20, sy - wh / 2];
+      const tries = [away, [cx - ww / 2, bot0 + 14], [cx - ww / 2, top0 - wh - 14], [lx - ww - 20, sy - wh / 2], [rx + 20, sy - wh / 2]];
+      // plus a ring of spots around the star, so it can tuck into whatever space is free
+      for (let k = 0; k < 16; k++) for (const d of [60, 140, 240]) {
+        const ang = k / 16 * Math.PI * 2;
+        tries.push([cx + Math.cos(ang) * (d + ww / 2) - ww / 2, sy + Math.sin(ang) * (d + wh / 2) - wh / 2]);
+      }
+      let best = null;
+      tries.forEach(([l, t]) => {
+        const L = Math.max(8, Math.min(W - ww - 8, l)), T = Math.max(8, Math.min(H - wh - 8, t));
+        const near = Math.hypot(L + ww / 2 - cx, T + wh / 2 - sy);
+        const cost = hits(L, T) * 4 + near * 40;   // overlap matters most; then stay close to the star
+        if (!best || cost < best[2]) best = [L, T, cost];
+      });
+      left = best[0]; top = best[1];
     }
     w.style.left = Math.max(8, Math.min(W - ww - 8, left)) + 'px';
     w.style.top = Math.max(8, Math.min(H - wh - 8, top)) + 'px';
@@ -456,6 +486,9 @@
     if (!w) w = wins[it.id] = build(it);
     w.hidden = false; w.style.zIndex = ++z;
     if (fresh || nearStar) place(w, it, nearStar);
+    // the picture can change the window's height once it loads: place it again then
+    const pic = w.querySelector('.at-shot img');
+    if (pic && !pic.complete) pic.addEventListener('load', () => place(w, it, nearStar), { once: true });
     const f = fix(it), m = w.querySelector('.at-meta');
     if (m) m.innerHTML = '<span>' + f.lat + ' ' + f.lon + '</span><span>' + clock().slice(-8) + '</span>';
     if (nearStar && !reduce) { w.classList.remove('is-snap'); void w.offsetWidth; w.classList.add('is-snap'); }
@@ -490,7 +523,10 @@
   introWin.setAttribute('aria-label', 'Atlas');
   introWin.querySelector('.at-x').addEventListener('click', () => { introWin.hidden = true; });
   wins.__intro = introWin;
-  introWin.style.left = '16px'; introWin.style.top = '16px'; introWin.style.zIndex = ++z;
+  // the Atlas index sits top right
+  introWin.style.top = '16px'; introWin.style.zIndex = ++z;
+  const pinIntro = () => { introWin.style.left = Math.max(16, map.clientWidth - introWin.offsetWidth - 16) + 'px'; };
+  pinIntro(); requestAnimationFrame(pinIntro);
 
   toggle.addEventListener('click', () => {
     const turningOn = layer.classList.contains('is-off');
@@ -506,7 +542,9 @@
   // cursor coordinates, in the reference's degree format
   const readout = document.getElementById('at-readout');
   const dms = (v, pos, neg) => { const d = Math.abs(v), deg = Math.floor(d), m = Math.floor((d - deg) * 60), s = ((d - deg) * 3600 % 60).toFixed(1); return deg + '° ' + String(m).padStart(2, '0') + '′ ' + s.padStart(4, '0') + '″ ' + (v >= 0 ? pos : neg); };
+  let roPending = false;
   map.addEventListener('pointermove', e => {
+    if (roPending) return; roPending = true; requestAnimationFrame(() => { roPending = false; });
     const r = map.getBoundingClientRect(), [wx, wy] = toWorld(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height * .55);
     const u = (cam.x + wx) / WW, v = (cam.y + wy) / WH;
     readout.textContent = dms(48 - v * 14, 'N', 'S') + '  /  ' + dms(-96 + u * 30, 'E', 'W');
@@ -519,7 +557,8 @@
   let lastW = map.clientWidth;
   new ResizeObserver(() => { if (Math.abs(map.clientWidth - lastW) > 40) { lastW = map.clientWidth; cam.s = Math.min(cam.s, SMAX); apply(); } }).observe(map);
   mobile.addEventListener('change', () => { draw(); Object.assign(cam, home()); apply(); });
-  if (!mobile.matches) setTimeout(() => ITEMS.filter(it => it.start).forEach((it, i) => setTimeout(() => openWin(it, false), i * 260)), reduce ? 0 : 2300);
+  // on load: 비나리 and Rainy Cafe open beside their stars once the opening motion settles
+  if (!mobile.matches) setTimeout(() => ITEMS.filter(it => it.onLoad).sort((a, b) => (b.id === 'rainy') - (a.id === 'rainy')).forEach((it, i) => setTimeout(() => openWin(it, true), i * 260)), reduce ? 0 : 2300);
   else introWin.hidden = true;
   introWin.style.zIndex = ++z;
 
