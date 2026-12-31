@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <title>Solbee Lee — Project ND Case Study</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="main.css?v=20261127a">
+  <link rel="stylesheet" href="main.css?v=20261214d">
 </head>
 
 <body class="page-case page-nd">
@@ -22,16 +22,9 @@
   <header class="archive-hero">
     <div class="archive-hero-text">
       <a href="index.html" class="archive-hero-back" id="case-back-link">← Back to Projects</a>
+      <h1>ND</h1>
       <p class="archive-hero-eyebrow">Personal / Family Project · UX/UI Design</p>
-      <h1>Project ND</h1>
       <p class="archive-hero-desc">An AI-assisted homework app that helps students reason instead of just finishing, built around my younger brother.</p>
-      <div class="archive-meta">
-        <span class="archive-pill"><strong>Role</strong> Designer · Builder</span>
-        <span class="archive-pill"><strong>Timeline</strong> Sept 24, 2026 – Present</span>
-        <span class="archive-pill"><strong>Stack</strong> Claude, Gemini</span>
-        <span class="archive-pill"><strong>Skills</strong> Interaction Design · AI-Assisted Development · Prototyping</span>
-        <span class="archive-pill"><strong>Status</strong> Paused by choice</span>
-      </div>
     </div>
   </header>
 
@@ -40,15 +33,29 @@
     <div class="archive-container">
       <div class="archive-body">
 
-        <!-- 01 WHY I BUILT THIS -->
-        <section class="archive-section">
-          <p class="archive-section-label">01 — Homework gap</p>
+        <!-- ND case study, rewritten Dec 14 by Bee. Order: title, role,
+             timeline, skills, status, medium / stack, contents (the rail,
+             built by case-toc.js from the section labels), then the writing. -->
 
+        <!-- 01 OVERVIEW -->
+        <section class="archive-section">
+          <p class="archive-section-label">01 — Overview</p>
+          <dl class="case-facts">
+            <div><dt>Role</dt><dd>Designer · Builder</dd></div>
+            <div><dt>Timeline</dt><dd>Sept, 2026 – Oct, 2026</dd></div>
+            <div><dt>Skills</dt><dd>Interaction Design · AI-Assisted Development · Prototyping</dd></div>
+            <div><dt>Status</dt><dd>Paused by choice</dd></div>
+            <div><dt>Medium / Stack</dt><dd>Claude, Gemini</dd></div>
+          </dl>
+        </section>
+
+        <!-- 02 CONTEXT -->
+        <section class="archive-section">
+          <p class="archive-section-label">02 — Context</p>
           <div class="archive-section-desc">
             <p>ND supports reasoning, sentence formation and independent learning for neurodivergent students. It started as a homework helper and became a study of how guided questions can build understanding instead of just finished work. It breaks real assignments into small steps, then uses plain language, hints and redirection so students form their own answers.</p>
             <p>I built it around my younger brother's needs, so it's also an exercise in designing for one person's way of thinking.</p>
           </div>
-
           <div class="archive-two-col">
             <div class="archive-card">
               <h3>Answers or dependence</h3>
@@ -59,37 +66,15 @@
               <p>A tool that breaks assignments into small steps and nudges reasoning with prompts, tiered hints and redirection, never answers. Goals: stronger reasoning and sentences, less overload, less parent supervision.</p>
             </div>
           </div>
-
-          <figure class="nd-motion">
-            <video id="nd-motion-video" class="nd-motion-video" src="IMG_/ND/nd-motion.mp4" poster="IMG_/ND/nd-motion-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Screen recording of the Project ND prototype in use"></video>
-            <figcaption class="nd-pages-strip-caption">The prototype in use, at 1.5x speed.</figcaption>
-          </figure>
         </section>
 
-        <!-- 02 HOW IT WORKS -->
+        <!-- 03 PROTOTYPING -->
         <section class="archive-section">
-          <p class="archive-section-label">02 — One at a time</p>
+          <p class="archive-section-label">03 — Prototyping</p>
           <div class="nd-how-grid">
             <div class="nd-how-text">
-              <p>Paste the homework in. The app's job is pacing: one question, restated plainly, with help only as needed.</p>
-              <div class="nd-how-steps">
-                <div class="archive-card">
-                  <h3>Step 01 — Paste It In</h3>
-                  <p>The whole assignment goes in as is.</p>
-                </div>
-                <div class="archive-card">
-                  <h3>Step 02 — One at a Time</h3>
-                  <p>It splits the set and shows one question in plain language.</p>
-                </div>
-                <div class="archive-card">
-                  <h3>Step 03 — A Hint If He's Stuck</h3>
-                  <p>Hints appear only when he asks, each giving a little more, never just the answer.</p>
-                </div>
-                <div class="archive-card">
-                  <h3>Step 04 — His Part</h3>
-                  <p>He answers in his own words. The app checks that every part is covered, not the exact wording.</p>
-                </div>
-              </div>
+              <p>I built the prototype primarily in Claude, using prompts to refine how ND presents a question and responds to my brother’s answer. He can paste his homework or choose an example from one of his subjects. ND breaks the assignment into individual questions and shows him one at a time in plain language.</p>
+              <p>When he asks for a hint, ND starts by pointing him to where he can look. Each request gives him a little more guidance. He answers in his own words, and ND checks which parts he covered and points him back to anything he missed. A guardian can review his progress each week and see where he needed help, then follow up on those questions.</p>
             </div>
             <figure class="nd-how-shot nd-chat-mock" aria-hidden="true">
               <div class="nd-chat-topbar">
@@ -126,8 +111,37 @@
               </div>
             </figure>
           </div>
+          <figure style="margin-top: 2.5rem;" class="nd-motion">
+            <video id="nd-motion-video" class="nd-motion-video" src="IMG_/ND/nd-motion.mp4" poster="IMG_/ND/nd-motion-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Screen recording of the Project ND prototype in use"></video>
+            <figcaption class="nd-pages-strip-caption">The prototype in use, at 1.5x speed.</figcaption>
+          </figure>
+        </section>
 
-          <!-- Guardian View (inside 02) -->
+        <!-- 04 ASPECTS -->
+        <section class="archive-section">
+          <p class="archive-section-label">04 — Aspects</p>
+          <div class="archive-two-col case-aspects">
+            <div class="archive-card">
+              <h3>Example questions by subject</h3>
+              <p>A student can try ND with a question from a familiar subject before bringing in an assignment.</p>
+            </div>
+            <div class="archive-card">
+              <h3>Plain language</h3>
+              <p>The worksheet question stays visible alongside a simpler version, so the student can refer back to the teacher’s wording.</p>
+            </div>
+            <div class="archive-card">
+              <h3>Hints on request</h3>
+              <p>The student chooses when to move from a nudge about where to look to a walkthrough of the reasoning.</p>
+            </div>
+            <div class="archive-card">
+              <h3>Chat-style thread</h3>
+              <p>If a history question asks who gained access to schools and why people resisted them, ND acknowledges the part the student explained and asks about the part still open.</p>
+            </div>
+            <div class="archive-card">
+              <h3>Weekly review</h3>
+              <p>Guardians can see which questions the student handled independently, where they got stuck, and how much guidance they used.</p>
+            </div>
+          </div>
           <p class="nd-session-summary-label" style="margin-top: 2.5rem;">Guardian View · what a parent sees</p>
           <div class="nd-session-summary" aria-hidden="true">
             <p class="nd-session-summary-label">Tonight, Question by Question</p>
@@ -143,90 +157,23 @@
             </div>
             <p class="nd-session-summary-note">Darker means he stopped earlier on the ladder. Level 4 is a fine place to stop.</p>
           </div>
-          <p>A parent view of weekly progress, sticking points and how much help each question took, so parents step in where needed instead of supervising everything.</p>
-          <div class="archive-card nd-parent-note">
-            <h3>What It Shows</h3>
-            <p>Trends, not a play-by-play.</p>
-          </div>
         </section>
 
-        <!-- 03 IDEATION -->
+        <!-- 05 REFLECTION -->
         <section class="archive-section">
-          <p class="archive-section-label">03 — Three rethinks</p>
-          <div class="nd-how-steps">
-            <div class="archive-card">
-              <h3>Phase 01 — Homework helper</h3>
-              <p>Split pasted homework into single questions, done one at a time.</p>
-            </div>
-            <div class="archive-card">
-              <h3>Phase 02 — Reasoning</h3>
-              <p>Splitting alone didn't teach anything. The focus moved to explaining reasoning and building answers, with mistakes redirected toward the concept instead of revealed.</p>
-            </div>
-            <div class="archive-card">
-              <h3>Phase 03 — Scaffolding and language</h3>
-              <p>Beyond homework: supporting language and working memory during overload. The bigger question: how can AI give personal support without replacing the student's own thinking?</p>
-            </div>
-          </div>
-        </section>
-
-        <!-- 04 DESIGN & PROTOTYPING -->
-        <section class="archive-section">
-          <p class="archive-section-label">04 — Hint ladder</p>
-          <p>I prototyped directly in Claude, iterating through prompts on layout, interactions and what was technically possible, instead of a design-then-build handoff.</p>
-          <div class="archive-card">
-            <h3>Design Principles</h3>
-            <ul class="archive-bullets">
-              <li><strong>Progressive disclosure:</strong> one question at a time.</li>
-              <li><strong>Language simplification:</strong> plainer wording, same meaning.</li>
-              <li><strong>Scaffolded reasoning:</strong> small hints toward their own answer.</li>
-              <li><strong>Constructive redirection:</strong> rethink, rather than "wrong."</li>
-              <li><strong>Contextual learning:</strong> real homework from real classes.</li>
-            </ul>
-          </div>
-          <p class="nd-after-card">I tested it with material from different subjects:</p>
-          <ul class="archive-bullets">
-            <li><strong>English / ELA</strong></li>
-          </ul>
-
-          <!-- TODO (Bee): the "why" and trade-off lines below are written from what the mockup shows.
-               Replace with your own reasoning where it differs. -->
-          <div class="archive-two-col">
-            <div class="archive-card">
-              <h3>Plain Language, Original Kept</h3>
-              <p>Each question shows as written and in plain words, free. A restatement can drift from the teacher's meaning, so the original stays beside it.</p>
-            </div>
-            <div class="archive-card">
-              <h3>Hints on Request, in Four Tiers</h3>
-              <p>Help escalates only on request: where to look, narrow it down, walk through, then the answer with why. A stuck student may not ask, so even the last tier is framed as normal.</p>
-            </div>
-            <div class="archive-card">
-              <h3>A Chat-Style Thread</h3>
-              <p>A chat responds to his actual words, but invites endless back-and-forth, the dependency I wanted to avoid. So every reply points back to what's still open.</p>
-            </div>
-            <div class="archive-card">
-              <h3>Coverage Over Wording</h3>
-              <p>Answers are checked for coverage, not phrasing. Judging coverage takes real interpretation, and I couldn't properly evaluate it.</p>
-            </div>
-          </div>
-        </section>
-
-
-        <!-- 05 GOING FORWARD -->
-        <section class="archive-section">
-          <p class="archive-section-label">05 — On pause</p>
-          <p>ND showed me the gap between a working AI interface and a learning experience that actually builds understanding. AI let me prototype past my coding skills, but not implement or evaluate the adaptive behavior I wanted.</p>
-          <p>I also couldn't tell whether it improved comprehension or just made homework easier. So I paused ND rather than grow it without a way to measure that. I'll return with stronger coding and research skills, and real user testing.</p>
+          <p class="archive-section-label">05 — Reflection</p>
+          <p>Claude helped me build an interface beyond what I could code on my own. I still lacked the coding and research skills to build and evaluate the adaptive guidance I had in mind. A completed answer left my main question open. Had ND helped him understand the material or simply made the homework easier to finish? I paused ND there. I want to return with stronger coding and research skills and test the next prototype with learners.</p>
           <div class="archive-card">
             <h3>What's Next</h3>
             <ul class="archive-bullets">
-              <li>How neurodivergent learners process multi-step tasks.</li>
-              <li>Whether the hint ladder matches how they solve problems.</li>
-              <li>Restructuring questions, not just tuning hints.</li>
+              <li>Observe how neurodivergent learners work through multi-step tasks.</li>
+              <li>Test whether each level of hint matches the help learners need when they get stuck.</li>
+              <li>Explore how restructuring the question itself changes the way learners approach it.</li>
             </ul>
           </div>
           <div class="archive-card">
             <h3>Key Takeaway</h3>
-            <p>Accessibility isn't making tasks easier. It's the right support, so people can do them on their own.</p>
+            <p>Accessibility means giving learners enough support to work through a question on their own.</p>
           </div>
         </section>
 
@@ -356,7 +303,8 @@
     })();
   </script>
 
-  <script src="case-toc.js?v=20261127a"></script>
+  <script src="case-toc.js?v=20261214d"></script>
 
+  <script src="compass.js?v=20261215a"></script>
 </body>
 </html>

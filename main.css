@@ -6179,3 +6179,671 @@ html[data-wordmark="urbanist"] .page-home { --wordmark-font: 'Urbanist', 'Outfit
   .page-about .binder .bp-tab { height: 70px; }
   .page-about .binder .bp-dot { display: none; }
 }
+
+/* ══════════════════════════════════════════════════════════
+   HOME — DEC 14 UPDATE
+   Hero: the name types in first (a little larger than the bio), and a
+   line takes the name's place across the bottom. Projects: tickets in a
+   grid with a filter bar (Ride / Medium / View the atlas), no side list.
+   Backup of the previous state: _archive/backups/2026-12-14/.
+   ══════════════════════════════════════════════════════════ */
+.page-home .about .hero-name {
+  position: relative;
+  margin: 0 0 .7rem;
+  font: 600 clamp(1.4rem, 1.95vw, 2rem)/1.15 var(--wordmark-font);
+  letter-spacing: -.01em;
+  color: var(--paper);
+}
+.page-home .about .hero-name .typed, .page-home .about .hero-name .ghost { font: inherit; letter-spacing: inherit; }
+.page-home .about .hero-name .typed { position: absolute; inset: 0; }
+.page-home .about .hero-name .ghost { visibility: hidden; }
+
+.page-home .wordmark--line {
+  margin: auto .9% clamp(.35rem, .9vw, .9rem);
+  font-weight: 700;
+  line-height: .98;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+.page-home .wordmark--line span { transform: none; padding-right: .04em; }
+
+/* filter bar */
+.page-home .tk-wrap--grid { display: block; max-width: 92rem; }
+.page-home .tk-filter {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem;
+  margin-bottom: clamp(1.8rem, 4vw, 3rem); padding-bottom: 1.1rem;
+  border-bottom: 1px solid rgba(11, 30, 45, .16);
+}
+.page-home .tk-modes { display: flex; gap: .45rem; }
+.page-home .tk-mode, .page-home .tk-chip {
+  font: 500 .78rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+  padding: .72rem 1.05rem; border: 1px solid var(--ink); border-radius: 999px;
+  background: transparent; color: var(--ink); cursor: pointer; text-decoration: none;
+  transition: background-color .2s ease, color .2s ease;
+}
+.page-home .tk-mode:hover, .page-home .tk-chip:hover { background: rgba(11, 30, 45, .07); }
+.page-home .tk-mode.is-on, .page-home .tk-chip.is-on { background: var(--ink); color: #F4F6F3; }
+.page-home .tk-mode--atlas { border-style: dashed; }
+.page-home .tk-mode:focus-visible, .page-home .tk-chip:focus-visible { outline: 2px solid var(--sea); outline-offset: 3px; }
+.page-home .tk-chips { display: flex; flex-wrap: wrap; gap: .4rem; padding-left: 1.2rem; border-left: 1px solid rgba(11, 30, 45, .2); }
+.page-home .tk-chips[hidden] { display: none; }
+.page-home .tk-chip { font-size: .7rem; padding: .58rem .85rem; border-color: rgba(11, 30, 45, .45); }
+.page-home .tk-count { margin: 0 0 0 auto; font: 500 .74rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(11, 30, 45, .6); }
+
+/* the grid */
+.page-home .tk-wrap .tk-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.8rem, 3.4vw, 3rem) clamp(1.4rem, 3vw, 2.6rem);
+  transition: opacity .22s ease;
+}
+.page-home .tk-grid.is-swapping { opacity: 0; }
+.page-home .tk-grid .tk[hidden] { display: none; }
+.page-home .tk-wrap .tk-grid .tk { height: clamp(250px, 21vw, 320px); grid-template-columns: minmax(0, 1fr) clamp(190px, 42%, 260px); }
+@media (max-width: 1100px) {
+  .page-home .tk-wrap .tk-grid { grid-template-columns: minmax(0, 1fr); }
+  .page-home .tk-wrap .tk-grid .tk { height: clamp(250px, 34vw, 330px); }
+}
+@media (max-width: 760px) {
+  .page-home .tk-wrap .tk-grid .tk { height: auto; grid-template-columns: minmax(0, 1fr); }
+  .page-home .tk-chips { padding-left: 0; border-left: 0; width: 100%; }
+  .page-home .tk-count { margin-left: 0; }
+}
+.page-about .sb {
+  --paper: #fdfcf7;
+  --ink: #26262a;
+  --ink-2: #213a6b;
+  --red-ink: #93303f;
+  --text: "Helvetica Neue", Helvetica, Arial, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --hand: 'Gaegu', 'Comic Sans MS', cursive;
+  --type: 'Special Elite', 'Courier New', monospace;
+}
+.page-about .sb .bp--red   { --accent: #8f2333; --tape: rgba(196, 120, 128, 0.5); --dot: #c98d93; }
+.page-about .sb .bp--blue  { --accent: #3d5f86; --tape: rgba(138, 172, 199, 0.55); --dot: #6f8faa; }
+.page-about .sb .bp--green { --accent: #1f4a3c; --tape: rgba(150, 178, 140, 0.55); --dot: #7f9e88; }
+
+/* plain paper, no grid */
+.page-about .sb-paper { background: var(--paper); color: var(--ink); }
+/* one header per page */
+.page-about .sb .bp-title {
+  margin: 0.2rem 0 1rem; font: 600 1.45rem/1.2 var(--text); letter-spacing: -0.01em; text-transform: none; color: var(--ink);
+}
+.page-about .sb .bp-body { margin: 0 0 0.75rem; font: 400 0.95rem/1.62 var(--text); color: var(--ink); max-width: 34em; }
+.page-about .sb .bp-ink { color: var(--ink-2); }
+.page-about .sb .bp-kr { font-size: 0.92rem; line-height: 1.7; }
+.page-about .sb .bp-list, .page-about .sb .bp-list li { padding-left: 0; font: 400 0.93rem/1.6 var(--text); color: var(--ink); }
+.page-about .sb .bp-list { padding-left: 1.1rem; list-style: '– '; }
+.page-about .sb .bp-list li { margin-bottom: 0.25rem; }
+.page-about .sb .bp-list li::marker { color: var(--red-ink); }
+.page-about .sb .bp-list strong { font: 600 0.93rem/1.6 var(--text); color: var(--ink-2); }
+.page-about .sb .bp-link { font: 600 0.88rem/1 var(--text); letter-spacing: 0; text-transform: none; color: var(--ink-2); border-bottom-color: var(--ink-2); }
+.page-about .sb .bp-turn { font: 400 0.8rem/1 var(--text); letter-spacing: 0; text-transform: none; color: var(--red-ink); }
+
+/* label-maker tags */
+.page-about .sb .bp-tools { gap: 0.35rem 0.4rem; margin-top: 0.6rem; }
+.page-about .sb .bp-tools li,
+.page-about .sb .bp-strip {
+  font: 400 0.78rem/1 var(--type); letter-spacing: 0.02em; text-transform: none;
+  color: #fbf4ec; background: #a65a62; border: 0; padding: 0.32rem 0.55rem 0.28rem; border-radius: 1px;
+  box-shadow: 0 1px 1px rgba(60, 20, 20, 0.2);
+}
+.page-about .sb .bp--blue .bp-tools li { background: #6e8ba4; }
+.page-about .sb .bp-strip { display: inline-block; margin: 0; }
+.page-about .sb .bp-strip--foot { position: absolute; right: 3.4rem; bottom: 3.1rem; transform: rotate(-1deg); }
+.page-about .sb .is-right .bp-strip--foot { right: 2.2rem; }
+.page-about .sb .bp--green .bp-strip { background: #7d927f; }
+.page-about .sb .bp--blue .bp-strip { background: #7b97ad; }
+
+/* colour tab in the top corner */
+.page-about .sb .bp-tab { position: absolute; top: 0; width: 16px; height: 18%; background: var(--accent); opacity: 0.92; pointer-events: none; }
+.page-about .sb .is-left .bp-tab { left: 0.45rem; }
+.page-about .sb .is-right .bp-tab { right: 0.45rem; }
+
+/* washi tape */
+.page-about .sb .bp-washi {
+  position: absolute; width: 92px; height: 22px; pointer-events: none; z-index: 2;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.28) 0 6px, transparent 6px 12px),
+    var(--tape);
+  -webkit-mask: linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent calc(100% - 2px)),
+                repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 4px);
+  -webkit-mask-composite: source-over;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+}
+.page-about .sb .bp-washi--top { left: 50%; top: -10px; transform: translateX(-50%) rotate(-3deg); }
+.page-about .sb .bp-washi--corner { top: 14px; right: 3.2rem; transform: rotate(8deg); }
+.page-about .sb .is-right .bp-washi--corner { right: 4.2rem; }
+
+/* round dot stickers */
+.page-about .sb .bp-dot { position: absolute; border-radius: 50%; background: var(--dot); opacity: 0.85; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05); }
+.page-about .sb .bp-dot--a { width: 46px; height: 46px; right: 16%; bottom: 13%; }
+.page-about .sb .bp-dot--b { width: 30px; height: 30px; right: 12%; top: 40%; }
+.page-about .sb .bp-dot--c { width: 56px; height: 56px; right: 9%; bottom: 7%; opacity: 0.7; }
+.page-about .sb .bp-dot--d { width: 36px; height: 36px; right: 20%; bottom: 10%; }
+.page-about .sb .bp-dot--e { width: 42px; height: 42px; left: 40%; bottom: 9%; opacity: 0.75; }
+
+/* red dash-dot box */
+.page-about .sb .bp-box {
+  list-style: none; margin: 0.2rem 0 0.9rem; padding: 0.7rem 1rem; max-width: 18rem;
+  font: 400 0.95rem/1.75 var(--text); color: var(--ink);
+  border: 1.5px dashed var(--red-ink); border-radius: 1px;
+  background: rgba(248, 245, 232, 0.6);
+}
+.page-about .sb .bp-aside { position: absolute; right: 3.2rem; bottom: 3.2rem; margin: 0; font: 700 1.15rem/1 var(--hand); color: var(--red-ink); transform: rotate(-2deg); }
+
+/* the photo strip, taped onto the introduction page */
+.page-about .sb .bp-strip-photos {
+  position: relative; float: right; width: 26%; margin: 0 0 0.6rem 1rem; padding: 6px 6px 2px;
+  background: #fff; box-shadow: 0 3px 8px rgba(30, 30, 30, 0.16); transform: rotate(2deg);
+  display: flex; flex-direction: column; gap: 5px;
+}
+.page-about .sb .bp-strip-photos .photo-strip-frame { width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; overflow: hidden; }
+.page-about .sb .bp-strip-photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.page-about .sb .bp-strip-photos figcaption { display: none; }
+
+/* journal scans */
+.page-about .sb .bp-notes { gap: 0.5rem 0.6rem; margin-top: 0.5rem; }
+.page-about .sb .bp-notes .note-page { gap: 0.25rem; }
+.page-about .sb .bp-notes .note-page-frame { aspect-ratio: 1 / 1; overflow: hidden; }
+.page-about .sb .bp-notes .note-page-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.page-about .sb .bp-box li { font: inherit; color: inherit; }
+.page-about .sb .bp-notes .note-page-label, .page-about .sb .bp-notes .note-page-label b { font: 400 0.74rem/1.25 var(--text); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.page-about .sb .bp-notes .note-page-label b { display: block; font-weight: 700; color: var(--red-ink); }
+.page-about .sb .bp--green .bp-notes .note-page-label b { color: var(--accent); }
+
+/* ══ ABOUT — SCRAPBOOK, STICKY NOTES + RINGS (Dec 14, 2026) ══════
+   No binder outline. Sticky notes on the left name the pages; six rings
+   stand at the right (decoration only). A page slides out from under
+   the rings, then its stickers and photos pop on (--i staggers them).
+   Journal styles above are a copy of the binder's, scoped to .sb.
+   Script: about.html, "Scrapbook".
+   ══════════════════════════════════════════════════════════════ */
+.page-about .page-intro { border-bottom: 0; }
+.page-about .sb {
+  --ry1: 9%; --ry2: 22%; --ry3: 35%; --ry4: 65%; --ry5: 78%; --ry6: 91%;
+  max-width: 76rem; margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem) clamp(1.25rem, 4vw, 3rem) clamp(3.5rem, 7vw, 5.5rem);
+  display: grid; grid-template-columns: clamp(150px, 15vw, 190px) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start;
+  overflow-x: clip;
+}
+
+/* sticky notes */
+.page-about .sb-notes { position: sticky; top: calc(var(--nav-h, 56px) + 1.5rem); display: flex; flex-direction: column; gap: .9rem; padding-top: .6rem; }
+.page-about .sb-note {
+  position: relative; width: 100%; min-height: 5.4rem; padding: 1.35rem 1rem .9rem;
+  text-align: left; border: 0; cursor: pointer;
+  font: 700 1.45rem/1 var(--hand); color: #26262a;
+  background: linear-gradient(180deg, rgba(0,0,0,.035), transparent 22%), var(--note);
+  box-shadow: 0 1px 1px rgba(30,30,30,.08), 0 8px 14px -8px rgba(30,30,30,.35);
+  clip-path: polygon(0 0, 100% 0, 100% 86%, 90% 100%, 0 100%);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform .3s cubic-bezier(.2,.9,.3,1.3), box-shadow .3s ease;
+}
+.page-about .sb-note::before {   /* a strip of tape holding it on */
+  content: ""; position: absolute; top: -2px; left: 50%; width: 46%; height: 14px; transform: translateX(-50%) rotate(-2deg);
+  background: rgba(255,255,255,.55); box-shadow: 0 0 0 1px rgba(0,0,0,.03);
+}
+.page-about .sb-note::after {    /* folded corner */
+  content: ""; position: absolute; right: 0; bottom: 0; width: 10%; height: 14%;
+  background: linear-gradient(135deg, rgba(0,0,0,.14), rgba(0,0,0,.04));
+}
+.page-about .sb-note:hover { transform: rotate(0deg) translateX(6px); }
+.page-about .sb-note.is-on { transform: rotate(0deg) translateX(14px) scale(1.04); box-shadow: 0 2px 2px rgba(30,30,30,.1), 0 14px 22px -10px rgba(30,30,30,.45); }
+.page-about .sb-note:focus-visible { outline: 2px solid #213a6b; outline-offset: 4px; }
+
+/* stage: every page sits in the same cell; the rings stand at the right */
+.page-about .sb-stage { position: relative; display: grid; padding-right: 26px; }
+.page-about .sb-rings { position: absolute; z-index: 5; top: 0; bottom: 0; right: 0; width: 64px; pointer-events: none; }
+.page-about .sb-rings span {
+  position: absolute; right: 0; width: 60px; height: 16px; border-radius: 10px; transform: translateY(-50%);
+  background: linear-gradient(180deg, #eef0ee 0%, #b9c0bd 45%, #8e9693 70%, #cfd4d1 100%);
+  box-shadow: 0 2px 3px rgba(20,30,30,.3), inset 0 1px 0 rgba(255,255,255,.8);
+}
+.page-about .sb-rings span:nth-child(1) { top: var(--ry1); } .page-about .sb-rings span:nth-child(2) { top: var(--ry2); }
+.page-about .sb-rings span:nth-child(3) { top: var(--ry3); } .page-about .sb-rings span:nth-child(4) { top: var(--ry4); }
+.page-about .sb-rings span:nth-child(5) { top: var(--ry5); } .page-about .sb-rings span:nth-child(6) { top: var(--ry6); }
+
+.page-about .sb-page {
+  grid-area: 1 / 1; position: relative; min-height: 600px;
+  visibility: hidden; opacity: 0;
+  transform: translateX(calc(100% + 6rem)) rotate(4deg);
+  transform-origin: 100% 50%;
+  transition: transform .75s cubic-bezier(.22, .85, .25, 1), opacity .35s ease, visibility 0s linear .75s;
+}
+.page-about .sb-page.is-out { visibility: visible; opacity: 1; transform: none; transition: transform .75s cubic-bezier(.22, .85, .25, 1), opacity .3s ease, visibility 0s; }
+.page-about .sb-page.is-leaving { visibility: visible; opacity: 0; transform: translateX(45%) rotate(2deg); transition: transform .3s ease-in, opacity .26s ease-in, visibility 0s linear .3s; }
+
+.page-about .sb-paper {
+  position: relative; height: 100%; padding: clamp(2rem, 4vw, 3rem) clamp(4.5rem, 8vw, 6rem) clamp(2rem, 4vw, 3rem) clamp(1.8rem, 4vw, 3.2rem);
+  box-shadow: 0 1px 2px rgba(30,30,30,.08), 0 24px 40px -24px rgba(30,30,30,.35);
+  border-radius: 2px;
+}
+.page-about .sb .sb-paper > * { max-width: min(30rem, 52%); }
+.page-about .sb #sb-notes .sb-paper > * { max-width: none; }
+.page-about #sb-notes .sb-paper { padding-top: 3.4rem; }
+/* punched holes behind the rings */
+.page-about .sb-paper::after {
+  --hole: radial-gradient(circle, #F4F6F3 0 6px, rgba(0,0,0,.12) 6.5px, transparent 7.5px);
+  content: ""; position: absolute; top: 0; bottom: 0; right: 10px; width: 20px; pointer-events: none;
+  background:
+    var(--hole) 0 var(--ry1) / 20px 20px no-repeat, var(--hole) 0 var(--ry2) / 20px 20px no-repeat,
+    var(--hole) 0 var(--ry3) / 20px 20px no-repeat, var(--hole) 0 var(--ry4) / 20px 20px no-repeat,
+    var(--hole) 0 var(--ry5) / 20px 20px no-repeat, var(--hole) 0 var(--ry6) / 20px 20px no-repeat;
+}
+.page-about .sb .bp-title { font-size: 1.7rem; }
+
+/* stickers and photos: placed with --x / --y (% of the page), popping on after the page lands */
+.page-about .sb-deco { position: absolute; inset: 0 26px 0 0; pointer-events: none; z-index: 3; }
+.page-about .sb-item {
+  position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: var(--w, auto);
+  pointer-events: auto; opacity: 0; transform: rotate(var(--tilt, 0deg)) scale(.6);
+}
+.page-about .sb-page.is-out .sb-item {
+  opacity: 1; transform: rotate(var(--tilt, 0deg)) scale(1);
+  transition: transform .45s cubic-bezier(.3, 1.6, .5, 1) calc(.55s + var(--i, 0) * .11s), opacity .2s ease calc(.55s + var(--i, 0) * .11s);
+}
+.page-about .sb .sb-item.bp-strip { position: absolute; white-space: nowrap; }
+.page-about .sb-item .bp-strip-photos { float: none; width: 100%; margin: 0; transform: none; }
+.page-about .sb .sb-washi { top: -12px; left: 50%; transform: translateX(-50%) rotate(-4deg); width: 80px; }
+.page-about .sb .sb-washi-free { width: 104px; }
+.page-about .sb-photo { padding: 8px 8px 0; border: 0; background: #fff; cursor: zoom-in; box-shadow: 0 4px 12px rgba(30,30,30,.22); }
+.page-about .sb-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.page-about .sb-photo span { display: block; padding: .5rem .1rem .55rem; font: 400 1.05rem/1 var(--hand); color: #3a3a40; text-align: center; }
+.page-about .sb-page.is-out .sb-photo:hover { transform: rotate(0deg) scale(1.04); transition-delay: 0s; }
+.page-about .sb-dot { width: var(--d); height: var(--d); border-radius: 50%; background: var(--dot); opacity: .85; }
+.page-about .sb-page.is-out .sb-dot { opacity: .85; }
+.page-about .sb-star { width: var(--w); height: auto; }
+.page-about .sb-pixel { width: var(--w); image-rendering: pixelated; }
+.page-about .sb-hand { font: 700 1.5rem/1 var(--hand); color: var(--red-ink); white-space: nowrap; }
+.page-about .sb-stub {
+  display: flex; flex-direction: column; gap: .3rem; padding: .7rem 1.1rem .7rem 1.3rem;
+  background: #ead9bf; color: #3d2e1e; border-left: 2px dashed rgba(61,46,30,.35);
+  box-shadow: 0 3px 8px rgba(30,30,30,.18);
+}
+.page-about .sb-stub b { font: 400 1.05rem/1 var(--type); letter-spacing: .05em; }
+.page-about .sb-stub i { font: 400 .7rem/1 var(--type); font-style: normal; opacity: .75; }
+.page-about .sb-stub--b { background: #cadced; color: #1d3550; border-left-color: rgba(29,53,80,.35); }
+.page-about .sb-stamp {
+  display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%;
+  border: 2.5px solid rgba(147,48,63,.7); box-shadow: inset 0 0 0 4px #fdfcf7, inset 0 0 0 5.5px rgba(147,48,63,.6);
+  font: 400 1rem/1 var(--type); letter-spacing: .08em; color: rgba(147,48,63,.8);
+}
+.page-about .sb-page.is-out .sb-stamp { opacity: .85; }
+
+@media (max-width: 900px) {
+  .page-about .sb { grid-template-columns: minmax(0, 1fr); }
+  .page-about .sb .sb-paper > * { max-width: none; }
+  .page-about .sb-notes { position: static; flex-direction: row; overflow-x: auto; gap: .6rem; padding: .8rem .2rem 1rem; }
+  .page-about .sb-note { flex: 0 0 auto; width: auto; min-height: 0; padding: 1rem .9rem .7rem; font-size: 1.15rem; }
+  .page-about .sb-note.is-on { transform: translateY(6px); }
+  .page-about .sb-rings, .page-about .sb-paper::after { display: none; }
+  .page-about .sb-stage { padding-right: 0; }
+  .page-about .sb-page { min-height: 0; transition: none; transform: none; }
+  .page-about .sb-page:not(.is-out) { display: none; }
+  .page-about .sb-page.is-out { animation: sb-in .55s cubic-bezier(.22, .85, .25, 1); }
+  .page-about .sb-paper { height: auto; }
+  .page-about .sb-paper { padding: 1.8rem 1.3rem 1.5rem; }
+  .page-about .sb-deco { position: relative; inset: auto; display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; padding: 1.2rem .4rem 0; }
+  .page-about .sb-item { position: relative; left: auto; top: auto; }
+  .page-about .sb-photo, .page-about .sb-item:has(.bp-strip-photos) { width: 44%; }
+  .page-about .sb-dot, .page-about .sb-star { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-about .sb-page, .page-about .sb-page.is-out, .page-about .sb-page.is-leaving, .page-about .sb-item, .page-about .sb-page.is-out .sb-item, .page-about .sb-note { transition: none; }
+}
+
+@keyframes sb-in { from { transform: translateX(60%) rotate(3deg); opacity: 0; } to { transform: none; opacity: 1; } }
+
+
+/* ══ CASE STUDIES — ANCHOR DEPTH RAIL (Dec 14, 2026) ══════════════
+   Beside the contents list: a donut ring at the top, a rope paid
+   out behind Bee's anchor (IMG_/anchor.png, small copy anchor-small.webp),
+   and the anchor sinking to line up with the section being read.
+   A faint dotted line shows the depth still to go. case-toc.js.
+   ══════════════════════════════════════════════════════════════ */
+@media (min-width: 1100px) {
+  .page-case.has-toc .archive-container { grid-template-columns: 14rem minmax(0, 1fr); }
+  .case-toc-body { position: relative; display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: .6rem; }
+  .case-toc-body ol { padding-top: 1.1rem; padding-bottom: 2.6rem; gap: 0; }
+  .case-toc-body li { display: flex; align-items: flex-start; }
+  .case-toc-rail { position: relative; color: #2A5C82; }
+  .ctr-ring {   /* the donut the rope hangs from */
+    position: absolute; z-index: 1; left: 50%; top: -9px; width: 18px; height: 18px; transform: translateX(-50%);
+    border-radius: 50%; border: 5px solid #2A5C82; background: transparent; box-sizing: border-box;
+  }
+  .ctr-line { position: absolute; left: 50%; top: 9px; bottom: 0; border-left: 1.5px dotted rgba(42, 92, 130, .35); transform: translateX(-50%); }
+  .ctr-rope {
+    position: absolute; left: 50%; top: 9px; width: 3px; height: 0; transform: translateX(-50%);
+    background: repeating-linear-gradient(160deg, #c9a45c 0 3px, #8a6a2e 3px 5px);
+    border-radius: 2px;
+  }
+  .ctr-anchor {
+    position: absolute; left: 50%; top: 8px; width: 44px; height: 44px; margin-top: 0;
+    transform: translate(-50%, 0); will-change: transform; pointer-events: none;
+    filter: drop-shadow(0 2px 2px rgba(11, 30, 45, .25));
+  }
+  .case-toc a.is-current { color: #0B1E2D; }
+  .case-toc a.is-current::before { content: ""; display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ctr-anchor { transition: none; }
+}
+
+/* ND case study (Dec 14): the overview facts as a two-column list */
+.page-case .case-facts { margin: 0; display: grid; border-top: 1px solid var(--hairline-on-light, rgba(11,30,45,.16)); }
+.page-case .case-facts > div { display: grid; grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr); gap: 1rem; padding: .95rem 0; border-bottom: 1px solid var(--hairline-on-light, rgba(11,30,45,.16)); }
+.page-case .case-facts dt { font: 500 .72rem/1.6 'IBM Plex Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--moss); }
+.page-case .case-facts dd { margin: 0; font: 400 1rem/1.55 'Inter', 'Helvetica Neue', sans-serif; color: var(--evergreen); }
+@media (max-width: 600px) { .page-case .case-facts > div { grid-template-columns: minmax(0, 1fr); gap: .2rem; } }
+
+.page-case .nd-session-grid { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+@media (max-width: 600px) { .page-case .nd-session-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+
+/* Dec 14: "Back to projects" sits above the contents rail on wide screens */
+.case-toc-back { display: inline-block; white-space: nowrap; margin: 0 0 1.6rem; font: 500 .7rem/1.3 'IBM Plex Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--evergreen); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: .15rem; }
+.case-toc-back:hover { color: #2A5C82; }
+@media (min-width: 1100px) { .page-case.has-toc .archive-hero-back { display: none; } }
+
+/* case-facts with a header row (State / Intended behavior) */
+.page-case .case-facts--head { margin: 1.4rem 0 2rem; }
+.page-case .case-facts-head dt, .page-case .case-facts-head dd { font: 600 .68rem/1.6 'IBM Plex Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--evergreen); }
+.page-case .case-facts--head dt { text-transform: none; letter-spacing: 0; font: 600 .98rem/1.55 'Inter', 'Helvetica Neue', sans-serif; color: var(--evergreen); }
+.page-case .case-facts--head .case-facts-head dt { font: 600 .68rem/1.6 'IBM Plex Mono', monospace; letter-spacing: .16em; text-transform: uppercase; }
+
+/* Dec 14 (later): hero line sits inside the same side padding as the
+   typed text, so it's smaller; the name gets its own serif face */
+.page-home .wordmark--line { margin-left: var(--gutter); margin-right: var(--gutter); }
+.page-home .about .hero-name {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-weight: 500; font-size: clamp(1.9rem, 2.7vw, 2.8rem); line-height: 1.05; letter-spacing: 0;
+}
+
+/* ══ ABOUT — JELLYFISH TICKET LABELS (Dec 15, 2026) ══════════════
+   The sticky notes are now the teal stamp label from Bee's
+   Jellyfish-Ticket-Labels.pdf (second label, IMG_/label-teal.webp),
+   smaller; the page name sits in the label's blank middle.
+   ══════════════════════════════════════════════════════════════ */
+.page-about .sb { grid-template-columns: 190px minmax(0, 1fr); }
+.page-about .sb-notes { gap: .55rem; }
+.page-about .sb-note {
+  width: 180px; min-height: 0; height: auto; aspect-ratio: 560 / 152; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding-left: 16%;   /* the blank middle sits right of the jellyfish */
+  background: url("IMG_/label-teal.webp") center / 100% 100% no-repeat;
+  clip-path: none; box-shadow: none;
+  filter: drop-shadow(0 3px 4px rgba(20, 60, 60, .22));
+  font: 700 1rem/1 var(--hand); color: #134a48; letter-spacing: .01em;
+}
+.page-about .sb-note::before, .page-about .sb-note::after { content: none; }
+.page-about .sb-note:hover { transform: rotate(0deg) translateX(5px); }
+.page-about .sb-note.is-on { transform: rotate(0deg) translateX(12px) scale(1.04); box-shadow: none; filter: drop-shadow(0 6px 8px rgba(20, 60, 60, .32)); color: #0a3331; }
+@media (max-width: 900px) {
+  .page-about .sb { grid-template-columns: minmax(0, 1fr); }
+  .page-about .sb-note { width: 150px; padding: 0 0 0 16%; font-size: .9rem; }
+  .page-about .sb-note.is-on { transform: translateY(4px) scale(1.03); }
+}
+
+/* ══ ABOUT — SCRAPBOOK, NEATER (Dec 15, 2026, afternoon) ══════════
+   Labels straight and spaced, the open one tilted; the page is smaller
+   and stands left of small rings (not threaded on them); stickers and
+   photos float around the page (--x / --y are % of the whole area right
+   of the labels); everything on a page can be dragged (.sb-drag, script
+   in about.html).
+   ══════════════════════════════════════════════════════════════ */
+.page-about .sb { --pw: clamp(340px, 40vw, 460px); max-width: 80rem; }
+.page-about .sb-notes { gap: 1.05rem; padding-top: 1.4rem; }
+.page-about .sb-note,
+.page-about .sb-note:hover { transform: none; }
+.page-about .sb-note { white-space: nowrap; overflow: visible; color: #0e3f3d; text-shadow: 0 0 6px rgba(225, 245, 240, .9); }
+.page-about .sb-note:hover { transform: translateX(5px); }
+.page-about .sb-note.is-on { transform: translateX(14px) rotate(-4deg) scale(1.05); }
+
+.page-about .sb-stage { padding-right: 0; min-height: 640px; }
+.page-about .sb-page { min-height: 640px; }
+.page-about .sb-paper {
+  width: var(--pw); height: auto; min-height: 520px; margin-top: 1.2rem;
+  padding: 2rem 2rem 2.2rem;
+}
+.page-about .sb .sb-paper > * { max-width: none; }
+.page-about .sb .bp-title { font-size: 1.45rem; }
+.page-about .sb .bp-body, .page-about .sb .bp-list li { font-size: .92rem; }
+.page-about .sb-paper::after { content: none; }          /* no punched holes */
+.page-about .sb #sb-notes .bp-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* the scans in two columns */
+
+/* small rings, standing just right of the page */
+.page-about .sb-rings { left: calc(var(--pw) + 22px); right: auto; width: 30px; top: 1.2rem; bottom: auto; height: 520px; }
+.page-about .sb-rings span { width: 28px; height: 8px; border-radius: 6px; }
+
+/* stickers float over the whole area, not just the page */
+.page-about .sb-deco { inset: 0; }
+
+/* dragging */
+.page-about .sb-drag { translate: var(--dx, 0px) var(--dy, 0px); position: relative; }
+.page-about .sb-deco > .sb-drag { position: absolute; }
+@media (min-width: 901px) and (pointer: fine) {
+  .page-about .sb-drag { cursor: grab; }
+  .page-about .sb-drag.is-dragging { cursor: grabbing; user-select: none; }
+  .page-about .sb-drag.is-dragging, .page-about .sb-page.is-out .sb-drag.is-dragging { transition: none; filter: drop-shadow(0 10px 14px rgba(20, 30, 40, .25)); }
+  .page-about .sb-paper > .sb-drag:hover { outline: 1px dashed rgba(33, 58, 107, .25); outline-offset: 4px; }
+}
+.page-about .sb-sticker { width: var(--w); height: auto; filter: drop-shadow(0 3px 4px rgba(20, 30, 40, .2)); }
+
+@media (max-width: 900px) {
+  .page-about .sb-paper { width: auto; min-height: 0; margin-top: 0; }
+  .page-about .sb-stage, .page-about .sb-page { min-height: 0; }
+  .page-about .sb-deco > .sb-drag { position: relative; }
+  .page-about .sb-note.is-on { transform: translateY(4px) rotate(-3deg); }
+}
+
+/* ══ ABOUT — ONE PAGE (Dec 15, 2026, evening) ════════════════════
+   The six pages merged into "About me". Stickers: Major (grid-paper
+   card), Notes (two binder pages), Travel (a ticket). Highlighted
+   words: .sb-mark.
+   ══════════════════════════════════════════════════════════════ */
+.page-about .sb--single { --pw: clamp(360px, 44vw, 520px); }
+.page-about .sb--single .sb-paper { min-height: 0; padding: 2.2rem 2.3rem 2.4rem; }
+.page-about .sb--single .sb-rings { height: 100%; max-height: 640px; }
+.page-about .sb--single .bp-body { line-height: 1.65; }
+.page-about .sb-mark {
+  padding: 0 .15em; border-radius: 2px;
+  background: linear-gradient(transparent 52%, rgba(120, 190, 185, .45) 52%, rgba(120, 190, 185, .45) 92%, transparent 92%);
+}
+
+/* Major: grid-paper card with typed lines */
+.page-about .sb-major {
+  width: 260px; padding: 1.1rem 1.2rem 1.2rem;
+  background:
+    linear-gradient(rgba(60, 90, 110, .13) 1px, transparent 1px) 0 0 / 14px 14px,
+    linear-gradient(90deg, rgba(60, 90, 110, .13) 1px, transparent 1px) 0 0 / 14px 14px,
+    #fbfbf7;
+  box-shadow: 0 4px 12px rgba(30, 30, 30, .18);
+  color: #1c2a35;
+}
+.page-about .sb-major p { margin: 0; }
+.page-about .sb-major-head { font: 700 1.05rem/1.1 'Inter', 'Helvetica Neue', sans-serif; letter-spacing: .02em; text-transform: uppercase; margin-bottom: .7rem !important; }
+.page-about .sb-major p + p { margin-top: .55rem; }
+.page-about .sb-major b { display: block; font: 500 .74rem/1.35 var(--type, 'IBM Plex Mono', monospace); letter-spacing: .06em; text-transform: uppercase; }
+.page-about .sb-major span { display: block; font: 400 .68rem/1.3 var(--type, 'IBM Plex Mono', monospace); letter-spacing: .08em; color: rgba(28, 42, 53, .6); }
+
+/* Notes: binder pages as small taped prints */
+.page-about .sb-note-page img { aspect-ratio: 3 / 4; }
+
+/* Travel: a two-part ticket */
+.page-about .sb-ticket { display: flex; box-shadow: 0 4px 12px rgba(30, 30, 30, .2); color: #173a3c; }
+.page-about .sb-ticket-main, .page-about .sb-ticket-stub { display: flex; flex-direction: column; gap: .25rem; padding: .8rem 1rem; background: #cfe6e1; }
+.page-about .sb-ticket-main { border-radius: 6px 0 0 6px; }
+.page-about .sb-ticket-stub { border-radius: 0 6px 6px 0; border-left: 2px dashed rgba(23, 58, 60, .35); align-items: center; justify-content: center; background: #b9dad3; }
+.page-about .sb-ticket i { font: 500 .6rem/1 var(--type, 'IBM Plex Mono', monospace); font-style: normal; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+.page-about .sb-ticket b { font: 700 1.25rem/1 'Inter', 'Helvetica Neue', sans-serif; letter-spacing: .04em; }
+.page-about .sb-ticket-stub b { font-size: .95rem; }
+.page-about .sb-ticket span { font: 400 .68rem/1.2 var(--type, 'IBM Plex Mono', monospace); letter-spacing: .05em; }
+@media (max-width: 900px) {
+  .page-about .sb-major { width: 100%; max-width: 300px; }
+  .page-about .sb-note-page { width: 44% !important; }
+}
+
+/* ══ ABOUT — DRAG THE PAGE, RINGS ON THE PAGE (Dec 15, 2026, late) ══
+   The written page moves as one piece (not its text boxes); the label
+   moves too. Six punched holes on the page's right edge in two groups
+   of three, evenly spaced, with a small ring through each.
+   Label: the art and its shadow sit on ::before, behind the text, so
+   Safari doesn't drop the text (a filter + transform on the same
+   element made it vanish there).
+   ══════════════════════════════════════════════════════════════ */
+.page-about .sb-note {
+  position: relative; isolation: isolate;
+  background: none; filter: none;
+}
+.page-about .sb-note::before {
+  content: ""; position: absolute; inset: 0; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+  transform: none; box-shadow: none;
+  background: url("IMG_/label-teal.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 3px 4px rgba(20, 60, 60, .22));
+}
+.page-about .sb-note.is-on { filter: none; }
+.page-about .sb-note.is-on::before { filter: drop-shadow(0 6px 8px rgba(20, 60, 60, .32)); }
+.page-about .sb-note-text { position: relative; display: block; transform: translateZ(0); font: inherit; letter-spacing: inherit; color: inherit; }
+
+.page-about .sb-paper { --ring-gap: 44px; --ring-edge: 64px; padding-right: calc(2.3rem + 46px); }
+.page-about .sb-binding { position: absolute; z-index: 2; top: 0; bottom: 0; right: 0; width: 46px; pointer-events: none; }
+.page-about .sb-binding span { position: absolute; right: 18px; width: 13px; height: 13px; margin-top: -6.5px; border-radius: 50%; background: #F4F6F3; box-shadow: inset 0 1.5px 2px rgba(0, 0, 0, .22); }
+.page-about .sb-binding span::after {   /* the ring, through the hole and out past the edge */
+  content: ""; position: absolute; left: 4px; top: 50%; width: 38px; height: 9px; margin-top: -4.5px; border-radius: 6px;
+  background: linear-gradient(180deg, #eef0ee 0%, #b9c0bd 45%, #8e9693 70%, #cfd4d1 100%);
+  box-shadow: 0 2px 3px rgba(20, 30, 30, .3), inset 0 1px 0 rgba(255, 255, 255, .8);
+}
+.page-about .sb-binding span:nth-child(1) { top: var(--ring-edge); }
+.page-about .sb-binding span:nth-child(2) { top: calc(var(--ring-edge) + var(--ring-gap)); }
+.page-about .sb-binding span:nth-child(3) { top: calc(var(--ring-edge) + 2 * var(--ring-gap)); }
+.page-about .sb-binding span:nth-child(4) { top: calc(100% - var(--ring-edge) - 2 * var(--ring-gap)); }
+.page-about .sb-binding span:nth-child(5) { top: calc(100% - var(--ring-edge) - var(--ring-gap)); }
+.page-about .sb-binding span:nth-child(6) { top: calc(100% - var(--ring-edge)); }
+.page-about .sb-paper > .sb-drag:hover { outline: none; }
+@media (max-width: 900px) {
+  .page-about .sb-paper { padding-right: calc(1.3rem + 40px); }
+  .page-about .sb-binding span::after { width: 30px; }
+}
+
+/* Dec 15 (later still): no rings, just the six holes; the written page
+   sits under everything (stickers, photos and the label stay on top,
+   even while the page is dragged). */
+.page-about .sb-binding span::after { content: none; }
+.page-about .sb-binding span { width: 14px; height: 14px; margin-top: -7px; right: 20px; background: #F4F6F3; box-shadow: inset 0 2px 3px rgba(0, 0, 0, .25), 0 0 0 1px rgba(0, 0, 0, .04); }
+.page-about .sb-paper { z-index: 0; }
+.page-about .sb-deco { z-index: 3; }
+.page-about .sb-notes { position: relative; z-index: 6; }
+@media (max-width: 900px) { .page-about .sb-notes { position: static; } }
+.page-about.sb-dragging, .page-about.sb-dragging * { user-select: none; -webkit-user-select: none; }
+.page-about .sb-note { user-select: none; -webkit-user-select: none; }
+
+/* ══ ABOUT — CENTRED SPREAD (Dec 15, 2026, night) ════════════════
+   The written page sits in the middle with its label pinned to its
+   top-left corner; the page heading lines up with the page's left edge.
+   Left: Major card + film strip of photos. Right: note scans (no border,
+   no caption) + ticket. Stickers are placed as % of the whole spread.
+   ══════════════════════════════════════════════════════════════ */
+.page-about { --pw: clamp(360px, 38vw, 520px); }
+.page-about .sb--spread { --pw: clamp(360px, 38vw, 520px); display: block; max-width: 78rem; margin: 0 auto; padding: 1rem 2rem 4rem; overflow-x: clip; }
+.page-about .sb--spread .sb-stage { display: grid; min-height: 760px; }
+.page-about .sb--spread .sb-page { min-height: 760px; }
+.page-about .sb--spread .sb-paper { width: var(--pw); margin: 1.8rem auto 0; }
+.page-about .sb--spread .sb-notes {
+  position: absolute; z-index: 6; top: .2rem; left: calc(50% - var(--pw) / 2 - 34px);
+  display: block; padding: 0; gap: 0;
+}
+.page-about .sb-indent { text-indent: 1.6em; }
+
+/* heading lines up with the page */
+@media (min-width: 901px) {
+  .page-about .page-intro { padding-left: 0; padding-right: 0; }
+  .page-about .page-intro h1 { width: auto; max-width: none; margin-left: calc(50% - var(--pw) / 2); margin-right: 0; }
+}
+
+/* film strip of photos */
+.page-about .sb-film {
+  display: flex; flex-direction: column; gap: 10px; padding: 14px 24px;
+  background:
+    repeating-linear-gradient(180deg, #f3efe4 0 7px, transparent 7px 16px) 7px 6px / 9px 100% no-repeat,
+    repeating-linear-gradient(180deg, #f3efe4 0 7px, transparent 7px 16px) calc(100% - 7px) 6px / 9px 100% no-repeat,
+    #161616;
+  border-radius: 2px; box-shadow: 0 6px 14px rgba(20, 20, 20, .3);
+}
+.page-about .sb-film-frame { display: block; width: 150px; padding: 0; border: 0; background: #000; cursor: zoom-in; }
+.page-about .sb-film-frame img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* note scans: the scan itself, no white border, no caption */
+.page-about .sb-scan { padding: 0; border: 0; background: none; cursor: zoom-in; width: var(--w); }
+.page-about .sb-scan img { display: block; width: 100%; height: auto; box-shadow: 0 5px 14px rgba(20, 20, 20, .25); }
+
+@media (max-width: 900px) {
+  .page-about .sb--spread { padding: 1rem 1.1rem 3rem; }
+  .page-about .sb--spread .sb-stage, .page-about .sb--spread .sb-page { min-height: 0; }
+  .page-about .sb--spread .sb-paper { width: auto; margin-top: 3.4rem; }
+  .page-about .sb--spread .sb-notes { left: 0; top: 0; }
+  .page-about .sb-film { flex-direction: row; padding: 22px 12px; background:
+    repeating-linear-gradient(90deg, #f3efe4 0 7px, transparent 7px 16px) 6px 7px / 100% 8px no-repeat,
+    repeating-linear-gradient(90deg, #f3efe4 0 7px, transparent 7px 16px) 6px calc(100% - 7px) / 100% 8px no-repeat, #161616; }
+  .page-about .sb-film-frame { width: 30%; flex: 1; }
+  .page-about .sb-scan { width: 44% !important; }
+}
+
+/* Dec 15 (night, later): heading starts 1/6 of the way in; bigger label
+   text; no "About me" title in the page; bracketed words that each turn
+   their own colour on hover; photos as captionless polaroids. */
+@media (min-width: 901px) {
+  .page-about .page-intro h1 { margin-left: calc(100vw / 6); }
+}
+.page-about .sb-note { font-size: 1.3rem; padding-left: 14%; }
+.page-about .sb--spread .sb-notes { left: calc(50% - var(--pw) / 2 - 44px); top: -.2rem; }
+.page-about .sb-note { width: 200px; }
+
+.page-about .sb-word { font-weight: 600; color: #1f2a33; transition: color .2s ease; cursor: default; white-space: nowrap; }
+.page-about .sb-word--1:hover { color: #2a7f8a; }
+.page-about .sb-word--2:hover { color: #c0553a; }
+.page-about .sb-word--3:hover { color: #6a5bb0; }
+.page-about .sb-word--4:hover { color: #3f8a4f; }
+
+.page-about .sb-polaroid {
+  width: 170px; padding: 9px 9px 34px; border: 0; background: #fdfdfb; cursor: zoom-in;
+  box-shadow: 0 5px 14px rgba(20, 20, 20, .22);
+}
+.page-about .sb-polaroid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+@media (max-width: 900px) {
+  .page-about .sb-note { width: 170px; font-size: 1.1rem; }
+  .page-about .sb-polaroid { width: 44%; }
+}
+
+/* Dec 15 (night, last): two hover colours that alternate across the
+   bracketed words; the written page is narrower and taller. */
+.page-about .sb-word--1:hover, .page-about .sb-word--3:hover { color: #2a7f8a; }
+.page-about .sb-word--2:hover, .page-about .sb-word--4:hover { color: #c0553a; }
+.page-about .sb--spread { --pw: clamp(320px, 30vw, 430px); }
+@media (min-width: 901px) {
+  .page-about .sb--spread .sb-paper { min-height: 640px; padding-top: 2.6rem; }
+}
+
+/* ══ ABOUT — A LITTLE SMALLER, MORE ROOM UNDER THE NAV (Dec 15, 2026) ══
+   Pieces shrink about 15%; font sizes stay as they are. */
+@media (min-width: 901px) {
+  .page-about .page-intro { padding-top: calc(var(--nav-h) + 3.6rem); padding-bottom: 1.6rem; }
+  .page-about .sb--spread { --pw: clamp(300px, 26vw, 370px); }
+  .page-about .sb--spread .sb-stage, .page-about .sb--spread .sb-page { min-height: 660px; }
+  .page-about .sb--spread .sb-paper { min-height: 560px; padding: 2.2rem calc(1.9rem + 40px) 2rem 1.9rem; }
+  .page-about .sb-note { width: 176px; }
+  .page-about .sb--spread .sb-notes { left: calc(50% - var(--pw) / 2 - 38px); }
+  .page-about .sb-major { width: 224px; padding: .95rem 1rem 1rem; }
+  .page-about .sb-polaroid { width: 145px; padding: 8px 8px 28px; }
+  .page-about .sb-ticket-main, .page-about .sb-ticket-stub { padding: .65rem .85rem; }
+  .page-about .sb-paper { --ring-gap: 38px; --ring-edge: 54px; }
+  .page-about .sb-binding span { right: 16px; width: 12px; height: 12px; margin-top: -6px; }
+}
+
+/* ══ Dec 16: the About page is A5 (148 × 210 mm, 1 : 1.419), like Bee's
+   own paper; home tickets sit straight and tilt only on hover. ══ */
+@media (min-width: 901px) {
+  .page-about .sb--spread { --pw: 420px; }
+  .page-about .sb--spread .sb-paper { min-height: 0; height: auto; aspect-ratio: 148 / 210; overflow: hidden; }
+}
+.page-home .tk, .page-home .tk:nth-child(even) { --tilt: 0deg; }
+.page-home .tk:hover, .page-home .tk:focus-visible, .page-home .tk.is-hot { transform: rotate(-.8deg) translateY(-5px); }
+.page-home .tk:nth-child(even):hover, .page-home .tk:nth-child(even):focus-visible { transform: rotate(.8deg) translateY(-5px); }

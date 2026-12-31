@@ -442,6 +442,14 @@
     }));
     const go = w.querySelector('.at-go');
     if (go && it.open === 'modal') go.addEventListener('click', e => { e.preventDefault(); window.openPlay(it.href, it.title, !!it.tabs); });
+    // the thumbnail opens the project too (Dec 15)
+    const shot = w.querySelector('.at-shot');
+    if (go && shot) {
+      shot.classList.add('is-link');
+      shot.setAttribute('role', 'link');
+      shot.setAttribute('aria-label', it.go + ': ' + it.title);
+      shot.addEventListener('click', () => go.click());
+    }
     return w;
   }
   function place(w, it, nearStar) {
@@ -523,9 +531,12 @@
   introWin.setAttribute('aria-label', 'Atlas');
   introWin.querySelector('.at-x').addEventListener('click', () => { introWin.hidden = true; });
   wins.__intro = introWin;
-  // the Atlas index sits top right
-  introWin.style.top = '16px'; introWin.style.zIndex = ++z;
-  const pinIntro = () => { introWin.style.left = Math.max(16, map.clientWidth - introWin.offsetWidth - 16) + 'px'; };
+  // the Atlas index sits right of centre, nearer the clock (Dec 15)
+  introWin.style.zIndex = ++z;
+  const pinIntro = () => {
+    introWin.style.left = Math.max(16, Math.min(map.clientWidth - introWin.offsetWidth - 16, map.clientWidth * .6)) + 'px';
+    introWin.style.top = Math.max(16, map.clientHeight * .14) + 'px';
+  };
   pinIntro(); requestAnimationFrame(pinIntro);
 
   toggle.addEventListener('click', () => {
@@ -573,10 +584,13 @@
   function canvasHTML(p, work) {
     const back = p.back
       ? '<div class="cv-f cv-back cv-back--art"><img src="' + p.back + '" alt="" draggable="false"></div>'
-      : '<div class="cv-f cv-back"><i class="cv-wood cv-wood--h"></i><i class="cv-wood cv-wood--v"></i>' +
-        '<i class="cv-wood cv-edge cv-edge--t"></i><i class="cv-wood cv-edge cv-edge--b"></i><i class="cv-wood cv-edge cv-edge--l"></i><i class="cv-wood cv-edge cv-edge--r"></i>' +
-        '<i class="cv-key cv-key--tl"></i><i class="cv-key cv-key--tr"></i><i class="cv-key cv-key--bl"></i><i class="cv-key cv-key--br"></i>' +
-        '<span class="cv-label"><b>' + p.title + '</b><i>' + ISLANDS[work.isle].name + '</i><em>Solbee Lee</em></span></div>';
+      // stretcher bars with real depth (Dec 15): the fabric sits just behind
+      // the painting; the four bars and a cross-brace stand out to the back,
+      // the canvas folds over their outer half and is stapled down
+      : '<div class="cv-f cv-fabric"></div>' +
+        ['t', 'b', 'l', 'r'].map(s => '<i class="cv-bar cv-bar--' + s + '"></i><i class="cv-in cv-in--' + s + '"></i>').join('') +
+        '<i class="cv-brace"></i><i class="cv-brace-side cv-brace-side--a"></i><i class="cv-brace-side cv-brace-side--b"></i>' +
+        '<span class="cv-label"><b>' + p.title + '</b><i>' + ISLANDS[work.isle].name + '</i><em>Solbee Lee</em></span>';
     return '<div class="cv-obj" style="--img:url(\'' + p.src + '\')">' +
       '<div class="cv-f cv-front"><img src="' + p.src + '" alt="' + p.title + '" draggable="false"></div>' + back +
       '<div class="cv-f cv-r"></div><div class="cv-f cv-l"></div><div class="cv-f cv-t"></div><div class="cv-f cv-b"></div></div>';
@@ -590,7 +604,10 @@
     let w = maxW, h = w * ar;
     if (h > maxH) { h = maxH; w = h / ar; }
     o.style.setProperty('--w', Math.round(w) + 'px'); o.style.setProperty('--h', Math.round(h) + 'px');
-    o.style.setProperty('--d', Math.round(Math.max(14, Math.min(w, h) * .045)) + 'px');
+    const m = Math.min(w, h);
+    o.style.setProperty('--d', Math.round(Math.max(22, m * .08)) + 'px');   // thickness
+    o.style.setProperty('--e', Math.round(Math.max(16, m * .085)) + 'px');  // stretcher bar width
+    o.classList.toggle('is-wide', w > h);                                   // brace runs across the short side
   }
   function showPiece(i, spin) {
     vAt = (i + vWork.pieces.length) % vWork.pieces.length;

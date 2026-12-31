@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <title>Solbee Lee — 비나리 and the Jellyfish</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="main.css?v=20261127a">
+  <link rel="stylesheet" href="main.css?v=20261214d">
 </head>
 
 <body class="page-case page-eunara">
@@ -24,13 +24,9 @@
   <header class="archive-hero">
     <div class="archive-hero-text">
       <a href="index.html" class="archive-hero-back" id="case-back-link">← Back to Projects</a>
-      <p class="archive-hero-eyebrow">Personal Project · Two macOS Companions</p>
       <h1>비나리 and the Jellyfish</h1>
+      <p class="archive-hero-eyebrow">Personal Project · Two macOS Companions</p>
       <p class="archive-hero-desc">An AI thinking partner for unfinished thoughts, and a jellyfish pet that just keeps you company.</p>
-      <div class="archive-meta">
-        <span class="archive-pill"><strong>Timeline</strong> Aug 17, 2026 – Present</span>
-        <span class="archive-pill"><strong>Tools</strong> Claude · ChatGPT · Piskel</span>
-      </div>
     </div>
   </header>
 
@@ -39,29 +35,43 @@
     <div class="archive-container">
       <div class="archive-body">
 
-        <!-- 01 TWO COMPANIONS — each with its own status and visual -->
+        <!-- Rewritten Dec 14 by Bee. Order: title, role, timeline, skills,
+             status, medium / stack, contents (the rail, from the section
+             labels), then the writing. -->
+
+        <!-- 01 OVERVIEW -->
         <section class="archive-section">
-          <p class="archive-section-label">01 — Two companions</p>
-          <p>Two answers to one question: how can something on your desktop help without getting in the way? One talks; one just keeps you company.</p>
+          <p class="archive-section-label">01 — Overview</p>
+          <dl class="case-facts">
+            <div><dt>Role</dt><dd>—</dd></div>
+            <div><dt>Timeline</dt><dd>Aug, 2026 – Present</dd></div>
+            <div><dt>Skills</dt><dd>Interaction Design · AI-Assisted Development · Prototyping</dd></div>
+            <div><dt>Status</dt><dd>On build</dd></div>
+            <div><dt>Medium / Stack</dt><dd>Claude, Gemini, ChatGPT, Piskel, Electron</dd></div>
+          </dl>
+        </section>
+
+        <!-- 02 COMPONENTS -->
+        <section class="archive-section">
+          <p class="archive-section-label">02 — Components</p>
+          <p>I’m building two desktop companions. 비나리 is an agent you open when you want to talk through an idea. The jellyfish is a pet that keeps you company while you work.</p>
           <div class="dk-pair">
-            <a class="dk-intro" href="#binari">
+            <a class="dk-intro" href="#binari-context">
               <img src="IMG_/eunara/eunara-front.png" alt="비나리, pixel-art character with sky-blue hair and a navy sailor hat" loading="lazy">
-              <span class="cs-badge cs-badge--plan">Concept · AI not chosen yet</span>
               <b>비나리 (Binari)</b>
-              <span>An AI thinking partner for catching an unfinished thought before it's gone.</span>
+              <span>Explore 비나리 →</span>
             </a>
-            <a class="dk-intro" href="#jellyfish">
+            <a class="dk-intro" href="#jellyfish-context">
               <img class="dk-pixel" src="IMG_/eunara/idle_blink.png" alt="The jellyfish pet, a round pixel-art moon jellyfish with a sleepy face" loading="lazy">
-              <span class="cs-badge cs-badge--sim">Drawing states · 5 drawn, 1 animated</span>
               <b>The jellyfish</b>
-              <span>A desktop pet with no AI: hand-drawn states that react to what you're doing.</span>
+              <span>Explore the Jellyfish →</span>
             </a>
           </div>
         </section>
 
-        <!-- ═══ 비나리 ═══ -->
-        <section class="archive-section" id="binari">
-          <p class="archive-section-label">02 — 비나리: catch a thought</p>
+        <!-- 03 BINARI CONTEXT -->
+        <section class="archive-section" id="binari-context">
+          <p class="archive-section-label">03 — 비나리 (Binari) Context</p>
           <p class="cs-lead">You're mid-task and an idea surfaces. 비나리 lets you set it down in one click, asks one question to grow it, then gets out of the way until you come back.</p>
           <div class="dk-steps">
             <figure>
@@ -106,9 +116,11 @@
           </div>
         </section>
 
-        <section class="archive-section">
-          <p class="archive-section-label">03 — 비나리: her look</p>
+        <!-- 04 BINARI DESIGN -->
+        <section class="archive-section" id="binari-design">
+          <p class="archive-section-label">04 — 비나리 (Binari) Design</p>
           <p>Hand-drawn pixel art, with jellyfish-inspired details like the off-shoulder jacket and long ribbons. Still testing whether she should roam the screen's edge and be draggable.</p>
+          <p class="cs-note">Views · Front · Back · Moving</p>
           <div class="ea-portholes">
             <div class="ea-porthole"><div class="ea-porthole-ring"><img class="ea-porthole-img" src="IMG_/eunara/eunara-front.png" alt="비나리 character sprite, front view" loading="lazy"></div><div class="ea-porthole-label">Front</div></div>
             <div class="ea-porthole"><div class="ea-porthole-ring"><img class="ea-porthole-img" src="IMG_/eunara/eunara-back.png" alt="비나리 character sprite, back view" loading="lazy"></div><div class="ea-porthole-label">Back</div></div>
@@ -125,10 +137,10 @@
           </ul>
         </section>
 
-        <!-- ═══ JELLYFISH ═══ -->
-        <section class="archive-section" id="jellyfish">
-          <p class="archive-section-label">04 — The jellyfish: on your desktop</p>
-          <p class="cs-lead">No AI, no chat. It sits on your screen and changes state with what you're doing, so it feels present without asking for anything.</p>
+        <!-- 05 JELLYFISH CONTEXT -->
+        <section class="archive-section" id="jellyfish-context">
+          <p class="archive-section-label">05 — Jellyfish Context</p>
+          <p class="cs-lead">The jellyfish sits on your screen and changes state with what you’re doing. A blink or a peek from the edge gives it a presence while you work, without asking for your attention.</p>
           <div class="jf">
             <div class="dk-desk dk-desk--big" id="jf-desk" data-state="idle">
               <div class="dk-menubar"></div>
@@ -144,22 +156,22 @@
               <button type="button" role="tab" data-state="overheat">Overheat</button>
               <button type="button" role="tab" data-state="chill">Chilling</button>
             </div>
-            <p class="jf-trigger"><span class="cs-badge cs-badge--plan">Planned trigger</span> <span id="jf-trigger">Nothing is happening, so it floats and blinks.</span></p>
+            <p class="jf-trigger"><span id="jf-trigger">Floats and blinks during a quiet moment.</span></p>
           </div>
         </section>
 
-        <section class="archive-section">
-          <p class="archive-section-label">05 — The jellyfish: states</p>
-          <p>Its behaviors take cues from Comnyang, a pixel-cat desktop app, but it has its own body and way of moving. Triggers are planned; none are wired up yet.</p>
-          <div class="cs-matrix cs-matrix--jf">
-            <div class="cs-mrow cs-mrow--head" aria-hidden="true"><span>State</span><span>Planned trigger</span><span>Art</span></div>
-            <div class="cs-mrow"><span><b>Idle</b></span><span>Nothing happening</span><span><em class="cs-badge cs-badge--fig">Drawn</em></span></div>
-            <div class="cs-mrow"><span><b>Peek</b></span><span>Tucked at the screen edge; the cursor comes near</span><span><em class="cs-badge cs-badge--fig">Drawn</em></span></div>
-            <div class="cs-mrow"><span><b>Thinking along</b></span><span>You're typing</span><span><em class="cs-badge cs-badge--fig">Drawn</em> 4 frames</span></div>
-            <div class="cs-mrow"><span><b>Overheat</b></span><span>The computer is working hard</span><span><em class="cs-badge cs-badge--sim">Animated</em> 7 frames</span></div>
-            <div class="cs-mrow"><span><b>Chilling</b></span><span>After you take a break</span><span><em class="cs-badge cs-badge--fig">Drawn</em></span></div>
-            <div class="cs-mrow"><span><b>Pomodoro, fixed message, agent-done, mochi drag</b></span><span>—</span><span><em class="cs-badge cs-badge--plan">Not drawn</em></span></div>
-          </div>
+        <!-- 06 JELLYFISH FULL RUN THROUGH -->
+        <section class="archive-section" id="jellyfish-run">
+          <p class="archive-section-label">06 — Jellyfish Full Run Through</p>
+          <p>The jellyfish is a full desktop prototype. It runs in Electron from the terminal and is also available as a downloadable app. Its movements take cues from Comnyang, a pixel-cat desktop app. I drew five states around moments in a work session.</p>
+          <dl class="case-facts case-facts--head">
+            <div class="case-facts-head" aria-hidden="true"><dt>State</dt><dd>Intended behavior</dd></div>
+            <div><dt>Idle</dt><dd>Floats and blinks during a quiet moment.</dd></div>
+            <div><dt>Peek</dt><dd>Peeks out when the cursor approaches the screen edge.</dd></div>
+            <div><dt>Thinking along</dt><dd>Keeps you company as you type.</dd></div>
+            <div><dt>Overheat</dt><dd>Shifts from blue to red across seven frames when the computer is working hard.</dd></div>
+            <div><dt>Chilling</dt><dd>Settles down after you take a break.</dd></div>
+          </dl>
           <div class="ea-anim-row">
             <figure class="ea-anim" data-frames="IMG_/eunara/web/overheat-1.png|IMG_/eunara/web/overheat-2.png|IMG_/eunara/web/overheat-3.png|IMG_/eunara/web/overheat-4.png|IMG_/eunara/web/overheat-5.png|IMG_/eunara/web/overheat-6.png|IMG_/eunara/web/overheat-7.png" data-ms="240">
               <div class="ea-anim-stage"><img src="IMG_/eunara/web/overheat-1.png" alt="Desktop jellyfish overheating, changing from blue to pink to red" width="520"></div>
@@ -169,12 +181,12 @@
           </div>
         </section>
 
-        <!-- NEXT -->
+        <!-- 07 NEXT STEP -->
         <section class="archive-section">
-          <p class="archive-section-label">06 — Next steps</p>
+          <p class="archive-section-label">07 — Next Step</p>
           <div class="archive-two-col">
-            <div class="archive-card"><h3>비나리</h3><ul class="archive-bullets"><li>Choose the AI</li><li>Build the chat and thread memory</li><li>Draw her side profiles</li></ul></div>
-            <div class="archive-card"><h3>The jellyfish</h3><ul class="archive-bullets"><li>Animate the drawn states</li><li>Wire up the triggers</li><li>Give it a name</li></ul></div>
+            <div class="archive-card"><h3>비나리</h3><p>Choose the AI, build the chat and thread memory, and draw her side profiles.</p></div>
+            <div class="archive-card"><h3>The jellyfish</h3><p>I’m refining how the jellyfish moves in each state and how one motion leads into the next, getting the prototype ready for everyday use.</p></div>
           </div>
         </section>
 
@@ -198,11 +210,11 @@
       var trigger = document.getElementById('jf-trigger');
       var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       var S = {
-        idle:     { f: ['IMG_/eunara/idle_blink.png', 'IMG_/eunara/thinking_f1_rest.png'], ms: 900, t: 'Nothing is happening, so it floats and blinks.' },
-        peek:     { f: ['IMG_/eunara/peeking_v2.png'], t: 'It hides at the screen edge and peeks out when your cursor comes near.' },
-        think:    { f: ['IMG_/eunara/thinking_f1_rest.png', 'IMG_/eunara/thinking_f2_left.png', 'IMG_/eunara/thinking_f3_center.png', 'IMG_/eunara/thinking_f4_right.png'], ms: 420, t: 'You’re typing, so it looks around and thinks along with you.' },
-        overheat: { f: ['IMG_/eunara/web/overheat-1.png', 'IMG_/eunara/web/overheat-2.png', 'IMG_/eunara/web/overheat-3.png', 'IMG_/eunara/web/overheat-4.png', 'IMG_/eunara/web/overheat-5.png', 'IMG_/eunara/web/overheat-6.png', 'IMG_/eunara/web/overheat-7.png'], ms: 380, t: 'Your computer is working hard, so it heats up from blue to red.' },
-        chill:    { f: ['IMG_/eunara/chilling.png'], t: 'You took a break, so it relaxes too.' }
+        idle:     { f: ['IMG_/eunara/idle_blink.png', 'IMG_/eunara/thinking_f1_rest.png'], ms: 900, t: 'Floats and blinks during a quiet moment.' },
+        peek:     { f: ['IMG_/eunara/peeking_v2.png'], t: 'Peeks out when the cursor approaches the screen edge.' },
+        think:    { f: ['IMG_/eunara/thinking_f1_rest.png', 'IMG_/eunara/thinking_f2_left.png', 'IMG_/eunara/thinking_f3_center.png', 'IMG_/eunara/thinking_f4_right.png'], ms: 420, t: 'Keeps you company as you type.' },
+        overheat: { f: ['IMG_/eunara/web/overheat-1.png', 'IMG_/eunara/web/overheat-2.png', 'IMG_/eunara/web/overheat-3.png', 'IMG_/eunara/web/overheat-4.png', 'IMG_/eunara/web/overheat-5.png', 'IMG_/eunara/web/overheat-6.png', 'IMG_/eunara/web/overheat-7.png'], ms: 380, t: 'Shifts from blue to red across seven frames when the computer is working hard.' },
+        chill:    { f: ['IMG_/eunara/chilling.png'], t: 'Settles down after you take a break.' }
       };
       Object.keys(S).forEach(function (k) { S[k].f.forEach(function (src) { new Image().src = src; }); });
       var timer = null;
@@ -273,7 +285,8 @@
     })();
   </script>
 
-  <script src="case-toc.js?v=20261127a"></script>
+  <script src="case-toc.js?v=20261214d"></script>
 
+  <script src="compass.js?v=20261215a"></script>
 </body>
 </html>

@@ -89,44 +89,49 @@
   });
 })();
 
-// Project names beside the tickets (Nov 24): hovering or focusing a name
-// lifts its ticket, the ticket in view marks its name, and clicking a name
-// tears that ticket (a modified click just follows the link).
+// Filter (Dec 14): RIDE shows every project, A to Z by name; MEDIUM shows
+// one medium at a time (the chips). VIEW THE ATLAS is a plain link.
+// Tickets fade out, the grid reflows, the kept ones fade back in.
 (function () {
-  const rows = [...document.querySelectorAll('.tk-row[data-ticket]')];
-  const tickets = [...document.querySelectorAll('.tk')];
-  if (!rows.length || !tickets.length) return;
-  rows.forEach(row => {
-    const ticket = tickets[+row.dataset.ticket];
-    if (!ticket) return;
-    const on = () => ticket.classList.add('is-hot');
-    const off = () => ticket.classList.remove('is-hot');
-    row.addEventListener('pointerenter', on);
-    row.addEventListener('pointerleave', off);
-    row.addEventListener('focus', on);
-    row.addEventListener('blur', off);
-    row.addEventListener('click', event => {
-      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      const r = ticket.getBoundingClientRect();
-      const inView = r.top >= 0 && r.bottom <= innerHeight;
-      if (!inView) ticket.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
-      setTimeout(() => ticket.click(), inView ? 0 : 450);
-    });
-  });
-  // mark the name of the ticket nearest the middle of the screen
-  let ticking = false;
-  function mark() {
-    ticking = false;
-    const mid = innerHeight / 2;
-    let best = 0, dist = Infinity;
-    tickets.forEach((t, i) => {
-      const r = t.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid);
-      if (d < dist) { dist = d; best = i; }
-    });
-    rows.forEach(row => row.classList.toggle('is-current', +row.dataset.ticket === best));
+  const bar = document.querySelector('.tk-filter');
+  const grid = document.querySelector('.tk-grid');
+  if (!bar || !grid) return;
+  const tickets = [...grid.querySelectorAll('.tk')];
+  const modes = [...bar.querySelectorAll('.tk-mode[data-mode]')];
+  const chips = [...bar.querySelectorAll('.tk-chip')];
+  const chipRow = bar.querySelector('.tk-chips');
+  const count = bar.querySelector('.tk-count');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const byName = tickets.slice().sort((a, b) => a.dataset.name.localeCompare(b.dataset.name, 'en'));
+  let mode = 'ride', medium = (chips.find(c => c.classList.contains('is-on')) || chips[0] || {}).dataset?.medium;
+
+  // hide chips with no projects behind them
+  chips.forEach(c => { if (!tickets.some(t => t.dataset.medium === c.dataset.medium)) c.hidden = true; });
+
+  function render(animate) {
+    const show = mode === 'ride' ? byName : byName.filter(t => t.dataset.medium === medium);
+    const apply = () => {
+      tickets.forEach(t => { t.hidden = !show.includes(t); });
+      show.forEach(t => grid.appendChild(t));          // reorder
+      count.textContent = show.length + (show.length === 1 ? ' project' : ' projects');
+      grid.classList.remove('is-swapping');
+    };
+    if (!animate || reduce.matches) return apply();
+    grid.classList.add('is-swapping');
+    setTimeout(apply, 220);
   }
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(mark); } }, { passive: true });
-  addEventListener('resize', mark);
-  mark();
+
+  modes.forEach(btn => btn.addEventListener('click', () => {
+    if (mode === btn.dataset.mode) return;
+    mode = btn.dataset.mode;
+    modes.forEach(b => { const on = b === btn; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
+    chipRow.hidden = mode !== 'medium';
+    render(true);
+  }));
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    medium = chip.dataset.medium;
+    chips.forEach(c => { const on = c === chip; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on); });
+    render(true);
+  }));
+  render(false);
 })();

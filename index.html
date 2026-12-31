@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Urbanist:wght@800;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Cormorant+Garamond:wght@500&display=swap">
-    <link rel="stylesheet" href="main.css?v=20261127a">
+    <link rel="stylesheet" href="main.css?v=20261216a">
 </head>
 
 <body class="page-home">
@@ -29,6 +29,7 @@
 
     <div class="hero-content">
       <div class="about" id="about" tabindex="-1">
+        <h1 class="hero-name">Solbee Lee</h1>
         <p class="role">UX &amp; product designer</p>
         <p class="bio">Studying UX Design and Art &amp; Design at the University of Michigan. Based in the Bay Area.</p>
       </div>
@@ -80,7 +81,9 @@
       <a class="hc-point hc-w" href="atlas.html" data-angle="270"><b>W</b>Atlas</a>
     </nav>
 
-    <h1 class="wordmark" aria-label="Solbee Lee"><span aria-hidden="true">SOLB<i class="e">e</i><i class="e">e</i> L<i class="e">e</i><i class="e">e</i></span></h1>
+    <!-- HERO LINE (Dec 14) — replaces the big name across the bottom; the
+         name now types in above the role. Fitted to the width by fitWordmark. -->
+    <p class="wordmark wordmark--line"><span>Exploring from pencil to digital,<br>Expanding the atlas</span></p>
   </header>
 
   <a class="project-jump" href="#projects-section">
@@ -93,22 +96,30 @@
        the left, a short description on the stub at the right. Clicking
        tears the ticket along the perforation, then the case study opens.
        Script: tickets.js; styles: main.css, "HOME — FAIR TICKETS". -->
-  <main class="tk-wrap" id="projects-section">
+  <!-- PROJECTS (Dec 14) — tickets in a grid, no side list. Filter bar on
+       top: RIDE lists every project by name, MEDIUM narrows to one medium
+       (the chips under it), VIEW THE ATLAS goes to atlas.html.
+       To add a project: copy a .tk, set data-name and data-medium (one of
+       the chip values below). Script: tickets.js, "Filter". -->
+  <main class="tk-wrap tk-wrap--grid" id="projects-section">
+    <div class="tk-filter" role="toolbar" aria-label="Sort projects">
+      <div class="tk-modes">
+        <button class="tk-mode is-on" type="button" data-mode="ride" aria-pressed="true">Ride</button>
+        <button class="tk-mode" type="button" data-mode="medium" aria-pressed="false">Medium</button>
+        <a class="tk-mode tk-mode--atlas" href="atlas.html">View the atlas <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="tk-chips" hidden>
+        <button class="tk-chip is-on" type="button" data-medium="web">Web app</button>
+        <button class="tk-chip" type="button" data-medium="mobile">Mobile</button>
+        <button class="tk-chip" type="button" data-medium="research">UX research</button>
+        <button class="tk-chip" type="button" data-medium="character">Character &amp; interaction</button>
+      </div>
+      <p class="tk-count" aria-live="polite"></p>
+    </div>
 
-    <!-- Project names (left, sticky). Hovering a name lifts its ticket;
-         the name of the ticket in view is marked. Clicking a name tears
-         that ticket like clicking the ticket itself. tickets.js. -->
-    <nav class="tk-index" aria-label="Projects">
-      <a class="tk-row" href="case_nd.html" data-ticket="0"><span class="tk-row-no">01</span><span class="tk-row-text"><b>Project ND</b><i>Web app · Personal project</i></span></a>
-      <a class="tk-row" href="case_vinted.html" data-ticket="1"><span class="tk-row-no">02</span><span class="tk-row-text"><b>Vinted Redesign</b><i>Heuristic evaluation</i></span></a>
-      <a class="tk-row" href="case_eunara.html" data-ticket="2"><span class="tk-row-no">03</span><span class="tk-row-text"><b>비나리 and the Jellyfish</b><i>Two macOS companions</i></span></a>
-      <a class="tk-row" href="case_sweatpass.html" data-ticket="3"><span class="tk-row-no">04</span><span class="tk-row-text"><b>Sweat Pass</b><i>Phone web app · Product design</i></span></a>
-      <a class="tk-row tk-row--play" href="atlas.html"><span class="tk-row-no">→</span><span class="tk-row-text"><b>Atlas</b><i>Side projects, play pieces and paintings</i></span></a>
-    </nav>
+    <div class="tk-list tk-grid">
 
-    <div class="tk-list">
-
-    <a class="tk" href="case_nd.html">
+    <a class="tk" href="case_nd.html" data-name="Project ND" data-medium="web">
       <div class="tk-main"><img class="tk-img" src="IMG_/ND/nd-cover.jpg" alt="Project ND: a homework question shown as written and in plain words, a chat with the student, and hint buttons" loading="lazy"></div>
       <div class="tk-stub">
         <div class="tk-top"><span>Admit one</span><span>№ 0001</span></div>
@@ -119,7 +130,7 @@
       </div>
     </a>
 
-    <a class="tk" href="case_vinted.html">
+    <a class="tk" href="case_vinted.html" data-name="Vinted Redesign" data-medium="research">
       <div class="tk-main"><img class="tk-img" src="IMG_/UIUX/vinted-cover.jpg" alt="Vinted redesign: pick two hoodie listings, then compare price, condition, reviews and shipping side by side" loading="lazy"></div>
       <div class="tk-stub">
         <div class="tk-top"><span>Admit one</span><span>№ 0002</span></div>
@@ -130,7 +141,7 @@
       </div>
     </a>
 
-    <a class="tk" href="case_eunara.html">
+    <a class="tk" href="case_eunara.html" data-name="비나리 and the Jellyfish" data-medium="character">
       <div class="tk-main tk-main--duo">
         <img src="IMG_/eunara/eunara-front.png" alt="비나리, a pixel-art character" loading="lazy">
         <img class="tk-pixel" src="IMG_/eunara/idle_blink.png" alt="The jellyfish pet, a pixel-art moon jellyfish" loading="lazy">
@@ -144,7 +155,7 @@
       </div>
     </a>
 
-    <a class="tk" href="case_sweatpass.html">
+    <a class="tk" href="case_sweatpass.html" data-name="Sweat Pass" data-medium="mobile">
       <div class="tk-main"><img class="tk-img" src="IMG_/sweatpass/sp-cover.jpg" alt="Sweat Pass: the splash screen with a smiling coffee cup, the logging screen and the pass wallet" loading="lazy"></div>
       <div class="tk-stub">
         <div class="tk-top"><span>Admit one</span><span>№ 0004</span></div>
@@ -184,17 +195,18 @@
   <span class="compass" aria-hidden="true"><span></span></span>
 
   <script src="jellies.js?v=20261127a"></script>
-  <script src="compass.js?v=20261127a"></script>
+  <script src="compass.js?v=20261215a"></script>
   <script>
     // Fit the live wordmark to the hero without changing its letter proportions.
     const wordmark = document.querySelector('.wordmark');
     const name = wordmark.firstElementChild;
+    // the line fits between the hero's side paddings (its own margins)
 
     function fitWordmark() {
       const currentSize = parseFloat(getComputedStyle(wordmark).fontSize);
       const textWidth = name.getBoundingClientRect().width;
       if (textWidth > 0) {
-        const availableWidth = Math.floor(wordmark.getBoundingClientRect().width) - 2;
+        const availableWidth = Math.floor(wordmark.clientWidth) - 2;
         wordmark.style.fontSize = availableWidth / textWidth * currentSize + 'px';
       }
     }
@@ -208,7 +220,8 @@
     // The compass stays on screen the whole time. Screen readers get the
     // full text straight away (aria-label); reduced motion skips the effect.
     (function () {
-      const parts = [document.querySelector('.page-home .about .role'),
+      const parts = [document.querySelector('.page-home .about .hero-name'),
+                     document.querySelector('.page-home .about .role'),
                      document.querySelector('.page-home .about .bio')];
       if (parts.some(el => !el) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const texts = parts.map(el => el.textContent);
@@ -221,7 +234,7 @@
         const typed = parts[p].querySelector('.typed');
         typed.classList.add('is-typing');
         typed.textContent = texts[p].slice(0, ++i);
-        if (i < texts[p].length) return setTimeout(tick, p === 0 ? 45 : 22);
+        if (i < texts[p].length) return setTimeout(tick, p === 0 ? 70 : p === 1 ? 45 : 22);
         parts[p].textContent = texts[p];   // back to plain text, normal layout
         if (++p < parts.length) { i = 0; return setTimeout(tick, 350); }
       }
@@ -280,7 +293,20 @@
       requestAnimationFrame(step);
     })();
   </script>
-  <script src="tickets.js?v=20261127a"></script>
+  <script>
+    // S on the compass and "View projects" glide down to the projects.
+    document.querySelectorAll('a[href="#projects-section"]').forEach(link => {
+      link.addEventListener('click', event => {
+        const target = document.getElementById('projects-section');
+        if (!target) return;
+        event.preventDefault();
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: target.getBoundingClientRect().top + scrollY - 16, behavior: reduce ? 'auto' : 'smooth' });
+        history.replaceState(null, '', '#projects-section');
+      });
+    });
+  </script>
+  <script src="tickets.js?v=20261214a"></script>
   <script src="site-footer.js?v=20261127a"></script>
 
 </body>
