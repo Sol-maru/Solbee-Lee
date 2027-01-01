@@ -77,7 +77,7 @@
       href: 'deep-sea-ramen/index.html', go: 'Play', open: 'modal' },
 
     { id: 'book', group: 'graphic', x: 85.27, y: 15.44, title: 'Children’s Book', tag: 'Illustration', img: 'IMG_/GRAPHIC/childrens-book-cover.jpg',
-      gallery: ['IMG_/storybook/page-01.jpg', 'IMG_/storybook/page-04.jpg', 'IMG_/storybook/page-07.jpg', 'IMG_/storybook/page-10.jpg'],
+      gallery: ['IMG_/storybook/page-01.jpg', 'IMG_/storybook/page-03.jpg', 'IMG_/storybook/page-07.jpg', 'IMG_/storybook/page-10.jpg'],
       points: ['Illustrated storybook, 12 pages'], href: 'IMG_/childrens-book-storybook-mock-up.pdf', go: 'Open the book', open: 'tab' },
     { id: 'manga', group: 'graphic', x: 82.54, y: 26.06, title: 'Manga Cover Poster', tag: 'Graphic design', img: 'IMG_/GRAPHIC/Cover.jpg',
       points: ['A study in digital drawing'] },

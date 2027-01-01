@@ -6847,3 +6847,6 @@ html[data-wordmark="urbanist"] .page-home { --wordmark-font: 'Urbanist', 'Outfit
 .page-home .tk, .page-home .tk:nth-child(even) { --tilt: 0deg; }
 .page-home .tk:hover, .page-home .tk:focus-visible, .page-home .tk.is-hot { transform: rotate(-.8deg) translateY(-5px); }
 .page-home .tk:nth-child(even):hover, .page-home .tk:nth-child(even):focus-visible { transform: rotate(.8deg) translateY(-5px); }
+
+/* Dec 31: the name in the hero is larger (it still types in first) */
+.page-home .about .hero-name { font-size: clamp(2.8rem, 4.4vw, 4.6rem); line-height: 1; margin-bottom: .9rem; white-space: nowrap; }
